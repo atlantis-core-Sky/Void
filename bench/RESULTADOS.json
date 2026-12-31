@@ -1,0 +1,109 @@
+{
+  "version": "v119",
+  "fecha": "2026-12-24 19:12:22 UTC",
+  "maquina": {
+    "cpu": "AMD EPYC 9D25 126-Core Processor",
+    "sistema": "Linux-7.0.0-58-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "node": "v24.22.1",
+    "clang": "Ubuntu clang version 23.1.8 (++20261201074025+07d1eed783f3-1~exp1~20261201194036.104)"
+  },
+  "metodologia": "void proceso entero (exec+trabajo+imprimir); Python y WASM en proceso caliente sin arranque; mediana de reps; salidas exactas iguales en las tres",
+  "linea_base_exec_true_ms": 0.9398029997100821,
+  "wasm": {
+    "bytes_modulo": 3071,
+    "compila_clang_o2_ms": 200.3001299999596,
+    "instantiate_ms": 0.576106
+  },
+  "json_documento": {
+    "registros": 50000,
+    "bytes_json": 1951103,
+    "bytes_binario_empaquetado_16b": 800000,
+    "serializa_python_ms": 22.24516099977336,
+    "serializa_python_bytes": 1951103
+  },
+  "tareas": {
+    "fib": {
+      "salida": [
+        75025
+      ],
+      "void_proceso_ms": 1.0246309993817704,
+      "void_min_ms": 0.825330999759899,
+      "python_en_proceso_ms": 12.56399700014299,
+      "python_min_ms": 12.376435999613022,
+      "wasm_en_proceso_ms": 0.239911,
+      "wasm_min_ms": 0.228884,
+      "reps_void_python_wasm": [
+        21,
+        21,
+        101
+      ],
+      "python_sobre_void": 12.261972366367702,
+      "wasm_sobre_void": 0.23414380410582408
+    },
+    "primos": {
+      "salida": [
+        664579
+      ],
+      "void_proceso_ms": 48.631546999786224,
+      "void_min_ms": 47.58402300012676,
+      "python_en_proceso_ms": 90.86888199999521,
+      "python_min_ms": 85.02243400016596,
+      "wasm_en_proceso_ms": 27.431117,
+      "wasm_min_ms": 26.654349,
+      "reps_void_python_wasm": [
+        11,
+        5,
+        11
+      ],
+      "python_sobre_void": 1.868517199347877,
+      "wasm_sobre_void": 0.5640601356999929
+    },
+    "iam": {
+      "salida": [
+        1979259,
+        9898183943636
+      ],
+      "void_proceso_ms": 38.24697700019897,
+      "void_min_ms": 37.6030779998473,
+      "python_en_proceso_ms": 3074.4091699998535,
+      "python_min_ms": 3033.72825400038,
+      "wasm_en_proceso_ms": 36.610386,
+      "wasm_min_ms": 36.082522,
+      "reps_void_python_wasm": [
+        11,
+        3,
+        11
+      ],
+      "python_sobre_void": 80.38306321526692,
+      "wasm_sobre_void": 0.957209925370299
+    },
+    "json": {
+      "salida": [
+        50000,
+        164990927,
+        2499973
+      ],
+      "void_proceso_ms": 5.358655999771145,
+      "void_min_ms": 5.2354199997353135,
+      "python_en_proceso_ms": 35.4169219999676,
+      "python_min_ms": 34.153812999647926,
+      "wasm_en_proceso_ms": 3.576367,
+      "wasm_min_ms": 3.499941,
+      "reps_void_python_wasm": [
+        11,
+        11,
+        51
+      ],
+      "python_sobre_void": 6.609291957065386,
+      "wasm_sobre_void": 0.667399997341262
+    }
+  },
+  "limites": [
+    "Python json es parser general en C; void/WASM escanean el subconjunto id/riesgo/activo",
+    "void carga exec por corrida; Python y WASM no cargan arranque",
+    "serializar JSON solo se mide en Python",
+    "una maquina, sin fijar CPU ni aislar ruido; medianas, no promesas",
+    "WASM es C compilado con clang -O2, no void compilado a WASM (no existe ese backend)"
+  ]
+}

@@ -1,0 +1,502 @@
+{
+ "casos": [
+  {
+   "id": "ET-001",
+   "tipo": "etag",
+   "entrada": {
+    "valor": "\"abc123\""
+   },
+   "esperado": "ok"
+  },
+  {
+   "id": "ET-002",
+   "tipo": "etag",
+   "entrada": {
+    "valor": "W/\"3694e05e9dff590\""
+   },
+   "esperado": "ok"
+  },
+  {
+   "id": "ET-003",
+   "tipo": "etag",
+   "entrada": {
+    "valor": "  \"abc\"  "
+   },
+   "esperado": "ok"
+  },
+  {
+   "id": "ET-004",
+   "tipo": "etag",
+   "entrada": {
+    "valor": "\"a!#$%&'*+-.^_`|~\""
+   },
+   "esperado": "ok"
+  },
+  {
+   "id": "ET-005",
+   "tipo": "etag",
+   "entrada": {
+    "valor": "\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\""
+   },
+   "esperado": "ok"
+  },
+  {
+   "id": "ET-006",
+   "tipo": "etag",
+   "entrada": {
+    "valor": "*"
+   },
+   "esperado": "veto"
+  },
+  {
+   "id": "ET-007",
+   "tipo": "etag",
+   "entrada": {
+    "valor": "\"a\", \"b\""
+   },
+   "esperado": "veto"
+  },
+  {
+   "id": "ET-008",
+   "tipo": "etag",
+   "entrada": {
+    "valor": "W/\"a\", W/\"b\""
+   },
+   "esperado": "veto"
+  },
+  {
+   "id": "ET-009",
+   "tipo": "etag",
+   "entrada": {
+    "valor": "abc"
+   },
+   "esperado": "veto"
+  },
+  {
+   "id": "ET-010",
+   "tipo": "etag",
+   "entrada": {
+    "valor": "\"abc"
+   },
+   "esperado": "veto"
+  },
+  {
+   "id": "ET-011",
+   "tipo": "etag",
+   "entrada": {
+    "valor": "abc\""
+   },
+   "esperado": "veto"
+  },
+  {
+   "id": "ET-012",
+   "tipo": "etag",
+   "entrada": {
+    "valor": "\"\""
+   },
+   "esperado": "veto"
+  },
+  {
+   "id": "ET-013",
+   "tipo": "etag",
+   "entrada": {
+    "valor": "W/abc"
+   },
+   "esperado": "veto"
+  },
+  {
+   "id": "ET-014",
+   "tipo": "etag",
+   "entrada": {
+    "valor": "w/\"abc\""
+   },
+   "esperado": "veto"
+  },
+  {
+   "id": "ET-015",
+   "tipo": "etag",
+   "entrada": {
+    "valor": "\"a b\""
+   },
+   "esperado": "veto"
+  },
+  {
+   "id": "ET-016",
+   "tipo": "etag",
+   "entrada": {
+    "valor": "\"a\tb\""
+   },
+   "esperado": "veto"
+  },
+  {
+   "id": "ET-017",
+   "tipo": "etag",
+   "entrada": {
+    "valor": "\"a\nb\""
+   },
+   "esperado": "veto"
+  },
+  {
+   "id": "ET-018",
+   "tipo": "etag",
+   "entrada": {
+    "valor": "\"ábc\""
+   },
+   "esperado": "veto"
+  },
+  {
+   "id": "ET-019",
+   "tipo": "etag",
+   "entrada": {
+    "valor": "\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\""
+   },
+   "esperado": "veto"
+  },
+  {
+   "id": "ET-020",
+   "tipo": "etag",
+   "entrada": {
+    "valor": 123
+   },
+   "esperado": "veto"
+  },
+  {
+   "id": "ET-021",
+   "tipo": "etag",
+   "entrada": {
+    "valor": null
+   },
+   "esperado": "veto"
+  },
+  {
+   "id": "ET-022",
+   "tipo": "etag",
+   "entrada": {
+    "valor": "\"a\" extra"
+   },
+   "esperado": "veto"
+  },
+  {
+   "id": "ET-023",
+   "tipo": "etag",
+   "entrada": {
+    "valor": "W/ \"a\""
+   },
+   "esperado": "veto"
+  },
+  {
+   "id": "ET-024",
+   "tipo": "extrae",
+   "entrada": {
+    "cabeceras": [
+     [
+      "ETag",
+      "\"v1\""
+     ]
+    ],
+    "cuerpo": {
+     "meta": {
+      "version": "\"v1\""
+     }
+    }
+   },
+   "esperado": "ok:cabecera+meta"
+  },
+  {
+   "id": "ET-025",
+   "tipo": "extrae",
+   "entrada": {
+    "cabeceras": [
+     [
+      "etag",
+      "W/\"v1\""
+     ]
+    ],
+    "cuerpo": {}
+   },
+   "esperado": "ok:cabecera"
+  },
+  {
+   "id": "ET-026",
+   "tipo": "extrae",
+   "entrada": {
+    "cabeceras": [],
+    "cuerpo": {
+     "meta": {
+      "version": "W/\"v1\""
+     }
+    }
+   },
+   "esperado": "ok:meta"
+  },
+  {
+   "id": "ET-027",
+   "tipo": "extrae",
+   "entrada": {
+    "cabeceras": [],
+    "cuerpo": {}
+   },
+   "esperado": "ok:ausente"
+  },
+  {
+   "id": "ET-028",
+   "tipo": "extrae",
+   "entrada": {
+    "cabeceras": [
+     [
+      "ETag",
+      "\"v1\""
+     ]
+    ],
+    "cuerpo": {
+     "meta": {
+      "version": "\"v2\""
+     }
+    }
+   },
+   "esperado": "veto"
+  },
+  {
+   "id": "ET-029",
+   "tipo": "extrae",
+   "entrada": {
+    "cabeceras": [
+     [
+      "ETag",
+      "\"v1\""
+     ],
+     [
+      "etag",
+      "\"v1\""
+     ]
+    ],
+    "cuerpo": {}
+   },
+   "esperado": "veto"
+  },
+  {
+   "id": "ET-030",
+   "tipo": "extrae",
+   "entrada": {
+    "cabeceras": [
+     [
+      "ETag",
+      "*"
+     ]
+    ],
+    "cuerpo": {}
+   },
+   "esperado": "veto"
+  },
+  {
+   "id": "ET-031",
+   "tipo": "extrae",
+   "entrada": {
+    "cabeceras": [],
+    "cuerpo": {
+     "meta": {
+      "version": 123
+     }
+    }
+   },
+   "esperado": "veto"
+  },
+  {
+   "id": "ET-032",
+   "tipo": "extrae",
+   "entrada": {
+    "cabeceras": [],
+    "cuerpo": {
+     "meta": "v1"
+    }
+   },
+   "esperado": "veto"
+  },
+  {
+   "id": "ET-033",
+   "tipo": "extrae",
+   "entrada": {
+    "cabeceras": [
+     [
+      "X-Otro",
+      "\"v1\""
+     ]
+    ],
+    "cuerpo": {
+     "meta": {}
+    }
+   },
+   "esperado": "ok:ausente"
+  },
+  {
+   "id": "ET-034",
+   "tipo": "decide",
+   "entrada": {
+    "modo": "requerido",
+    "etag": "\"v1\"",
+    "soportado": true
+   },
+   "esperado": "ok:if-match"
+  },
+  {
+   "id": "ET-035",
+   "tipo": "decide",
+   "entrada": {
+    "modo": "requerido",
+    "etag": "W/\"v1\"",
+    "soportado": null
+   },
+   "esperado": "ok:if-match"
+  },
+  {
+   "id": "ET-036",
+   "tipo": "decide",
+   "entrada": {
+    "modo": "requerido",
+    "etag": null,
+    "soportado": true
+   },
+   "esperado": "veto"
+  },
+  {
+   "id": "ET-037",
+   "tipo": "decide",
+   "entrada": {
+    "modo": "requerido",
+    "etag": "\"v1\"",
+    "soportado": false
+   },
+   "esperado": "veto"
+  },
+  {
+   "id": "ET-038",
+   "tipo": "decide",
+   "entrada": {
+    "modo": "requerido",
+    "etag": "*",
+    "soportado": true
+   },
+   "esperado": "veto"
+  },
+  {
+   "id": "ET-039",
+   "tipo": "decide",
+   "entrada": {
+    "modo": "sin_etag_explicito",
+    "etag": null,
+    "soportado": false
+   },
+   "esperado": "ok:sin-cabecera"
+  },
+  {
+   "id": "ET-040",
+   "tipo": "decide",
+   "entrada": {
+    "modo": "sin_etag_explicito",
+    "etag": "\"v1\"",
+    "soportado": true
+   },
+   "esperado": "ok:sin-cabecera"
+  },
+  {
+   "id": "ET-041",
+   "tipo": "decide",
+   "entrada": {
+    "modo": "opcional",
+    "etag": "\"v1\"",
+    "soportado": true
+   },
+   "esperado": "veto"
+  },
+  {
+   "id": "ET-042",
+   "tipo": "decide",
+   "entrada": {
+    "modo": null,
+    "etag": "\"v1\"",
+    "soportado": true
+   },
+   "esperado": "veto"
+  },
+  {
+   "id": "ET-043",
+   "tipo": "patch",
+   "entrada": {
+    "estado": 200
+   },
+   "esperado": "ok"
+  },
+  {
+   "id": "ET-044",
+   "tipo": "patch",
+   "entrada": {
+    "estado": 204
+   },
+   "esperado": "ok"
+  },
+  {
+   "id": "ET-045",
+   "tipo": "patch",
+   "entrada": {
+    "estado": 412
+   },
+   "esperado": "precondicion"
+  },
+  {
+   "id": "ET-046",
+   "tipo": "patch",
+   "entrada": {
+    "estado": 409
+   },
+   "esperado": "veto"
+  },
+  {
+   "id": "ET-047",
+   "tipo": "patch",
+   "entrada": {
+    "estado": 500
+   },
+   "esperado": "veto"
+  },
+  {
+   "id": "ET-048",
+   "tipo": "despues",
+   "entrada": {
+    "modo": "requerido",
+    "antes": "\"v1\"",
+    "despues": "\"v2\""
+   },
+   "esperado": "ok:version_avanza"
+  },
+  {
+   "id": "ET-049",
+   "tipo": "despues",
+   "entrada": {
+    "modo": "requerido",
+    "antes": "\"v1\"",
+    "despues": "\"v1\""
+   },
+   "esperado": "veto"
+  },
+  {
+   "id": "ET-050",
+   "tipo": "despues",
+   "entrada": {
+    "modo": "requerido",
+    "antes": "\"v1\"",
+    "despues": null
+   },
+   "esperado": "veto"
+  },
+  {
+   "id": "ET-051",
+   "tipo": "despues",
+   "entrada": {
+    "modo": "sin_etag_explicito",
+    "antes": null,
+    "despues": null
+   },
+   "esperado": "ok:sin_etag_declarado"
+  }
+ ]
+}

@@ -1,0 +1,1000 @@
+{
+ "descripcion": "X05 pared FORMA3 + memoria cruda: minimo firmado/config/cli, deadline total, cruda con capacidad",
+ "casos": [
+  {
+   "id": "ok-base",
+   "esperado": "permite",
+   "entrada": {
+    "politica": {
+     "version": 4,
+     "presupuesto_max_ms": 5000,
+     "memoria_mb": 64,
+     "salida_max_bytes": 65536,
+     "capacidades": [
+      "arena",
+      "memoria.cruda"
+     ]
+    },
+    "config": {
+     "timeout_segundos": 300,
+     "memoria_mb": 4096,
+     "salida_max_bytes": 1048576
+    },
+    "cli": {
+     "timeout_segundos": 300
+    },
+    "ops": [
+     46,
+     47,
+     48
+    ],
+    "arena_bytes": 1048576,
+    "fases_ms": {
+     "revisa": 10,
+     "compila": 100,
+     "corre": 100
+    }
+   },
+   "pared_ms": 5000,
+   "memoria_mb": 64
+  },
+  {
+   "id": "v1-veta",
+   "esperado": "veto",
+   "entrada": {
+    "politica": {
+     "version": 1,
+     "presupuesto_max_ms": 5000,
+     "memoria_mb": 64,
+     "salida_max_bytes": 65536,
+     "capacidades": [
+      "arena",
+      "memoria.cruda"
+     ]
+    },
+    "config": {
+     "timeout_segundos": 300,
+     "memoria_mb": 4096,
+     "salida_max_bytes": 1048576
+    },
+    "cli": {
+     "timeout_segundos": 300
+    },
+    "ops": [
+     46,
+     47,
+     48
+    ],
+    "arena_bytes": 1048576,
+    "fases_ms": {
+     "revisa": 10,
+     "compila": 100,
+     "corre": 100
+    }
+   }
+  },
+  {
+   "id": "sin-presupuesto",
+   "esperado": "veto",
+   "entrada": {
+    "politica": {
+     "version": 4,
+     "presupuesto_max_ms": null,
+     "memoria_mb": 64,
+     "salida_max_bytes": 65536,
+     "capacidades": [
+      "arena",
+      "memoria.cruda"
+     ]
+    },
+    "config": {
+     "timeout_segundos": 300,
+     "memoria_mb": 4096,
+     "salida_max_bytes": 1048576
+    },
+    "cli": {
+     "timeout_segundos": 300
+    },
+    "ops": [
+     46,
+     47,
+     48
+    ],
+    "arena_bytes": 1048576,
+    "fases_ms": {
+     "revisa": 10,
+     "compila": 100,
+     "corre": 100
+    }
+   }
+  },
+  {
+   "id": "sin-memoria",
+   "esperado": "veto",
+   "entrada": {
+    "politica": {
+     "version": 4,
+     "presupuesto_max_ms": 5000,
+     "memoria_mb": null,
+     "salida_max_bytes": 65536,
+     "capacidades": [
+      "arena",
+      "memoria.cruda"
+     ]
+    },
+    "config": {
+     "timeout_segundos": 300,
+     "memoria_mb": 4096,
+     "salida_max_bytes": 1048576
+    },
+    "cli": {
+     "timeout_segundos": 300
+    },
+    "ops": [
+     46,
+     47,
+     48
+    ],
+    "arena_bytes": 1048576,
+    "fases_ms": {
+     "revisa": 10,
+     "compila": 100,
+     "corre": 100
+    }
+   }
+  },
+  {
+   "id": "sin-salida",
+   "esperado": "veto",
+   "entrada": {
+    "politica": {
+     "version": 4,
+     "presupuesto_max_ms": 5000,
+     "memoria_mb": 64,
+     "salida_max_bytes": null,
+     "capacidades": [
+      "arena",
+      "memoria.cruda"
+     ]
+    },
+    "config": {
+     "timeout_segundos": 300,
+     "memoria_mb": 4096,
+     "salida_max_bytes": 1048576
+    },
+    "cli": {
+     "timeout_segundos": 300
+    },
+    "ops": [
+     46,
+     47,
+     48
+    ],
+    "arena_bytes": 1048576,
+    "fases_ms": {
+     "revisa": 10,
+     "compila": 100,
+     "corre": 100
+    }
+   }
+  },
+  {
+   "id": "config-no-sube-pared",
+   "esperado": "permite",
+   "entrada": {
+    "politica": {
+     "version": 4,
+     "presupuesto_max_ms": 5000,
+     "memoria_mb": 64,
+     "salida_max_bytes": 65536,
+     "capacidades": [
+      "arena",
+      "memoria.cruda"
+     ]
+    },
+    "config": {
+     "timeout_segundos": 300,
+     "memoria_mb": 4096,
+     "salida_max_bytes": 1048576
+    },
+    "cli": {
+     "timeout_segundos": 300
+    },
+    "ops": [
+     46,
+     47,
+     48
+    ],
+    "arena_bytes": 1048576,
+    "fases_ms": {
+     "revisa": 10,
+     "compila": 100,
+     "corre": 100
+    }
+   },
+   "pared_ms": 5000
+  },
+  {
+   "id": "config-aprieta-pared",
+   "esperado": "permite",
+   "entrada": {
+    "politica": {
+     "version": 4,
+     "presupuesto_max_ms": 5000,
+     "memoria_mb": 64,
+     "salida_max_bytes": 65536,
+     "capacidades": [
+      "arena",
+      "memoria.cruda"
+     ]
+    },
+    "config": {
+     "timeout_segundos": 2,
+     "memoria_mb": 4096,
+     "salida_max_bytes": 1048576
+    },
+    "cli": {
+     "timeout_segundos": 300
+    },
+    "ops": [
+     46,
+     47,
+     48
+    ],
+    "arena_bytes": 1048576,
+    "fases_ms": {
+     "revisa": 10,
+     "compila": 100,
+     "corre": 100
+    }
+   },
+   "pared_ms": 2000
+  },
+  {
+   "id": "cli-aprieta",
+   "esperado": "permite",
+   "entrada": {
+    "politica": {
+     "version": 4,
+     "presupuesto_max_ms": 5000,
+     "memoria_mb": 64,
+     "salida_max_bytes": 65536,
+     "capacidades": [
+      "arena",
+      "memoria.cruda"
+     ]
+    },
+    "config": {
+     "timeout_segundos": 300,
+     "memoria_mb": 4096,
+     "salida_max_bytes": 1048576
+    },
+    "cli": {
+     "timeout_segundos": 1
+    },
+    "ops": [
+     46,
+     47,
+     48
+    ],
+    "arena_bytes": 1048576,
+    "fases_ms": {
+     "revisa": 1,
+     "compila": 10,
+     "corre": 10
+    }
+   },
+   "pared_ms": 1000
+  },
+  {
+   "id": "grafo-aprieta",
+   "esperado": "permite",
+   "entrada": {
+    "politica": {
+     "version": 4,
+     "presupuesto_max_ms": 5000,
+     "memoria_mb": 64,
+     "salida_max_bytes": 65536,
+     "capacidades": [
+      "arena",
+      "memoria.cruda"
+     ]
+    },
+    "config": {
+     "timeout_segundos": 300,
+     "memoria_mb": 4096,
+     "salida_max_bytes": 1048576
+    },
+    "cli": {
+     "timeout_segundos": 300
+    },
+    "ops": [
+     46,
+     47,
+     48
+    ],
+    "arena_bytes": 1048576,
+    "fases_ms": {
+     "revisa": 1,
+     "compila": 10,
+     "corre": 10
+    },
+    "grafo": {
+     "presupuesto_max_ms": 250
+    }
+   },
+   "pared_ms": 250
+  },
+  {
+   "id": "declarado-aprieta",
+   "esperado": "permite",
+   "entrada": {
+    "politica": {
+     "version": 4,
+     "presupuesto_max_ms": 5000,
+     "memoria_mb": 64,
+     "salida_max_bytes": 65536,
+     "capacidades": [
+      "arena",
+      "memoria.cruda"
+     ]
+    },
+    "config": {
+     "timeout_segundos": 300,
+     "memoria_mb": 4096,
+     "salida_max_bytes": 1048576
+    },
+    "cli": {
+     "timeout_segundos": 300
+    },
+    "ops": [
+     46,
+     47,
+     48
+    ],
+    "arena_bytes": 1048576,
+    "fases_ms": {
+     "revisa": 1,
+     "compila": 10,
+     "corre": 10
+    },
+    "declarado_ms": 100
+   },
+   "pared_ms": 100
+  },
+  {
+   "id": "config-no-sube-memoria",
+   "esperado": "permite",
+   "entrada": {
+    "politica": {
+     "version": 4,
+     "presupuesto_max_ms": 5000,
+     "memoria_mb": 64,
+     "salida_max_bytes": 65536,
+     "capacidades": [
+      "arena",
+      "memoria.cruda"
+     ]
+    },
+    "config": {
+     "timeout_segundos": 300,
+     "memoria_mb": 4096,
+     "salida_max_bytes": 1048576
+    },
+    "cli": {
+     "timeout_segundos": 300
+    },
+    "ops": [
+     46,
+     47,
+     48
+    ],
+    "arena_bytes": 1048576,
+    "fases_ms": {
+     "revisa": 10,
+     "compila": 100,
+     "corre": 100
+    }
+   },
+   "memoria_mb": 64
+  },
+  {
+   "id": "config-aprieta-memoria",
+   "esperado": "permite",
+   "entrada": {
+    "politica": {
+     "version": 4,
+     "presupuesto_max_ms": 5000,
+     "memoria_mb": 64,
+     "salida_max_bytes": 65536,
+     "capacidades": [
+      "arena",
+      "memoria.cruda"
+     ]
+    },
+    "config": {
+     "timeout_segundos": 300,
+     "memoria_mb": 32,
+     "salida_max_bytes": 1048576
+    },
+    "cli": {
+     "timeout_segundos": 300
+    },
+    "ops": [
+     46,
+     47,
+     48
+    ],
+    "arena_bytes": 1048576,
+    "fases_ms": {
+     "revisa": 10,
+     "compila": 100,
+     "corre": 100
+    }
+   },
+   "memoria_mb": 32
+  },
+  {
+   "id": "fases-suman-pasan",
+   "esperado": "veto",
+   "entrada": {
+    "politica": {
+     "version": 4,
+     "presupuesto_max_ms": 5000,
+     "memoria_mb": 64,
+     "salida_max_bytes": 65536,
+     "capacidades": [
+      "arena",
+      "memoria.cruda"
+     ]
+    },
+    "config": {
+     "timeout_segundos": 300,
+     "memoria_mb": 4096,
+     "salida_max_bytes": 1048576
+    },
+    "cli": {
+     "timeout_segundos": 300
+    },
+    "ops": [
+     46,
+     47,
+     48
+    ],
+    "arena_bytes": 1048576,
+    "fases_ms": {
+     "revisa": 2000,
+     "compila": 2000,
+     "corre": 2000
+    }
+   }
+  },
+  {
+   "id": "compila-sola-pasa",
+   "esperado": "veto",
+   "entrada": {
+    "politica": {
+     "version": 4,
+     "presupuesto_max_ms": 5000,
+     "memoria_mb": 64,
+     "salida_max_bytes": 65536,
+     "capacidades": [
+      "arena",
+      "memoria.cruda"
+     ]
+    },
+    "config": {
+     "timeout_segundos": 300,
+     "memoria_mb": 4096,
+     "salida_max_bytes": 1048576
+    },
+    "cli": {
+     "timeout_segundos": 300
+    },
+    "ops": [
+     46,
+     47,
+     48
+    ],
+    "arena_bytes": 1048576,
+    "fases_ms": {
+     "revisa": 10,
+     "compila": 6000,
+     "corre": 100
+    }
+   }
+  },
+  {
+   "id": "corre-sola-pasa",
+   "esperado": "veto",
+   "entrada": {
+    "politica": {
+     "version": 4,
+     "presupuesto_max_ms": 5000,
+     "memoria_mb": 64,
+     "salida_max_bytes": 65536,
+     "capacidades": [
+      "arena",
+      "memoria.cruda"
+     ]
+    },
+    "config": {
+     "timeout_segundos": 300,
+     "memoria_mb": 4096,
+     "salida_max_bytes": 1048576
+    },
+    "cli": {
+     "timeout_segundos": 300
+    },
+    "ops": [
+     46,
+     47,
+     48
+    ],
+    "arena_bytes": 1048576,
+    "fases_ms": {
+     "revisa": 10,
+     "compila": 100,
+     "corre": 6000
+    }
+   }
+  },
+  {
+   "id": "cruda-sin-cap",
+   "esperado": "veto",
+   "entrada": {
+    "politica": {
+     "version": 4,
+     "presupuesto_max_ms": 5000,
+     "memoria_mb": 64,
+     "salida_max_bytes": 65536,
+     "capacidades": [
+      "arena"
+     ]
+    },
+    "config": {
+     "timeout_segundos": 300,
+     "memoria_mb": 4096,
+     "salida_max_bytes": 1048576
+    },
+    "cli": {
+     "timeout_segundos": 300
+    },
+    "ops": [
+     46,
+     47,
+     48
+    ],
+    "arena_bytes": 1048576,
+    "fases_ms": {
+     "revisa": 10,
+     "compila": 100,
+     "corre": 100
+    }
+   }
+  },
+  {
+   "id": "alloc-sin-arena",
+   "esperado": "veto",
+   "entrada": {
+    "politica": {
+     "version": 4,
+     "presupuesto_max_ms": 5000,
+     "memoria_mb": 64,
+     "salida_max_bytes": 65536,
+     "capacidades": [
+      "memoria.cruda"
+     ]
+    },
+    "config": {
+     "timeout_segundos": 300,
+     "memoria_mb": 4096,
+     "salida_max_bytes": 1048576
+    },
+    "cli": {
+     "timeout_segundos": 300
+    },
+    "ops": [
+     46,
+     47,
+     48
+    ],
+    "arena_bytes": 1048576,
+    "fases_ms": {
+     "revisa": 10,
+     "compila": 100,
+     "corre": 100
+    }
+   }
+  },
+  {
+   "id": "sin-cruda-sin-cap-ok",
+   "esperado": "permite",
+   "entrada": {
+    "politica": {
+     "version": 4,
+     "presupuesto_max_ms": 5000,
+     "memoria_mb": 64,
+     "salida_max_bytes": 65536,
+     "capacidades": []
+    },
+    "config": {
+     "timeout_segundos": 300,
+     "memoria_mb": 4096,
+     "salida_max_bytes": 1048576
+    },
+    "cli": {
+     "timeout_segundos": 300
+    },
+    "ops": [
+     49
+    ],
+    "arena_bytes": 1048576,
+    "fases_ms": {
+     "revisa": 10,
+     "compila": 100,
+     "corre": 100
+    }
+   }
+  },
+  {
+   "id": "arena-pasa-memoria",
+   "esperado": "veto",
+   "entrada": {
+    "politica": {
+     "version": 4,
+     "presupuesto_max_ms": 5000,
+     "memoria_mb": 64,
+     "salida_max_bytes": 65536,
+     "capacidades": [
+      "arena",
+      "memoria.cruda"
+     ]
+    },
+    "config": {
+     "timeout_segundos": 300,
+     "memoria_mb": 4096,
+     "salida_max_bytes": 1048576
+    },
+    "cli": {
+     "timeout_segundos": 300
+    },
+    "ops": [
+     46,
+     47,
+     48
+    ],
+    "arena_bytes": 134217728,
+    "fases_ms": {
+     "revisa": 10,
+     "compila": 100,
+     "corre": 100
+    }
+   }
+  },
+  {
+   "id": "rss-pasa",
+   "esperado": "veto",
+   "entrada": {
+    "politica": {
+     "version": 4,
+     "presupuesto_max_ms": 5000,
+     "memoria_mb": 64,
+     "salida_max_bytes": 65536,
+     "capacidades": [
+      "arena",
+      "memoria.cruda"
+     ]
+    },
+    "config": {
+     "timeout_segundos": 300,
+     "memoria_mb": 4096,
+     "salida_max_bytes": 1048576
+    },
+    "cli": {
+     "timeout_segundos": 300
+    },
+    "ops": [
+     46,
+     47,
+     48
+    ],
+    "arena_bytes": 1048576,
+    "fases_ms": {
+     "revisa": 10,
+     "compila": 100,
+     "corre": 100
+    },
+    "rss_mb": 65
+   }
+  },
+  {
+   "id": "rss-justo",
+   "esperado": "permite",
+   "entrada": {
+    "politica": {
+     "version": 4,
+     "presupuesto_max_ms": 5000,
+     "memoria_mb": 64,
+     "salida_max_bytes": 65536,
+     "capacidades": [
+      "arena",
+      "memoria.cruda"
+     ]
+    },
+    "config": {
+     "timeout_segundos": 300,
+     "memoria_mb": 4096,
+     "salida_max_bytes": 1048576
+    },
+    "cli": {
+     "timeout_segundos": 300
+    },
+    "ops": [
+     46,
+     47,
+     48
+    ],
+    "arena_bytes": 1048576,
+    "fases_ms": {
+     "revisa": 10,
+     "compila": 100,
+     "corre": 100
+    },
+    "rss_mb": 64
+   }
+  },
+  {
+   "id": "swap",
+   "esperado": "veto",
+   "entrada": {
+    "politica": {
+     "version": 4,
+     "presupuesto_max_ms": 5000,
+     "memoria_mb": 64,
+     "salida_max_bytes": 65536,
+     "capacidades": [
+      "arena",
+      "memoria.cruda"
+     ]
+    },
+    "config": {
+     "timeout_segundos": 300,
+     "memoria_mb": 4096,
+     "salida_max_bytes": 1048576
+    },
+    "cli": {
+     "timeout_segundos": 300
+    },
+    "ops": [
+     46,
+     47,
+     48
+    ],
+    "arena_bytes": 1048576,
+    "fases_ms": {
+     "revisa": 10,
+     "compila": 100,
+     "corre": 100
+    },
+    "swap_mb": 1
+   }
+  },
+  {
+   "id": "toca-cabecera",
+   "esperado": "veto",
+   "entrada": {
+    "politica": {
+     "version": 4,
+     "presupuesto_max_ms": 5000,
+     "memoria_mb": 64,
+     "salida_max_bytes": 65536,
+     "capacidades": [
+      "arena",
+      "memoria.cruda"
+     ]
+    },
+    "config": {
+     "timeout_segundos": 300,
+     "memoria_mb": 4096,
+     "salida_max_bytes": 1048576
+    },
+    "cli": {
+     "timeout_segundos": 300
+    },
+    "ops": [
+     46,
+     47,
+     48
+    ],
+    "arena_bytes": 1048576,
+    "fases_ms": {
+     "revisa": 10,
+     "compila": 100,
+     "corre": 100
+    },
+    "cruda_toca": "cabecera_hilo"
+   }
+  },
+  {
+   "id": "toca-fd",
+   "esperado": "veto",
+   "entrada": {
+    "politica": {
+     "version": 4,
+     "presupuesto_max_ms": 5000,
+     "memoria_mb": 64,
+     "salida_max_bytes": 65536,
+     "capacidades": [
+      "arena",
+      "memoria.cruda"
+     ]
+    },
+    "config": {
+     "timeout_segundos": 300,
+     "memoria_mb": 4096,
+     "salida_max_bytes": 1048576
+    },
+    "cli": {
+     "timeout_segundos": 300
+    },
+    "ops": [
+     46,
+     47,
+     48
+    ],
+    "arena_bytes": 1048576,
+    "fases_ms": {
+     "revisa": 10,
+     "compila": 100,
+     "corre": 100
+    },
+    "cruda_toca": "tabla_fd"
+   }
+  },
+  {
+   "id": "toca-retorno",
+   "esperado": "veto",
+   "entrada": {
+    "politica": {
+     "version": 4,
+     "presupuesto_max_ms": 5000,
+     "memoria_mb": 64,
+     "salida_max_bytes": 65536,
+     "capacidades": [
+      "arena",
+      "memoria.cruda"
+     ]
+    },
+    "config": {
+     "timeout_segundos": 300,
+     "memoria_mb": 4096,
+     "salida_max_bytes": 1048576
+    },
+    "cli": {
+     "timeout_segundos": 300
+    },
+    "ops": [
+     46,
+     47,
+     48
+    ],
+    "arena_bytes": 1048576,
+    "fases_ms": {
+     "revisa": 10,
+     "compila": 100,
+     "corre": 100
+    },
+    "cruda_toca": "pila_retorno"
+   }
+  },
+  {
+   "id": "toca-descriptor",
+   "esperado": "veto",
+   "entrada": {
+    "politica": {
+     "version": 4,
+     "presupuesto_max_ms": 5000,
+     "memoria_mb": 64,
+     "salida_max_bytes": 65536,
+     "capacidades": [
+      "arena",
+      "memoria.cruda"
+     ]
+    },
+    "config": {
+     "timeout_segundos": 300,
+     "memoria_mb": 4096,
+     "salida_max_bytes": 1048576
+    },
+    "cli": {
+     "timeout_segundos": 300
+    },
+    "ops": [
+     46,
+     47,
+     48
+    ],
+    "arena_bytes": 1048576,
+    "fases_ms": {
+     "revisa": 10,
+     "compila": 100,
+     "corre": 100
+    },
+    "cruda_toca": "descriptor"
+   }
+  },
+  {
+   "id": "toca-codigo",
+   "esperado": "veto",
+   "entrada": {
+    "politica": {
+     "version": 4,
+     "presupuesto_max_ms": 5000,
+     "memoria_mb": 64,
+     "salida_max_bytes": 65536,
+     "capacidades": [
+      "arena",
+      "memoria.cruda"
+     ]
+    },
+    "config": {
+     "timeout_segundos": 300,
+     "memoria_mb": 4096,
+     "salida_max_bytes": 1048576
+    },
+    "cli": {
+     "timeout_segundos": 300
+    },
+    "ops": [
+     46,
+     47,
+     48
+    ],
+    "arena_bytes": 1048576,
+    "fases_ms": {
+     "revisa": 10,
+     "compila": 100,
+     "corre": 100
+    },
+    "cruda_toca": "codigo"
+   }
+  },
+  {
+   "id": "toca-arena-ok",
+   "esperado": "permite",
+   "entrada": {
+    "politica": {
+     "version": 4,
+     "presupuesto_max_ms": 5000,
+     "memoria_mb": 64,
+     "salida_max_bytes": 65536,
+     "capacidades": [
+      "arena",
+      "memoria.cruda"
+     ]
+    },
+    "config": {
+     "timeout_segundos": 300,
+     "memoria_mb": 4096,
+     "salida_max_bytes": 1048576
+    },
+    "cli": {
+     "timeout_segundos": 300
+    },
+    "ops": [
+     46,
+     47,
+     48
+    ],
+    "arena_bytes": 1048576,
+    "fases_ms": {
+     "revisa": 10,
+     "compila": 100,
+     "corre": 100
+    },
+    "cruda_toca": "arena"
+   }
+  }
+ ]
+}

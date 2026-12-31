@@ -1,0 +1,18 @@
+{
+  "archivo": "vivo.signos",
+  "bytes": 105,
+  "nodos": 15,
+  "forma": 3,
+  "huella_declarada": 2603011442,
+  "huella_real": 2603011442,
+  "sha256": "5bf4a1fec7fb5e4fa600815dfcffcf9653e482661327268847ba07bbd40b563c",
+  "capacidades": [
+    "REGISTRO"
+  ],
+  "errores": [],
+  "diagnosticos": [],
+  "avisos": [],
+  "avisos_total": 0,
+  "avisos_truncados": false,
+  "valido": true
+}

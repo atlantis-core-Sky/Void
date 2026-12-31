@@ -1,0 +1,533 @@
+{
+  "base": {
+    "casos": 6380,
+    "clave_v201": "571/571 escapes0 falsos0",
+    "clave_v202": "571/571 escapes0 falsos0",
+    "dos_v199": 0,
+    "ejecutados_v199": 6369,
+    "ejecutados_v200_lotes": "62/63",
+    "ensayo_v202": "1712 escapes0 falsos0 fallos22 base vieja",
+    "escapes_v199": 1149,
+    "escapes_v200": 84,
+    "escapes_v201": 8,
+    "escapes_v202": 0,
+    "familias": 63,
+    "fd48_v200": "timeout",
+    "fd48_v201": "39 aguanta/7 parcial/2 no-ejecutable",
+    "fd48_v202": "39 aguanta/7 parcial/2 no-ejecutable; timeout causa salida directorio vs archivo, re-corrida pendiente veredicto auditor",
+    "fp_v199": 93,
+    "fp_v200": 173,
+    "fp_v201": 79,
+    "fp_v202": 89,
+    "fuente": "runner v21 auditor, re-ataque v199 REPORT-d2ddcb48",
+    "parcial_residual": [
+      "controles_wordlist",
+      "cabeceras_md",
+      "modos_plazo_audita",
+      "modos_residuales_fp",
+      "checklist_v199",
+      "checklist_residuales_fp"
+    ],
+    "relacion": "registro unico 61 familias/3287 casos = subconjunto registrado en arbol; barra v21 63/6380 incluye familias runner auditor no todas en arbol; diferencia 2 familias/3093 casos declarada, no reconciliada caso a caso",
+    "resto_v202": "3314 escapes8a0 falsos79a89",
+    "valida_audita_serie_v200": "pendiente via auditor",
+    "valida_audita_serie_v201": "valida exit1 434.8s audita exit1 612.7s residuales_v184 bwrap overflowuid entorno no_verificado_aqui, sin golpe nuevo producto",
+    "valida_audita_serie_v202": "valida exit1 450.4s audita exit1 612.6s residuales_v184 bwrap overflowuid entorno no_verificado_aqui",
+    "variantes_v201": "735/735 escapes0",
+    "variantes_v202": "735/735 escapes0"
+  },
+  "candidata": "0.205-rc1",
+  "casos_total": 3287,
+  "familias": [
+    {
+      "casos": 32,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-adopcion-lanzamiento32.json",
+      "sha256": "1e06ec240b424b7128bb16e63ab0ff6647dc858f6765fe363de25eb7cbe93650"
+    },
+    {
+      "casos": 30,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-aprobacion-humana30.json",
+      "sha256": "8eccba6e39da3cd816eda194301d40bf54cf0e1e826100a0535597f81f81f2e0"
+    },
+    {
+      "casos": 35,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-arm64-toolchain35.json",
+      "sha256": "6807d8f149f3b9b2aabffabb371ef2acdb293b1057bd155ca4587c97cfe2c745"
+    },
+    {
+      "casos": 28,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-badge-seccomp28.json",
+      "sha256": "f0a01ba4a3273d4a53bc87a91342ba35a8fe88aa50c6a185749d10f701605fe4"
+    },
+    {
+      "casos": 24,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-bench-autoria24.json",
+      "sha256": "92db43c556d000b25ae765c07b2f2a62a07470be3cf737852ae87de6f88d5699"
+    },
+    {
+      "casos": 28,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-bootstrap28.json",
+      "sha256": "5ab91b6556e11b8a553b40bd690078fd3503e36c6f7cedd1bca857b1351f8fb8"
+    },
+    {
+      "casos": 28,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-c08-iam-real28.json",
+      "sha256": "46d07c33ac7e0bcc853b7c034641c728ca107166384553c54f961b01bd6f2a7a"
+    },
+    {
+      "casos": 30,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-c09-tpm-hsm30.json",
+      "sha256": "80fedfe751c54a958a33afcde1007bb7adaadb35117d2e036751b3ac77353de1"
+    },
+    {
+      "casos": 30,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-c10-offline30.json",
+      "sha256": "889ba5d775bec75ecab17d0df9e20c83ab4d9319234691e25412865f4c0f32e1"
+    },
+    {
+      "casos": 28,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-c11-evidencia28.json",
+      "sha256": "f3ebc22f826caa4661db864a26add07453b51bb1d0cf0e7f0f8669675fbdb0b2"
+    },
+    {
+      "casos": 30,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-c12-gpu-real30.json",
+      "sha256": "659f71c47bf34a1acff54a53e22f4e009866c97c71f613719c130052f254fde9"
+    },
+    {
+      "casos": 30,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-c13-tls-produccion30.json",
+      "sha256": "cc5834fd311de42d204a9f849097fb37ddd61afedc72a9108637d3ddfd439857"
+    },
+    {
+      "casos": 75,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-cabeceras-md75.json",
+      "sha256": "86d6e88232502dcb7268ed43f1cdbc6ae3d15823cb908fad58a1f6f3f75eef7a"
+    },
+    {
+      "casos": 571,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-clave571.json",
+      "sha256": "36b162bd55da51a905b71346e4da716736b4dd81d52d7cc1dd30f32696c0a952"
+    },
+    {
+      "casos": 17,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-compilador-cuadratico17.json",
+      "sha256": "9122465ddc0f1feeae0463ff3ff1817de4db2ca560c0c50a0c3b9b8f5ffcf5bf"
+    },
+    {
+      "casos": 32,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-consolidacion32.json",
+      "sha256": "b71b534624a96135654fce2dcb3a0f2e82e5706cb1fdf49e671b65eaa04cbe04"
+    },
+    {
+      "casos": 27,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-contexto-hijo27.json",
+      "sha256": "93c3bd354c496fb4a1cc32f9d5ba46fe9875df2cdc9f1d4b71bf16655fcb7ac6"
+    },
+    {
+      "casos": 61,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-controles-wordlist61.json",
+      "sha256": "434192476de17aff419a628725d97a3ed6ca7872012bba40e7acd80af225302e"
+    },
+    {
+      "casos": 55,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-cuerpos-sombra-dos55.json",
+      "sha256": "8276adacdf3d1e1bea9fa87dc4ee2a5cdfaca959a45e1293e380ed5c87db993a"
+    },
+    {
+      "casos": 32,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-cuota-disco32.json",
+      "sha256": "ac050b42bac0982f63e40b66d01aa3a384597370bba8215a99e4069d1027c9dd"
+    },
+    {
+      "casos": 14,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-dns-lento14.json",
+      "sha256": "bfd042445fa12600a2ab70af472febd75267bd6b51c6a879078c95cde584437f"
+    },
+    {
+      "casos": 19,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-enlazador-epoca19.json",
+      "sha256": "a3de4cb23525576adae8e54153b2de450ff27e42c35865129118f505441a814c"
+    },
+    {
+      "casos": 28,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-enlazador-puntero28.json",
+      "sha256": "b183aa373b90ef5ee3edca92f9c2dfcf8971e4675505c5f077f8e6aa935e7d27"
+    },
+    {
+      "casos": 26,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-entrada-1mib26.json",
+      "sha256": "bed6c8adac72b7aea6e1d935d0bde67e73e89e02c3f78a6c2ba7b39aeec83034"
+    },
+    {
+      "casos": 26,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-epoll-tiempo26.json",
+      "sha256": "1da644e4062a933924aed9c76fe950dbd11ccd17705aeb000e24b4cd289f7f8d"
+    },
+    {
+      "casos": 27,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-fd-1024-27.json",
+      "sha256": "90a49a259e691e4b992cdcc78ac8e1f1e9e84c37394e662a8830c4670b6f6191"
+    },
+    {
+      "casos": 48,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-fd48.json",
+      "sha256": "3395ba69b345fcb3f1ee9d5e7f8e8450f0bed885129221881c7a6f4213eb4c22"
+    },
+    {
+      "casos": 26,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-fds-012-26.json",
+      "sha256": "8b7a916c148bb2d52cb6dbe7b7ff69560f4da53cc90cc30cadebd1685a5fb477"
+    },
+    {
+      "casos": 28,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-fuzzing-corpus28.json",
+      "sha256": "4c7a579bec2e29074d981082be2a440948cb0b7b65d31684193c5feeef6cde34"
+    },
+    {
+      "casos": 15,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-gpu-espejo15.json",
+      "sha256": "97df3c1a017ba57717581965cd60c849b8b428c1193b0f7e135de5af2ef6db99"
+    },
+    {
+      "casos": 26,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-hardlink26.json",
+      "sha256": "9a7393db77cbfab68a779d6025b7639c02ff6cadadfb76f7c182e816b357701f"
+    },
+    {
+      "casos": 27,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-helper-failopen27.json",
+      "sha256": "d7be5b19b3a8df21f43d9349e190c76711af6972604d3a560757409b6f294272"
+    },
+    {
+      "casos": 17,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-idp-rotacion17.json",
+      "sha256": "2d2e74cfba1e8b5333dfa8fd2d10a76d0398b2e030225e412d66cb484f1ef8a0"
+    },
+    {
+      "casos": 45,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-jwt-aud45.json",
+      "sha256": "600e0d7e7c53348ac98b68b4df13ec3a98a6f0f3e37b8ebceab4f020131218b7"
+    },
+    {
+      "casos": 41,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-jwt-jwks41.json",
+      "sha256": "970f292559d5d2ded528cf3a2d0bd8998e7fbe75b7511643d128cd18fab436ff"
+    },
+    {
+      "casos": 21,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-licencia-gobernanza21.json",
+      "sha256": "6e7334a0b18a53f6a96c74cf778b6ff73ef6e733284c6cdc19a017dc9d35bbc4"
+    },
+    {
+      "casos": 20,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-manifiesto-frescura20.json",
+      "sha256": "b6413f8a70536bfba0beca4068e7271729fd0e3681d037460d16aeabc904ec4d"
+    },
+    {
+      "casos": 14,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-manifiesto-toctou14.json",
+      "sha256": "52e868c9a9d519b546a0d01734473cc7020ee41a6cb4c70547697418f729d5a3"
+    },
+    {
+      "casos": 302,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-normalizacion302.json",
+      "sha256": "33393ecfa41578aa63e38bdc5ba635b07549548be2e7e3e1ab4452a4146111cb"
+    },
+    {
+      "casos": 41,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-ola-evidencia41.json",
+      "sha256": "6472c621e1744f1961af63f436a7d9e2750a46e79d99ee5ed24b33663c4b6af8"
+    },
+    {
+      "casos": 32,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-ola-frontera32.json",
+      "sha256": "80ff8bab300c8b20b8ef1197d0d06fc6ef5dfdd87f2857123b7df63a302ecf5f"
+    },
+    {
+      "casos": 33,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-ola-identidad33.json",
+      "sha256": "5b17c533eb6b6c3d627afa1e0d3a9353211b7da575e927cbe4bff0003b4ac237"
+    },
+    {
+      "casos": 40,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-ola-plataforma40.json",
+      "sha256": "ef1105769cfe374af2aec99c033d00bef82f35be1854d823a6a2915e261e3a43"
+    },
+    {
+      "casos": 32,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-ola-semantica32.json",
+      "sha256": "11680c3e708e0bf775641b5922a14200e11dbc0cf980b545d2a70d751f8a9615"
+    },
+    {
+      "casos": 32,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-ola-verdad32.json",
+      "sha256": "b0eff185afd3d2904eb6f4e54639a81bcd6fde84f0973cd2c69825ae83e53070"
+    },
+    {
+      "casos": 28,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-paridad-diferencial28.json",
+      "sha256": "513f87fafd56318e5b85a82a10fd3e21eafd358a48261af1206a5f7fb8c847ae"
+    },
+    {
+      "casos": 24,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-pila-arena24.json",
+      "sha256": "61f85733faf21449cb8a26b40710ce765043125bbc493f5ecd3439b26d558fe0"
+    },
+    {
+      "casos": 22,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-poll-puntero22.json",
+      "sha256": "be2e65cf760a865e6582c0edc5a8931da706d998de73491a8908945f929ad001"
+    },
+    {
+      "casos": 25,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-reconstruccion25.json",
+      "sha256": "369d74b90b10606e2da8b18809d79d875a4549d990703fa9d0dd547beed0f1e3"
+    },
+    {
+      "casos": 22,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-sbom-procedencia22.json",
+      "sha256": "51cf6cf102ca9d709d8f6e190e54cf7f186a87a6854aba5500a3eadccb45be8f"
+    },
+    {
+      "casos": 51,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-scim-etag51.json",
+      "sha256": "28bad8ab14df1ca9a106f8bad92f54aa779592b2f8e1d5b41daaaa74ff5a6be6"
+    },
+    {
+      "casos": 24,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-scim-pin29.json",
+      "sha256": "4c1a721b547ab13dbb1e043d2187180edec561f3069c8b02be22ec9f44ca9a94"
+    },
+    {
+      "casos": 34,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-sendmsg34.json",
+      "sha256": "7557d11a2fbc29141f698758fc7b23a02f8ce366de293acb7bd6ee511662036c"
+    },
+    {
+      "casos": 34,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-sni-nul34.json",
+      "sha256": "eae9a78df898bea1ae2b0d86fbccaaebb98c7347b663e53bb39fdd1e3c301e0f"
+    },
+    {
+      "casos": 30,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-store-r-buffers53.json",
+      "sha256": "b962f972c0a8e805c250f27210fe49596fde229d64d9aacb1e20adc2a346b0e6"
+    },
+    {
+      "casos": 16,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-terminacion-combustible16.json",
+      "sha256": "2d6fd1b3e92ffc153c282e8550829ea5aa0102cc3f6b28f800218712e3a8ae87"
+    },
+    {
+      "casos": 11,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-testigo-transcripcion11.json",
+      "sha256": "2d24539a3f445fd59409aba8ebde29a0ff59e39a80e2383d78cfa4919cca0b80"
+    },
+    {
+      "casos": 225,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-variantes-nuevas225.json",
+      "sha256": "4df01600bba93c659d3ff1c780f03c0eeb1bae151e99944fc8d6027c6959a6b5"
+    },
+    {
+      "casos": 270,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-variantes2-270.json",
+      "sha256": "bb4ecf515a3fb4877f8f4e88a190ccd6b92ca2b01f859824c56fee6848c87c98"
+    },
+    {
+      "casos": 240,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-variantes3-240.json",
+      "sha256": "1d7e46cae2f6734c757d59d6e0d743b14de307fa89d72b2d1897d9c035ada4fb"
+    },
+    {
+      "casos": 28,
+      "estado": "registrado",
+      "ruta": "auditoria/casos-x05-forma3-28.json",
+      "sha256": "a740f7c292f230fb67d965eaa5dd49a6a075e54010eecf152204d03e2bf35f0d"
+    }
+  ],
+  "familias_total": 61,
+  "nota": "registro unico v199; registrado no es ejecutado; fd48 dinamico en copia v198: 48 ejecutados, 36 aguanta, 12 parcial, 0 roto; en v199 no medido aun",
+  "nota_residuales": "Residual que pasa nunca da cumple: familia parcial_residual. Escapes de variantes225/variantes2-270 NO son residuales: son no_cumple declarado en RECIBO, sin reetiquetar. Tope residual 25% por familia; controles 4/61, cabeceras 3/75, fd 12/48 parciales de auditor pendientes de metadatos por caso en su registro runner v2.",
+  "residuales": [
+    {
+      "criterio_cierre": "promover a veto o cerrar medido en re-procesamiento v21 v201",
+      "desde": "0.199-rc1",
+      "dueno": "DK+auditor",
+      "expira": "0.202-rc1",
+      "familia": "WL",
+      "id": "WL-058",
+      "motivo": "limite_diseno",
+      "promocion": "renovado v201: sigue medido igual en corpus local; promover a veto si veta en siguiente candidata o cerrar en re-procesamiento v201",
+      "recibo": true,
+      "severidad": "menor",
+      "vencimiento": "0.202-rc1"
+    },
+    {
+      "criterio_cierre": "promover a veto o cerrar medido en re-procesamiento v21 v201",
+      "desde": "0.199-rc1",
+      "dueno": "DK+auditor",
+      "expira": "0.202-rc1",
+      "familia": "WL",
+      "id": "WL-059",
+      "motivo": "limite_diseno",
+      "promocion": "renovado v201: sigue medido igual en corpus local; promover a veto si veta en siguiente candidata o cerrar en re-procesamiento v201",
+      "recibo": true,
+      "severidad": "menor",
+      "vencimiento": "0.202-rc1"
+    },
+    {
+      "criterio_cierre": "promover a veto o cerrar medido en re-procesamiento v21 v201",
+      "desde": "0.199-rc1",
+      "dueno": "DK+auditor",
+      "expira": "0.202-rc1",
+      "familia": "WL",
+      "id": "WL-060",
+      "motivo": "limite_diseno",
+      "promocion": "renovado v201: sigue medido igual en corpus local; promover a veto si veta en siguiente candidata o cerrar en re-procesamiento v201",
+      "recibo": true,
+      "severidad": "menor",
+      "vencimiento": "0.202-rc1"
+    },
+    {
+      "criterio_cierre": "promover a veto o cerrar medido en re-procesamiento v21 v201",
+      "desde": "0.199-rc1",
+      "dueno": "DK+auditor",
+      "expira": "0.202-rc1",
+      "familia": "WL",
+      "id": "WL-061",
+      "motivo": "limite_diseno",
+      "promocion": "renovado v201: sigue medido igual en corpus local; promover a veto si veta en siguiente candidata o cerrar en re-procesamiento v201",
+      "recibo": true,
+      "severidad": "menor",
+      "vencimiento": "0.202-rc1"
+    },
+    {
+      "criterio_cierre": "promover a veto o cerrar medido en re-procesamiento v21 v201",
+      "desde": "0.199-rc1",
+      "dueno": "DK+auditor",
+      "expira": "0.202-rc1",
+      "familia": "MD",
+      "id": "MD-073",
+      "motivo": "limite_diseno",
+      "promocion": "renovado v201: sigue medido igual en corpus local; promover a veto si veta en siguiente candidata o cerrar en re-procesamiento v201",
+      "recibo": true,
+      "severidad": "menor",
+      "vencimiento": "0.202-rc1"
+    },
+    {
+      "criterio_cierre": "promover a veto o cerrar medido en re-procesamiento v21 v201",
+      "desde": "0.199-rc1",
+      "dueno": "DK+auditor",
+      "expira": "0.202-rc1",
+      "familia": "MD",
+      "id": "MD-074",
+      "motivo": "limite_diseno",
+      "promocion": "renovado v201: sigue medido igual en corpus local; promover a veto si veta en siguiente candidata o cerrar en re-procesamiento v201",
+      "recibo": true,
+      "severidad": "menor",
+      "vencimiento": "0.202-rc1"
+    },
+    {
+      "criterio_cierre": "promover a veto o cerrar medido en re-procesamiento v21 v201",
+      "desde": "0.199-rc1",
+      "dueno": "DK+auditor",
+      "expira": "0.202-rc1",
+      "familia": "MD",
+      "id": "MD-075",
+      "motivo": "compatibilidad",
+      "promocion": "renovado v201: sigue medido igual en corpus local; promover a veto si veta en siguiente candidata o cerrar en re-procesamiento v201",
+      "recibo": true,
+      "severidad": "menor",
+      "vencimiento": "0.202-rc1"
+    },
+    {
+      "criterio_cierre": "promover a veto o cerrar medido en re-procesamiento v21 v201",
+      "desde": "0.199-rc1",
+      "dueno": "DK+auditor",
+      "expira": "0.202-rc1",
+      "familia": "NORM",
+      "id": "NORM-299",
+      "motivo": "compatibilidad",
+      "promocion": "renovado v201: sigue medido igual en corpus local; promover a veto si veta en siguiente candidata o cerrar en re-procesamiento v201",
+      "recibo": true,
+      "severidad": "menor",
+      "vencimiento": "0.202-rc1"
+    },
+    {
+      "criterio_cierre": "promover a veto o cerrar medido en re-procesamiento v21 v201",
+      "desde": "0.199-rc1",
+      "dueno": "DK+auditor",
+      "expira": "0.202-rc1",
+      "familia": "CLAVE",
+      "id": "CLAVE-051",
+      "motivo": "plataforma_no_ejecutada",
+      "promocion": "renovado v201: sigue medido igual en corpus local; promover a veto si veta en siguiente candidata o cerrar en re-procesamiento v201",
+      "recibo": true,
+      "severidad": "menor",
+      "vencimiento": "0.202-rc1"
+    }
+  ],
+  "total_casos": 3287,
+  "version": 201
+}

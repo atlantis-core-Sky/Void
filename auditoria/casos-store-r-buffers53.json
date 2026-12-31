@@ -1,0 +1,505 @@
+{
+ "casos": [
+  {
+   "accesos": [
+    "R"
+   ],
+   "efecto": "STORE",
+   "esperado": 4303,
+   "id": "store-R-veta"
+  },
+  {
+   "accesos": [
+    "W"
+   ],
+   "efecto": "STORE",
+   "esperado": "ok",
+   "id": "store-W-ok"
+  },
+  {
+   "accesos": [
+    "X"
+   ],
+   "efecto": "STORE",
+   "esperado": "ok",
+   "id": "store-X-ok"
+  },
+  {
+   "accesos": [
+    "R",
+    "W"
+   ],
+   "efecto": "STORE",
+   "esperado": 4303,
+   "id": "store-join-RW-veta"
+  },
+  {
+   "accesos": [
+    "W",
+    "X"
+   ],
+   "efecto": "STORE",
+   "esperado": "ok",
+   "id": "store-join-WX-ok"
+  },
+  {
+   "accesos": [
+    "R"
+   ],
+   "efecto": "LOAD",
+   "esperado": "ok",
+   "id": "load-R-ok"
+  },
+  {
+   "accesos": [
+    "W"
+   ],
+   "efecto": "LOAD",
+   "esperado": 4303,
+   "id": "load-W-veta"
+  },
+  {
+   "accesos": [
+    "W"
+   ],
+   "efecto": "ADD64X",
+   "esperado": 4303,
+   "id": "add64x-W-veta"
+  },
+  {
+   "accesos": [
+    "R"
+   ],
+   "efecto": "ATOM_CAS",
+   "esperado": 4303,
+   "id": "atomico-R-veta"
+  },
+  {
+   "accesos": [
+    "X"
+   ],
+   "efecto": "FUTEX_ESPERA",
+   "esperado": "ok",
+   "id": "futex-X-ok"
+  },
+  {
+   "accesos": [
+    "R"
+   ],
+   "efecto": "VEC_STORE",
+   "esperado": 4303,
+   "id": "vec-store-R-veta"
+  },
+  {
+   "accesos": [
+    "W"
+   ],
+   "efecto": "ANCHO_ADDQM",
+   "esperado": 4303,
+   "id": "ancho-addqm-W-veta"
+  },
+  {
+   "accesos": [
+    "R"
+   ],
+   "efecto": "RED_LEE",
+   "esperado": 4303,
+   "id": "red-lee-R-veta"
+  },
+  {
+   "accesos": [
+    "R"
+   ],
+   "efecto": "RED_ESCRIBE",
+   "esperado": "ok",
+   "id": "red-escribe-R-ok"
+  },
+  {
+   "accesos": [
+    "W"
+   ],
+   "efecto": "RED6_LEE",
+   "esperado": "ok",
+   "id": "red6-lee-W-ok"
+  },
+  {
+   "accesos": [
+    "W"
+   ],
+   "efecto": "RED_ESPERA_POLL",
+   "esperado": 4303,
+   "id": "poll-W-veta"
+  },
+  {
+   "accesos": [
+    "X"
+   ],
+   "efecto": "RED_ESPERA_POLL",
+   "esperado": "ok",
+   "id": "poll-X-ok"
+  },
+  {
+   "accesos": [
+    "R"
+   ],
+   "efecto": "RED_EPOLL_ESPERA",
+   "esperado": 4303,
+   "id": "epoll-espera-R-veta"
+  },
+  {
+   "accesos": [],
+   "efecto": "RED_EPOLL_AGREGA",
+   "esperado": "ok",
+   "id": "epoll-agrega-sin-buffer"
+  },
+  {
+   "accesos": [
+    "R"
+   ],
+   "efecto": "ARCHIVO_LEE_EN",
+   "esperado": 4303,
+   "id": "archivo-lee-en-R-veta"
+  },
+  {
+   "accesos": [
+    "W"
+   ],
+   "efecto": "ARCHIVO_ESCRIBE_EN",
+   "esperado": 4303,
+   "id": "archivo-escribe-en-W-veta"
+  },
+  {
+   "accesos": [
+    "R"
+   ],
+   "efecto": "ARCHIVO_ABRE_LEER",
+   "esperado": "ok",
+   "id": "archivo-abre-R-ok"
+  },
+  {
+   "accesos": [
+    "W"
+   ],
+   "efecto": "ARCHIVO_ABRE_ESCRIBIR",
+   "esperado": 4303,
+   "id": "archivo-abre-W-veta"
+  },
+  {
+   "accesos": [
+    "R"
+   ],
+   "efecto": "EXTERNA_CONECTA",
+   "esperado": 4303,
+   "id": "externa-conecta-R-veta"
+  },
+  {
+   "accesos": [
+    "W"
+   ],
+   "efecto": "EXTERNA6_CONECTA",
+   "esperado": "ok",
+   "id": "externa6-conecta-W-ok"
+  },
+  {
+   "accesos": [
+    "R"
+   ],
+   "efecto": "AZAR",
+   "esperado": 4303,
+   "id": "azar-R-veta"
+  },
+  {
+   "accesos": [
+    "R"
+   ],
+   "efecto": "WRITEFILE",
+   "esperado": "ok",
+   "id": "writefile-R-ok"
+  },
+  {
+   "accesos": [
+    "X"
+   ],
+   "efecto": "ALLOC",
+   "esperado": 4307,
+   "id": "alloc-sin-cota"
+  },
+  {
+   "accesos": [
+    "X"
+   ],
+   "efecto": "READFILE",
+   "esperado": 4307,
+   "id": "readfile-sin-cota"
+  },
+  {
+   "accesos": [
+    "X"
+   ],
+   "efecto": "SENDMSG",
+   "esperado": 4307,
+   "id": "efecto-desconocido-veta"
+  }
+ ],
+ "descripcion": "Decision STORE descriptor R (inmutable, sin scratch restaurado) y buffers de efecto acotados a campo; esperado ok o codigo veto al enlazar, y predicado de extension en corrida",
+ "extensiones": [
+  {
+   "base": 4096,
+   "bytes": 64,
+   "efecto": "RED_LEE",
+   "esperado": true,
+   "id": "largo-exacto",
+   "ptr": 4096,
+   "valor": 64
+  },
+  {
+   "base": 4096,
+   "bytes": 64,
+   "efecto": "RED_LEE",
+   "esperado": false,
+   "id": "largo-uno-pasado",
+   "ptr": 4096,
+   "valor": 65
+  },
+  {
+   "base": 4096,
+   "bytes": 64,
+   "efecto": "RED_ESCRIBE",
+   "esperado": true,
+   "id": "largo-cero-uno-pasado-final",
+   "ptr": 4160,
+   "valor": 0
+  },
+  {
+   "base": 4096,
+   "bytes": 64,
+   "efecto": "RED_ESCRIBE",
+   "esperado": false,
+   "id": "largo-cero-forjado",
+   "ptr": 8192,
+   "valor": 0
+  },
+  {
+   "base": 4096,
+   "bytes": 64,
+   "efecto": "ARCHIVO_LEE",
+   "esperado": false,
+   "id": "largo-negativo-u64",
+   "ptr": 4096,
+   "valor": 18446744073709551615
+  },
+  {
+   "base": 4096,
+   "bytes": 64,
+   "efecto": "AZAR",
+   "esperado": false,
+   "id": "ptr-antes-de-base",
+   "ptr": 4088,
+   "valor": 8
+  },
+  {
+   "base": 4096,
+   "bytes": 8192,
+   "efecto": "RED_ESPERA_POLL",
+   "esperado": true,
+   "id": "poll-1024-exacto",
+   "ptr": 4096,
+   "valor": 1024
+  },
+  {
+   "base": 4096,
+   "bytes": 64,
+   "efecto": "RED_ESPERA_POLL",
+   "esperado": true,
+   "id": "poll-1025-errno-plantilla",
+   "ptr": 8192,
+   "valor": 1025
+  },
+  {
+   "base": 4096,
+   "bytes": 64,
+   "efecto": "RED_ESPERA_POLL",
+   "esperado": false,
+   "id": "poll-no-cabe",
+   "ptr": 4096,
+   "valor": 9
+  },
+  {
+   "base": 4096,
+   "bytes": 72,
+   "efecto": "RED_EPOLL_ESPERA",
+   "esperado": true,
+   "id": "epoll-12-por-entrada",
+   "ptr": 4096,
+   "valor": 6
+  },
+  {
+   "base": 4096,
+   "bytes": 71,
+   "efecto": "RED_EPOLL_ESPERA0",
+   "esperado": false,
+   "id": "epoll-no-cabe",
+   "ptr": 4096,
+   "valor": 6
+  },
+  {
+   "base": 4096,
+   "bytes": 64,
+   "efecto": "RED_EPOLL_ESPERA",
+   "esperado": true,
+   "id": "epoll-cero-einval-kernel",
+   "ptr": 4160,
+   "valor": 0
+  },
+  {
+   "base": 4096,
+   "bytes": 64,
+   "efecto": "RED_EPOLL_ESPERA",
+   "esperado": false,
+   "id": "epoll-negativo-trap",
+   "ptr": 4096,
+   "valor": 18446744073709551615
+  },
+  {
+   "base": 4096,
+   "bytes": 63,
+   "efecto": "EXTERNA_CONECTA",
+   "esperado": false,
+   "id": "externa-recibo-64",
+   "ptr": 4096,
+   "valor": null
+  },
+  {
+   "base": 4096,
+   "bytes": 96,
+   "efecto": "EXTERNA6_CONECTA",
+   "esperado": true,
+   "id": "externa6-recibo-96",
+   "ptr": 4096,
+   "valor": null
+  }
+ ],
+ "rutas": [
+  {
+   "base": 4096,
+   "bytes": 8,
+   "esperado": true,
+   "id": "ruta-cierra-dentro",
+   "memoria": "ab\u0000zzzz",
+   "ptr": 4098
+  },
+  {
+   "base": 4096,
+   "bytes": 4,
+   "esperado": false,
+   "id": "ruta-sin-nul-en-campo",
+   "memoria": "abcd\u0000",
+   "ptr": 4096
+  },
+  {
+   "base": 4096,
+   "bytes": 8,
+   "esperado": false,
+   "id": "ruta-ptr-fuera",
+   "memoria": "a\u0000",
+   "ptr": 8192
+  }
+ ],
+ "solapes": [
+  {
+   "campos": [
+    [
+     4096,
+     64,
+     "R"
+    ],
+    [
+     4128,
+     64,
+     "X"
+    ]
+   ],
+   "descriptor": [
+    8192,
+    32
+   ],
+   "esperado": 4308,
+   "id": "R-X-solapados-veta"
+  },
+  {
+   "campos": [
+    [
+     4096,
+     64,
+     "R"
+    ],
+    [
+     4128,
+     64,
+     "R"
+    ]
+   ],
+   "descriptor": [
+    8192,
+    32
+   ],
+   "esperado": "ok",
+   "id": "R-R-alias-ok"
+  },
+  {
+   "campos": [
+    [
+     4096,
+     64,
+     "X"
+    ]
+   ],
+   "descriptor": [
+    4128,
+    32
+   ],
+   "esperado": 4308,
+   "id": "campo-sobre-descriptor-veta"
+  },
+  {
+   "campos": [
+    [
+     4096,
+     64,
+     "R"
+    ],
+    [
+     4160,
+     64,
+     "W"
+    ]
+   ],
+   "descriptor": [
+    8192,
+    32
+   ],
+   "esperado": "ok",
+   "id": "disjuntos-ok"
+  },
+  {
+   "campos": [
+    [
+     4096,
+     0,
+     "R"
+    ],
+    [
+     4096,
+     64,
+     "X"
+    ]
+   ],
+   "descriptor": [
+    8192,
+    32
+   ],
+   "esperado": "ok",
+   "id": "cero-bytes-no-solapa"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{"casos":[
+ {"id":"ok","esperado":"acepta"},
+ {"id":"renumera","esperado":"veta"},
+ {"id":"intercambia-entradas","esperado":"veta"},
+ {"id":"quita-testigo","esperado":"veta"},
+ {"id":"firma-de-otro","esperado":"veta"},
+ {"id":"muta-reparto","esperado":"veta"},
+ {"id":"muta-ceremonia","esperado":"veta"},
+ {"id":"muta-bloqueos","esperado":"veta"},
+ {"id":"muta-hash-final","esperado":"veta"},
+ {"id":"testigo-es-epoca","esperado":"veta"},
+ {"id":"fijado-extra-sin-usar","esperado":"veta"}
+]}

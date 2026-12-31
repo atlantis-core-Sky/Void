@@ -1,0 +1,18 @@
+{
+  "version": 127,
+  "tipo": "revocadas-clave-manifiesto",
+  "epoca": 2,
+  "emitida": "2026-12-24",
+  "revocadas": [
+    {
+      "huella": "00601e3eece156f01ea4d5ff88ebeb7be3f85a86a855ccc1972cea1c9955c1e1",
+      "epoca_retiro": 1,
+      "motivo": "retirada por rotacion a la epoca 1"
+    },
+    {
+      "huella": "34c537f9a09154869e8d4e287771e6fea35f08672a0a81787b37fa3d2726bd7d",
+      "epoca_retiro": 2,
+      "motivo": "retirada por rotacion a la epoca 2"
+    }
+  ]
+}

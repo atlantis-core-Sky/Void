@@ -1,0 +1,23 @@
+{
+  "valido": true,
+  "entrada": "entrada.json",
+  "salida": "vivo.signos",
+  "bytes_entrada": 152,
+  "bytes_signos": 105,
+  "nodos": 15,
+  "forma": 3,
+  "huella": 2603011442,
+  "capacidades": [
+    "REGISTRO"
+  ],
+  "prohibiciones": [],
+  "ajustes": [
+    "FORMA=3 insertada",
+    "REGISTRO insertado",
+    "huella automatica"
+  ],
+  "diagnosticos": [],
+  "avisos": [],
+  "avisos_total": 0,
+  "avisos_truncados": false
+}

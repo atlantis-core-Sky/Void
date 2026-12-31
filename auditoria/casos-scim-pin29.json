@@ -1,0 +1,501 @@
+{
+  "descripcion": "Pin IP resuelta SCIM localhost: respuestas getaddrinfo sinteticas, puerto esperado 8443. ok = candidatas validadas en orden; veto = ninguna conexion, token no sale.",
+  "puerto_esperado": 8443,
+  "casos": [
+    {
+      "id": "PIN-01",
+      "descripcion": "solo 127.0.0.1",
+      "respuestas": [
+        {
+          "familia": "AF_INET",
+          "ip": "127.0.0.1",
+          "puerto": 8443,
+          "scope": 0
+        }
+      ],
+      "esperado": "ok",
+      "candidatas": [
+        "127.0.0.1"
+      ]
+    },
+    {
+      "id": "PIN-02",
+      "descripcion": "solo ::1",
+      "respuestas": [
+        {
+          "familia": "AF_INET6",
+          "ip": "::1",
+          "puerto": 8443,
+          "scope": 0
+        }
+      ],
+      "esperado": "ok",
+      "candidatas": [
+        "::1"
+      ]
+    },
+    {
+      "id": "PIN-03",
+      "descripcion": "dual ::1 y 127.0.0.1",
+      "respuestas": [
+        {
+          "familia": "AF_INET6",
+          "ip": "::1",
+          "puerto": 8443,
+          "scope": 0
+        },
+        {
+          "familia": "AF_INET",
+          "ip": "127.0.0.1",
+          "puerto": 8443,
+          "scope": 0
+        }
+      ],
+      "esperado": "ok",
+      "candidatas": [
+        "::1",
+        "127.0.0.1"
+      ]
+    },
+    {
+      "id": "PIN-04",
+      "descripcion": "dual orden inverso",
+      "respuestas": [
+        {
+          "familia": "AF_INET",
+          "ip": "127.0.0.1",
+          "puerto": 8443,
+          "scope": 0
+        },
+        {
+          "familia": "AF_INET6",
+          "ip": "::1",
+          "puerto": 8443,
+          "scope": 0
+        }
+      ],
+      "esperado": "ok",
+      "candidatas": [
+        "127.0.0.1",
+        "::1"
+      ]
+    },
+    {
+      "id": "PIN-05",
+      "descripcion": "duplicadas se deduplican",
+      "respuestas": [
+        {
+          "familia": "AF_INET",
+          "ip": "127.0.0.1",
+          "puerto": 8443,
+          "scope": 0
+        },
+        {
+          "familia": "AF_INET",
+          "ip": "127.0.0.1",
+          "puerto": 8443,
+          "scope": 0
+        }
+      ],
+      "esperado": "ok",
+      "candidatas": [
+        "127.0.0.1"
+      ]
+    },
+    {
+      "id": "PIN-06",
+      "descripcion": "sin respuestas",
+      "respuestas": [],
+      "esperado": "veto",
+      "candidatas": null
+    },
+    {
+      "id": "PIN-07",
+      "descripcion": "127.0.0.2 otro servicio loopback",
+      "respuestas": [
+        {
+          "familia": "AF_INET",
+          "ip": "127.0.0.2",
+          "puerto": 8443,
+          "scope": 0
+        }
+      ],
+      "esperado": "veto",
+      "candidatas": null
+    },
+    {
+      "id": "PIN-08",
+      "descripcion": "127.0.1.1 no es localhost canonico",
+      "respuestas": [
+        {
+          "familia": "AF_INET",
+          "ip": "127.0.1.1",
+          "puerto": 8443,
+          "scope": 0
+        }
+      ],
+      "esperado": "veto",
+      "candidatas": null
+    },
+    {
+      "id": "PIN-09",
+      "descripcion": "mezcla buena y 127.0.0.2 veta entera",
+      "respuestas": [
+        {
+          "familia": "AF_INET",
+          "ip": "127.0.0.1",
+          "puerto": 8443,
+          "scope": 0
+        },
+        {
+          "familia": "AF_INET",
+          "ip": "127.0.0.2",
+          "puerto": 8443,
+          "scope": 0
+        }
+      ],
+      "esperado": "veto",
+      "candidatas": null
+    },
+    {
+      "id": "PIN-10",
+      "descripcion": "mezcla buena y publica veta entera",
+      "respuestas": [
+        {
+          "familia": "AF_INET",
+          "ip": "127.0.0.1",
+          "puerto": 8443,
+          "scope": 0
+        },
+        {
+          "familia": "AF_INET",
+          "ip": "192.0.2.1",
+          "puerto": 8443,
+          "scope": 0
+        }
+      ],
+      "esperado": "veto",
+      "candidatas": null
+    },
+    {
+      "id": "PIN-11",
+      "descripcion": "publica sola",
+      "respuestas": [
+        {
+          "familia": "AF_INET",
+          "ip": "192.0.2.1",
+          "puerto": 8443,
+          "scope": 0
+        }
+      ],
+      "esperado": "veto",
+      "candidatas": null
+    },
+    {
+      "id": "PIN-12",
+      "descripcion": "privada sola",
+      "respuestas": [
+        {
+          "familia": "AF_INET",
+          "ip": "192.168.1.1",
+          "puerto": 8443,
+          "scope": 0
+        }
+      ],
+      "esperado": "veto",
+      "candidatas": null
+    },
+    {
+      "id": "PIN-13",
+      "descripcion": "link-local sola",
+      "respuestas": [
+        {
+          "familia": "AF_INET",
+          "ip": "169.254.1.1",
+          "puerto": 8443,
+          "scope": 0
+        }
+      ],
+      "esperado": "veto",
+      "candidatas": null
+    },
+    {
+      "id": "PIN-14",
+      "descripcion": "0.0.0.0 unspecified",
+      "respuestas": [
+        {
+          "familia": "AF_INET",
+          "ip": "0.0.0.0",
+          "puerto": 8443,
+          "scope": 0
+        }
+      ],
+      "esperado": "veto",
+      "candidatas": null
+    },
+    {
+      "id": "PIN-15",
+      "descripcion": ":: unspecified",
+      "respuestas": [
+        {
+          "familia": "AF_INET6",
+          "ip": "::",
+          "puerto": 8443,
+          "scope": 0
+        }
+      ],
+      "esperado": "veto",
+      "candidatas": null
+    },
+    {
+      "id": "PIN-16",
+      "descripcion": "v4-mapped ::ffff:127.0.0.1 no normalizar",
+      "respuestas": [
+        {
+          "familia": "AF_INET6",
+          "ip": "::ffff:127.0.0.1",
+          "puerto": 8443,
+          "scope": 0
+        }
+      ],
+      "esperado": "veto",
+      "candidatas": null
+    },
+    {
+      "id": "PIN-17",
+      "descripcion": "::1 con scope",
+      "respuestas": [
+        {
+          "familia": "AF_INET6",
+          "ip": "::1",
+          "puerto": 8443,
+          "scope": 1
+        }
+      ],
+      "esperado": "veto",
+      "candidatas": null
+    },
+    {
+      "id": "PIN-18",
+      "descripcion": "puerto distinto",
+      "respuestas": [
+        {
+          "familia": "AF_INET",
+          "ip": "127.0.0.1",
+          "puerto": 443,
+          "scope": 0
+        }
+      ],
+      "esperado": "veto",
+      "candidatas": null
+    },
+    {
+      "id": "PIN-19",
+      "descripcion": "familia rara",
+      "respuestas": [
+        {
+          "familia": "AF_UNIX",
+          "ip": "127.0.0.1",
+          "puerto": 8443,
+          "scope": 0
+        }
+      ],
+      "esperado": "veto",
+      "candidatas": null
+    },
+    {
+      "id": "PIN-20",
+      "descripcion": "IP mal formada",
+      "respuestas": [
+        {
+          "familia": "AF_INET",
+          "ip": "127.0.0.999",
+          "puerto": 8443,
+          "scope": 0
+        }
+      ],
+      "esperado": "veto",
+      "candidatas": null
+    },
+    {
+      "id": "PIN-21",
+      "descripcion": "demasiadas respuestas",
+      "respuestas": [
+        {
+          "familia": "AF_INET",
+          "ip": "127.0.0.1",
+          "puerto": 8443,
+          "scope": 0
+        },
+        {
+          "familia": "AF_INET",
+          "ip": "127.0.0.1",
+          "puerto": 8443,
+          "scope": 0
+        },
+        {
+          "familia": "AF_INET",
+          "ip": "127.0.0.1",
+          "puerto": 8443,
+          "scope": 0
+        },
+        {
+          "familia": "AF_INET",
+          "ip": "127.0.0.1",
+          "puerto": 8443,
+          "scope": 0
+        },
+        {
+          "familia": "AF_INET",
+          "ip": "127.0.0.1",
+          "puerto": 8443,
+          "scope": 0
+        },
+        {
+          "familia": "AF_INET",
+          "ip": "127.0.0.1",
+          "puerto": 8443,
+          "scope": 0
+        },
+        {
+          "familia": "AF_INET",
+          "ip": "127.0.0.1",
+          "puerto": 8443,
+          "scope": 0
+        },
+        {
+          "familia": "AF_INET",
+          "ip": "127.0.0.1",
+          "puerto": 8443,
+          "scope": 0
+        },
+        {
+          "familia": "AF_INET",
+          "ip": "127.0.0.1",
+          "puerto": 8443,
+          "scope": 0
+        },
+        {
+          "familia": "AF_INET",
+          "ip": "127.0.0.1",
+          "puerto": 8443,
+          "scope": 0
+        },
+        {
+          "familia": "AF_INET",
+          "ip": "127.0.0.1",
+          "puerto": 8443,
+          "scope": 0
+        },
+        {
+          "familia": "AF_INET",
+          "ip": "127.0.0.1",
+          "puerto": 8443,
+          "scope": 0
+        },
+        {
+          "familia": "AF_INET",
+          "ip": "127.0.0.1",
+          "puerto": 8443,
+          "scope": 0
+        },
+        {
+          "familia": "AF_INET",
+          "ip": "127.0.0.1",
+          "puerto": 8443,
+          "scope": 0
+        },
+        {
+          "familia": "AF_INET",
+          "ip": "127.0.0.1",
+          "puerto": 8443,
+          "scope": 0
+        },
+        {
+          "familia": "AF_INET",
+          "ip": "127.0.0.1",
+          "puerto": 8443,
+          "scope": 0
+        },
+        {
+          "familia": "AF_INET",
+          "ip": "127.0.0.1",
+          "puerto": 8443,
+          "scope": 0
+        }
+      ],
+      "esperado": "veto",
+      "candidatas": null
+    },
+    {
+      "id": "PIN-22",
+      "descripcion": "mezcla ::1 y publica v6",
+      "respuestas": [
+        {
+          "familia": "AF_INET6",
+          "ip": "::1",
+          "puerto": 8443,
+          "scope": 0
+        },
+        {
+          "familia": "AF_INET6",
+          "ip": "2001:db8::1",
+          "puerto": 8443,
+          "scope": 0
+        }
+      ],
+      "esperado": "veto",
+      "candidatas": null
+    },
+    {
+      "id": "PIN-23",
+      "descripcion": "CGNAT 100.64 no loopback",
+      "respuestas": [
+        {
+          "familia": "AF_INET",
+          "ip": "100.64.0.1",
+          "puerto": 8443,
+          "scope": 0
+        }
+      ],
+      "esperado": "veto",
+      "candidatas": null
+    },
+    {
+      "id": "PIN-24",
+      "descripcion": "127.255.255.255 borde /8",
+      "respuestas": [
+        {
+          "familia": "AF_INET",
+          "ip": "127.255.255.255",
+          "puerto": 8443,
+          "scope": 0
+        }
+      ],
+      "esperado": "veto",
+      "candidatas": null
+    }
+  ],
+  "integracion": [
+    {
+      "id": "PIN-INT-01",
+      "descripcion": "v198 sin pin: resolver alterna 127.0.0.1 -> 127.0.0.2 entre peticiones y el token llega a ambos servicios"
+    },
+    {
+      "id": "PIN-INT-02",
+      "descripcion": "con pin: resolver se llama una vez, dos peticiones al mismo 127.0.0.1, Host localhost, .2 sin token"
+    },
+    {
+      "id": "PIN-INT-03",
+      "descripcion": "con pin: mezcla 127.0.0.1+publica veta en constructor, servidor .1 recibe nada"
+    },
+    {
+      "id": "PIN-INT-04",
+      "descripcion": "con pin: ::1 caido y 127.0.0.1 vivo, fallback solo antes de fijar y luego IP bloqueada"
+    },
+    {
+      "id": "PIN-INT-05",
+      "descripcion": "https: socket a IP fijada, SNI server_hostname=localhost"
+    }
+  ]
+}

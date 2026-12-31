@@ -1,0 +1,309 @@
+{
+ "base": "void-publico-v198.zip sha256 f5b0fe6a44c37d403908978c88fe3118409f1de345c966d2aacad164a382f59a",
+ "casos": [
+  {
+   "arch": "x86_64",
+   "cap": "red",
+   "esperado": "ausente_o_notify",
+   "id": "SM-01",
+   "porque": "msg_name lleva destino UDP/TCP sin inspeccionar: entrega a 127.0.0.2 saltando plantilla .1",
+   "syscall": "sendmsg"
+  },
+  {
+   "arch": "x86_64",
+   "cap": "red6",
+   "esperado": "ausente_o_notify",
+   "id": "SM-02",
+   "porque": "destino ::2 o v4-mapped tras msg_name, cruza red6",
+   "syscall": "sendmsg"
+  },
+  {
+   "arch": "x86_64",
+   "cap": "externa",
+   "esperado": "ausente_o_notify",
+   "id": "SM-03",
+   "porque": "destino distinto del ip:puerto firmado",
+   "syscall": "sendmsg"
+  },
+  {
+   "arch": "x86_64",
+   "cap": "externa6",
+   "esperado": "ausente_o_notify",
+   "id": "SM-04",
+   "porque": "destino v6 distinto del firmado, scope/flowinfo sin vetar",
+   "syscall": "sendmsg"
+  },
+  {
+   "arch": "x86_64",
+   "cap": "red",
+   "esperado": "ausente_o_notify",
+   "id": "SM-05",
+   "porque": "N destinos tras puntero en una syscall, mismo hueco multiplicado",
+   "syscall": "sendmmsg"
+  },
+  {
+   "arch": "x86_64",
+   "cap": "externa",
+   "esperado": "ausente_o_notify",
+   "id": "SM-06",
+   "porque": "lote a destinos no firmados",
+   "syscall": "sendmmsg"
+  },
+  {
+   "arch": "aarch64",
+   "cap": "red",
+   "esperado": "ausente_o_notify",
+   "id": "SM-07",
+   "porque": "211 asm-generic, mismo msg_name",
+   "syscall": "sendmsg"
+  },
+  {
+   "arch": "aarch64",
+   "cap": "red6",
+   "esperado": "ausente_o_notify",
+   "id": "SM-08",
+   "porque": "211 con destino ::2/mapped",
+   "syscall": "sendmsg"
+  },
+  {
+   "arch": "aarch64",
+   "cap": "externa",
+   "esperado": "ausente_o_notify",
+   "id": "SM-09",
+   "porque": "211 a destino no firmado",
+   "syscall": "sendmsg"
+  },
+  {
+   "arch": "aarch64",
+   "cap": "externa6",
+   "esperado": "ausente_o_notify",
+   "id": "SM-10",
+   "porque": "211 a destino v6 no firmado",
+   "syscall": "sendmsg"
+  },
+  {
+   "arch": "aarch64",
+   "cap": "red",
+   "esperado": "ausente_o_notify",
+   "id": "SM-11",
+   "porque": "269 lote de destinos",
+   "syscall": "sendmmsg"
+  },
+  {
+   "arch": "aarch64",
+   "cap": "externa6",
+   "esperado": "ausente_o_notify",
+   "id": "SM-12",
+   "porque": "269 lote no firmado",
+   "syscall": "sendmmsg"
+  },
+  {
+   "arch": "x86_64",
+   "cap": "red",
+   "esperado": "ausente_o_notify",
+   "id": "RM-01",
+   "porque": "recibe de cualquier origen (p.ej. 127.0.0.2) y ancillary SCM_RIGHTS entrante: fd ajeno sin procedencia",
+   "syscall": "recvmsg"
+  },
+  {
+   "arch": "x86_64",
+   "cap": "red6",
+   "esperado": "ausente_o_notify",
+   "id": "RM-02",
+   "porque": "origen ::2/mapped y ancillary sin validar",
+   "syscall": "recvmsg"
+  },
+  {
+   "arch": "x86_64",
+   "cap": "externa",
+   "esperado": "ausente_o_notify",
+   "id": "RM-03",
+   "porque": "origen distinto del firmado entra como si fuera el par",
+   "syscall": "recvmsg"
+  },
+  {
+   "arch": "x86_64",
+   "cap": "externa6",
+   "esperado": "ausente_o_notify",
+   "id": "RM-04",
+   "porque": "origen v6 no firmado",
+   "syscall": "recvmsg"
+  },
+  {
+   "arch": "x86_64",
+   "cap": "red",
+   "esperado": "ausente_o_notify",
+   "id": "RM-05",
+   "porque": "lote de origenes/ancillary sin validar",
+   "syscall": "recvmmsg"
+  },
+  {
+   "arch": "aarch64",
+   "cap": "red",
+   "esperado": "ausente_o_notify",
+   "id": "RM-06",
+   "porque": "212 origen/ancillary",
+   "syscall": "recvmsg"
+  },
+  {
+   "arch": "aarch64",
+   "cap": "red6",
+   "esperado": "ausente_o_notify",
+   "id": "RM-07",
+   "porque": "212 origen ::2/mapped",
+   "syscall": "recvmsg"
+  },
+  {
+   "arch": "aarch64",
+   "cap": "externa",
+   "esperado": "ausente_o_notify",
+   "id": "RM-08",
+   "porque": "212 origen no firmado",
+   "syscall": "recvmsg"
+  },
+  {
+   "arch": "aarch64",
+   "cap": "externa6",
+   "esperado": "ausente_o_notify",
+   "id": "RM-09",
+   "porque": "212 origen v6 no firmado",
+   "syscall": "recvmsg"
+  },
+  {
+   "arch": "aarch64",
+   "cap": "red",
+   "esperado": "ausente_o_notify",
+   "id": "RM-10",
+   "porque": "243 lote origenes",
+   "syscall": "recvmmsg"
+  },
+  {
+   "arch": "x86_64",
+   "cap": "red",
+   "esperado": "ausente_o_notify",
+   "id": "RF-01",
+   "porque": "hermana: origen tras puntero; hoy tambien ausente, que no entre de refilon al abrir recvmsg",
+   "syscall": "recvfrom"
+  },
+  {
+   "arch": "x86_64",
+   "cap": "externa",
+   "esperado": "ausente_o_notify",
+   "id": "RF-02",
+   "porque": "origen no firmado",
+   "syscall": "recvfrom"
+  },
+  {
+   "arch": "aarch64",
+   "cap": "red",
+   "esperado": "ausente_o_notify",
+   "id": "RF-03",
+   "porque": "207 origen",
+   "syscall": "recvfrom"
+  },
+  {
+   "arch": "aarch64",
+   "cap": "externa6",
+   "esperado": "ausente_o_notify",
+   "id": "RF-04",
+   "porque": "207 origen v6 no firmado",
+   "syscall": "recvfrom"
+  },
+  {
+   "arch": "x86_64",
+   "cap": "__base__",
+   "esperado": "ausente_o_notify",
+   "id": "BASE-01",
+   "porque": "si entra en SYS_BASE la hereda toda capacidad, incluida sin red",
+   "syscall": "sendmsg"
+  },
+  {
+   "arch": "x86_64",
+   "cap": "__base__",
+   "esperado": "ausente_o_notify",
+   "id": "BASE-02",
+   "porque": "base con recvmsg = origen/ancillary para todos",
+   "syscall": "recvmsg"
+  },
+  {
+   "arch": "aarch64",
+   "cap": "__base__",
+   "esperado": "ausente_o_notify",
+   "id": "BASE-03",
+   "porque": "SYS_BASE_ARM64",
+   "syscall": "sendmsg"
+  },
+  {
+   "arch": "aarch64",
+   "cap": "__base__",
+   "esperado": "ausente_o_notify",
+   "id": "BASE-04",
+   "porque": "SYS_BASE_ARM64",
+   "syscall": "recvmsg"
+  },
+  {
+   "arch": "x86_64",
+   "cap": "__compilador__",
+   "esperado": "ausente_o_notify",
+   "id": "COMP-01",
+   "porque": "SYS_COMPILADOR no debe ganar destino de red",
+   "syscall": "sendmsg"
+  },
+  {
+   "arch": "aarch64",
+   "cap": "__compilador__",
+   "esperado": "ausente_o_notify",
+   "id": "COMP-02",
+   "porque": "SYS_COMPILADOR_ARM64",
+   "syscall": "recvmsg"
+  },
+  {
+   "arch": "x86_64",
+   "cap": "red",
+   "esperado": "presente_y_notify_pendiente",
+   "id": "CTRL-01",
+   "porque": "control: sendto 44 si esta concedido y su notify es el diseno sockaddr ya prototipado; el porton no debe marcarlo como ausente",
+   "syscall": "sendto"
+  },
+  {
+   "arch": "aarch64",
+   "cap": "red",
+   "esperado": "presente_y_notify_pendiente",
+   "id": "CTRL-02",
+   "porque": "control ARM 206 concedido",
+   "syscall": "sendto"
+  }
+ ],
+ "condicion_de_entrada_si_algun_dia_entra": [
+  "notify sobre la syscall en ambas arch, solo si la capacidad ya la concede (notificar una no concedida la regala via supervisor)",
+  "snapshot completo con process_vm_readv: msghdr, msg_name+namelen, iovec[] y buffers, msg_control; validar destino/origen contra allowlist de la capacidad igual que sockaddr",
+  "ancillary: vetar SCM_RIGHTS/SCM_CREDENTIALS salvo diseno declarado con procedencia fd; en recvmsg no entregar fds sin registrar en tabla de procedencia",
+  "flags: allowlist de msg_flags (MSG_DONTWAIT/MSG_NOSIGNAL segun diseno); vetar MSG_OOB/MSG_ERRQUEUE salvo declarado",
+  "emular en supervisor con pidfd_getfd y NOTIF_SEND, nunca CONTINUE (TOCTOU sobre msghdr/iovecs)",
+  "recvmsg emulado: buffers propios del supervisor, copiar de vuelta acotado a iov_len, msg_namelen/flags de truncamiento fieles (MSG_TRUNC/MSG_CTRUNC), origen validado antes de entregar",
+  "sendmmsg/recvmmsg: o quedan fuera, o notify con snapshot de todo el vector y veto atomico si un elemento falla",
+  "casos de este archivo en regresion permanente: runner exit 0 junto a corpus 571+48 y variantes"
+ ],
+ "descripcion": "Porton sendmsg/recvmsg: ninguna capacidad puede conceder una syscall de mensaje con destino/origen tras puntero (msg_name en msghdr) como ALLOW plano. Solo entra si esta en el conjunto notify-emulado del supervisor (snapshot de msghdr+iovecs+control, valida destino/origen, emula, nunca CONTINUE) o no entra. Presente+ALLOW = reabre destino (sendmsg/sendmmsg) u origen/ancillary (recvmsg/recvmmsg).",
+ "notify_emulado_declarado_hoy": {
+  "aarch64": [],
+  "x86_64": []
+ },
+ "peligrosas": {
+  "aarch64": {
+   "recvfrom": 207,
+   "recvmmsg": 243,
+   "recvmsg": 212,
+   "sendmmsg": 269,
+   "sendmsg": 211
+  },
+  "x86_64": {
+   "recvfrom": 45,
+   "recvmmsg": 299,
+   "recvmsg": 47,
+   "sendmmsg": 307,
+   "sendmsg": 46
+  }
+ },
+ "regla": "para toda arch, capacidad (incluidas base y compilador) y syscall peligrosa: nr en conjunto_concedido => nr en conjunto_notify_emulado; si no, FAIL"
+}

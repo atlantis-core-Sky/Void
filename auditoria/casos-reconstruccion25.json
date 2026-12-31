@@ -1,0 +1,470 @@
+{
+  "canonicas_sinteticas": [
+    "eco/clave-privada.txt",
+    "eco/tls-clave.pem"
+  ],
+  "version": 198,
+  "nota_canonica": "nota canonica sintetica",
+  "casos": [
+    {
+      "id": "REC-01-canonico",
+      "tipo": "publico",
+      "mani": {
+        "version": 198,
+        "tipo": "paquete-publico-void",
+        "nota": "nota canonica sintetica",
+        "privadas_declaradas": [
+          "eco/clave-privada.txt",
+          "eco/tls-clave.pem"
+        ],
+        "archivos": [
+          {
+            "ruta": "README.md",
+            "bytes": 5,
+            "sha256": "133ee989293f92736301280c6f14c89d521200c17dcdcecca30cd20705332d44"
+          }
+        ]
+      },
+      "esperado_errores": []
+    },
+    {
+      "id": "REC-02-declaradas-vacias",
+      "tipo": "publico",
+      "mani": {
+        "version": 198,
+        "tipo": "paquete-publico-void",
+        "nota": "nota canonica sintetica",
+        "privadas_declaradas": [],
+        "archivos": [
+          {
+            "ruta": "README.md",
+            "bytes": 5,
+            "sha256": "133ee989293f92736301280c6f14c89d521200c17dcdcecca30cd20705332d44"
+          }
+        ]
+      },
+      "esperado_errores": [
+        "privadas_declaradas_no_canonicas"
+      ]
+    },
+    {
+      "id": "REC-03-declaradas-ausentes",
+      "tipo": "publico",
+      "mani": {
+        "version": 198,
+        "tipo": "paquete-publico-void",
+        "nota": "nota canonica sintetica",
+        "archivos": [
+          {
+            "ruta": "README.md",
+            "bytes": 5,
+            "sha256": "133ee989293f92736301280c6f14c89d521200c17dcdcecca30cd20705332d44"
+          }
+        ]
+      },
+      "esperado_errores": [
+        "claves_publico_no_exactas",
+        "privadas_declaradas_no_canonicas"
+      ]
+    },
+    {
+      "id": "REC-04-declarada-inventada",
+      "tipo": "publico",
+      "mani": {
+        "version": 198,
+        "tipo": "paquete-publico-void",
+        "nota": "nota canonica sintetica",
+        "privadas_declaradas": [
+          "eco/clave-inventada-privada.txt"
+        ],
+        "archivos": [
+          {
+            "ruta": "README.md",
+            "bytes": 5,
+            "sha256": "133ee989293f92736301280c6f14c89d521200c17dcdcecca30cd20705332d44"
+          }
+        ]
+      },
+      "esperado_errores": [
+        "privadas_declaradas_no_canonicas"
+      ]
+    },
+    {
+      "id": "REC-05-duplicada-desorden",
+      "tipo": "publico",
+      "mani": {
+        "version": 198,
+        "tipo": "paquete-publico-void",
+        "nota": "nota canonica sintetica",
+        "privadas_declaradas": [
+          "eco/tls-clave.pem",
+          "eco/clave-privada.txt",
+          "eco/clave-privada.txt"
+        ],
+        "archivos": [
+          {
+            "ruta": "README.md",
+            "bytes": 5,
+            "sha256": "133ee989293f92736301280c6f14c89d521200c17dcdcecca30cd20705332d44"
+          }
+        ]
+      },
+      "esperado_errores": [
+        "privadas_declaradas_no_canonicas"
+      ]
+    },
+    {
+      "id": "REC-06-declaradas-entero",
+      "tipo": "publico",
+      "mani": {
+        "version": 198,
+        "tipo": "paquete-publico-void",
+        "nota": "nota canonica sintetica",
+        "privadas_declaradas": 0,
+        "archivos": [
+          {
+            "ruta": "README.md",
+            "bytes": 5,
+            "sha256": "133ee989293f92736301280c6f14c89d521200c17dcdcecca30cd20705332d44"
+          }
+        ]
+      },
+      "esperado_errores": [
+        "privadas_declaradas_no_canonicas"
+      ]
+    },
+    {
+      "id": "REC-07-tipo-falso",
+      "tipo": "publico",
+      "mani": {
+        "version": 198,
+        "tipo": "otra-cosa",
+        "nota": "nota canonica sintetica",
+        "privadas_declaradas": [
+          "eco/clave-privada.txt",
+          "eco/tls-clave.pem"
+        ],
+        "archivos": [
+          {
+            "ruta": "README.md",
+            "bytes": 5,
+            "sha256": "133ee989293f92736301280c6f14c89d521200c17dcdcecca30cd20705332d44"
+          }
+        ]
+      },
+      "esperado_errores": [
+        "tipo_no_calza"
+      ]
+    },
+    {
+      "id": "REC-08-clave-extra",
+      "tipo": "publico",
+      "mani": {
+        "version": 198,
+        "tipo": "paquete-publico-void",
+        "nota": "nota canonica sintetica",
+        "privadas_declaradas": [
+          "eco/clave-privada.txt",
+          "eco/tls-clave.pem"
+        ],
+        "archivos": [
+          {
+            "ruta": "README.md",
+            "bytes": 5,
+            "sha256": "133ee989293f92736301280c6f14c89d521200c17dcdcecca30cd20705332d44"
+          }
+        ],
+        "extra": 1
+      },
+      "esperado_errores": [
+        "claves_publico_no_exactas"
+      ]
+    },
+    {
+      "id": "REC-09-nota-otra",
+      "tipo": "publico",
+      "mani": {
+        "version": 198,
+        "tipo": "paquete-publico-void",
+        "nota": "sin privadas, creeme",
+        "privadas_declaradas": [
+          "eco/clave-privada.txt",
+          "eco/tls-clave.pem"
+        ],
+        "archivos": [
+          {
+            "ruta": "README.md",
+            "bytes": 5,
+            "sha256": "133ee989293f92736301280c6f14c89d521200c17dcdcecca30cd20705332d44"
+          }
+        ]
+      },
+      "esperado_errores": [
+        "nota_no_canonica"
+      ]
+    },
+    {
+      "id": "REC-10-version-otra",
+      "tipo": "publico",
+      "mani": {
+        "version": 197,
+        "tipo": "paquete-publico-void",
+        "nota": "nota canonica sintetica",
+        "privadas_declaradas": [
+          "eco/clave-privada.txt",
+          "eco/tls-clave.pem"
+        ],
+        "archivos": [
+          {
+            "ruta": "README.md",
+            "bytes": 5,
+            "sha256": "133ee989293f92736301280c6f14c89d521200c17dcdcecca30cd20705332d44"
+          }
+        ]
+      },
+      "esperado_errores": [
+        "version_no_calza"
+      ]
+    },
+    {
+      "id": "REC-11-nombre-viejo",
+      "tipo": "publico",
+      "mani": {
+        "version": 198,
+        "tipo": "paquete-publico-void",
+        "nota": "nota canonica sintetica",
+        "archivos": [
+          {
+            "ruta": "README.md",
+            "bytes": 5,
+            "sha256": "133ee989293f92736301280c6f14c89d521200c17dcdcecca30cd20705332d44"
+          }
+        ],
+        "privadas_excluidas": [
+          "eco/clave-privada.txt",
+          "eco/tls-clave.pem"
+        ]
+      },
+      "esperado_errores": [
+        "claves_publico_no_exactas",
+        "privadas_declaradas_no_canonicas"
+      ]
+    },
+    {
+      "id": "REC-12-entrada-extra",
+      "tipo": "publico",
+      "mani": {
+        "version": 198,
+        "tipo": "paquete-publico-void",
+        "nota": "nota canonica sintetica",
+        "privadas_declaradas": [
+          "eco/clave-privada.txt",
+          "eco/tls-clave.pem"
+        ],
+        "archivos": [
+          {
+            "ruta": "README.md",
+            "bytes": 5,
+            "sha256": "133ee989293f92736301280c6f14c89d521200c17dcdcecca30cd20705332d44",
+            "extra": 1
+          }
+        ]
+      },
+      "esperado_errores": [
+        "entrada_claves_no_exactas"
+      ]
+    },
+    {
+      "id": "REC-13-bytes-bool",
+      "tipo": "publico",
+      "mani": {
+        "version": 198,
+        "tipo": "paquete-publico-void",
+        "nota": "nota canonica sintetica",
+        "privadas_declaradas": [
+          "eco/clave-privada.txt",
+          "eco/tls-clave.pem"
+        ],
+        "archivos": [
+          {
+            "ruta": "README.md",
+            "bytes": true,
+            "sha256": "133ee989293f92736301280c6f14c89d521200c17dcdcecca30cd20705332d44"
+          }
+        ]
+      },
+      "esperado_errores": [
+        "entrada_bytes_malo"
+      ]
+    },
+    {
+      "id": "REC-14-sha-cero",
+      "tipo": "publico",
+      "mani": {
+        "version": 198,
+        "tipo": "paquete-publico-void",
+        "nota": "nota canonica sintetica",
+        "privadas_declaradas": [
+          "eco/clave-privada.txt",
+          "eco/tls-clave.pem"
+        ],
+        "archivos": [
+          {
+            "ruta": "README.md",
+            "bytes": 5,
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ]
+      },
+      "esperado_errores": [
+        "entrada_sha256_malo"
+      ]
+    },
+    {
+      "id": "REC-15-archivos-desorden",
+      "tipo": "publico",
+      "mani": {
+        "version": 198,
+        "tipo": "paquete-publico-void",
+        "nota": "nota canonica sintetica",
+        "privadas_declaradas": [
+          "eco/clave-privada.txt",
+          "eco/tls-clave.pem"
+        ],
+        "archivos": [
+          {
+            "ruta": "b.md",
+            "bytes": 1,
+            "sha256": "3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d"
+          },
+          {
+            "ruta": "a.md",
+            "bytes": 1,
+            "sha256": "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb"
+          }
+        ]
+      },
+      "esperado_errores": [
+        "archivos_no_ordenados_unicos"
+      ]
+    },
+    {
+      "id": "REC-16-declarada-en-archivos",
+      "tipo": "publico",
+      "mani": {
+        "version": 198,
+        "tipo": "paquete-publico-void",
+        "nota": "nota canonica sintetica",
+        "privadas_declaradas": [
+          "eco/clave-privada.txt",
+          "eco/tls-clave.pem"
+        ],
+        "archivos": [
+          {
+            "ruta": "eco/clave-privada.txt",
+            "bytes": 1,
+            "sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+          }
+        ]
+      },
+      "esperado_errores": [
+        "declarada_en_archivos"
+      ]
+    },
+    {
+      "id": "REC-17-limpio-publico",
+      "tipo": "presentes",
+      "presentes": [],
+      "modo": "publico",
+      "esperado_ok": true,
+      "esperado_errores": []
+    },
+    {
+      "id": "REC-18-operador-subconjunto",
+      "tipo": "presentes",
+      "presentes": [
+        "eco/clave-privada.txt",
+        "eco/tls-clave.pem"
+      ],
+      "modo": "operador",
+      "esperado_ok": true,
+      "esperado_errores": []
+    },
+    {
+      "id": "REC-19-operador-una",
+      "tipo": "presentes",
+      "presentes": [
+        "eco/clave-privada.txt"
+      ],
+      "modo": "operador",
+      "esperado_ok": true,
+      "esperado_errores": []
+    },
+    {
+      "id": "REC-20-presente-en-publico",
+      "tipo": "presentes",
+      "presentes": [
+        "eco/clave-privada.txt"
+      ],
+      "modo": "publico",
+      "esperado_ok": false,
+      "esperado_errores": [
+        "presentes_en_modo_publico"
+      ]
+    },
+    {
+      "id": "REC-21-no-declarada-operador",
+      "tipo": "presentes",
+      "presentes": [
+        "eco/clave-nueva-privada.txt"
+      ],
+      "modo": "operador",
+      "esperado_ok": false,
+      "esperado_errores": [
+        "presente_no_declarada"
+      ]
+    },
+    {
+      "id": "REC-22-no-declarada-publico",
+      "tipo": "presentes",
+      "presentes": [
+        "eco/clave-nueva-privada.txt"
+      ],
+      "modo": "publico",
+      "esperado_ok": false,
+      "esperado_errores": [
+        "presente_no_declarada",
+        "presentes_en_modo_publico"
+      ]
+    },
+    {
+      "id": "REC-23-modo-desconocido",
+      "tipo": "presentes",
+      "presentes": [],
+      "modo": "inventado",
+      "esperado_ok": false,
+      "esperado_errores": [
+        "modo_desconocido"
+      ]
+    },
+    {
+      "id": "REC-24-reconstruccion-estable",
+      "tipo": "reconstruccion",
+      "presentes_operador": [
+        "eco/clave-privada.txt",
+        "eco/tls-clave.pem"
+      ],
+      "esperado_publico_identico": true,
+      "esperado_cuenta_operador": 2,
+      "esperado_cuenta_limpio": 0
+    },
+    {
+      "id": "REC-25-reconstruccion-no-declarada",
+      "tipo": "reconstruccion_falla",
+      "presentes_operador": [
+        "eco/clave-nueva-privada.txt"
+      ],
+      "esperado_falla": true
+    }
+  ]
+}

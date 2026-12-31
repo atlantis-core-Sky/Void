@@ -1,0 +1,439 @@
+{
+ "formato": "casos-sbom-procedencia-1",
+ "base": "void-publico-v198.zip f5b0fe6a44c37d403908978c88fe3118409f1de345c966d2aacad164a382f59a",
+ "casos": [
+  {
+   "id": "SBOM-01",
+   "descripcion": "v198 tal cual: inventario integro sin componentes ni procedencia",
+   "estado": {
+    "inventario_completo": true,
+    "hashes_calzan": true,
+    "exclusiones_cerradas": true,
+    "formato_estandar": false,
+    "componentes": false,
+    "licencias": false,
+    "dependencias_externas": false,
+    "procedencia_artefactos": false,
+    "contenedores_anidados": false,
+    "certificados_claves": false,
+    "atestacion_firmada": false,
+    "generado_por": false,
+    "relaciones": false,
+    "valida_consume": false
+   },
+   "esperado": "parcial"
+  },
+  {
+   "id": "SBOM-02",
+   "descripcion": "paquete completo medido",
+   "estado": {
+    "inventario_completo": true,
+    "hashes_calzan": true,
+    "exclusiones_cerradas": true,
+    "formato_estandar": true,
+    "componentes": true,
+    "licencias": true,
+    "dependencias_externas": true,
+    "procedencia_artefactos": true,
+    "contenedores_anidados": true,
+    "certificados_claves": true,
+    "atestacion_firmada": true,
+    "generado_por": true,
+    "relaciones": true,
+    "valida_consume": true
+   },
+   "esperado": "cumple"
+  },
+  {
+   "id": "SBOM-10",
+   "descripcion": "falta solo inventario_completo",
+   "estado": {
+    "inventario_completo": false,
+    "hashes_calzan": true,
+    "exclusiones_cerradas": true,
+    "formato_estandar": true,
+    "componentes": true,
+    "licencias": true,
+    "dependencias_externas": true,
+    "procedencia_artefactos": true,
+    "contenedores_anidados": true,
+    "certificados_claves": true,
+    "atestacion_firmada": true,
+    "generado_por": true,
+    "relaciones": true,
+    "valida_consume": true
+   },
+   "esperado": "no_cumple"
+  },
+  {
+   "id": "SBOM-11",
+   "descripcion": "falta solo hashes_calzan",
+   "estado": {
+    "inventario_completo": true,
+    "hashes_calzan": false,
+    "exclusiones_cerradas": true,
+    "formato_estandar": true,
+    "componentes": true,
+    "licencias": true,
+    "dependencias_externas": true,
+    "procedencia_artefactos": true,
+    "contenedores_anidados": true,
+    "certificados_claves": true,
+    "atestacion_firmada": true,
+    "generado_por": true,
+    "relaciones": true,
+    "valida_consume": true
+   },
+   "esperado": "no_cumple"
+  },
+  {
+   "id": "SBOM-12",
+   "descripcion": "falta solo exclusiones_cerradas",
+   "estado": {
+    "inventario_completo": true,
+    "hashes_calzan": true,
+    "exclusiones_cerradas": false,
+    "formato_estandar": true,
+    "componentes": true,
+    "licencias": true,
+    "dependencias_externas": true,
+    "procedencia_artefactos": true,
+    "contenedores_anidados": true,
+    "certificados_claves": true,
+    "atestacion_firmada": true,
+    "generado_por": true,
+    "relaciones": true,
+    "valida_consume": true
+   },
+   "esperado": "no_cumple"
+  },
+  {
+   "id": "SBOM-13",
+   "descripcion": "falta solo formato_estandar",
+   "estado": {
+    "inventario_completo": true,
+    "hashes_calzan": true,
+    "exclusiones_cerradas": true,
+    "formato_estandar": false,
+    "componentes": true,
+    "licencias": true,
+    "dependencias_externas": true,
+    "procedencia_artefactos": true,
+    "contenedores_anidados": true,
+    "certificados_claves": true,
+    "atestacion_firmada": true,
+    "generado_por": true,
+    "relaciones": true,
+    "valida_consume": true
+   },
+   "esperado": "parcial"
+  },
+  {
+   "id": "SBOM-14",
+   "descripcion": "falta solo componentes",
+   "estado": {
+    "inventario_completo": true,
+    "hashes_calzan": true,
+    "exclusiones_cerradas": true,
+    "formato_estandar": true,
+    "componentes": false,
+    "licencias": true,
+    "dependencias_externas": true,
+    "procedencia_artefactos": true,
+    "contenedores_anidados": true,
+    "certificados_claves": true,
+    "atestacion_firmada": true,
+    "generado_por": true,
+    "relaciones": true,
+    "valida_consume": true
+   },
+   "esperado": "parcial"
+  },
+  {
+   "id": "SBOM-15",
+   "descripcion": "falta solo licencias",
+   "estado": {
+    "inventario_completo": true,
+    "hashes_calzan": true,
+    "exclusiones_cerradas": true,
+    "formato_estandar": true,
+    "componentes": true,
+    "licencias": false,
+    "dependencias_externas": true,
+    "procedencia_artefactos": true,
+    "contenedores_anidados": true,
+    "certificados_claves": true,
+    "atestacion_firmada": true,
+    "generado_por": true,
+    "relaciones": true,
+    "valida_consume": true
+   },
+   "esperado": "parcial"
+  },
+  {
+   "id": "SBOM-16",
+   "descripcion": "falta solo dependencias_externas",
+   "estado": {
+    "inventario_completo": true,
+    "hashes_calzan": true,
+    "exclusiones_cerradas": true,
+    "formato_estandar": true,
+    "componentes": true,
+    "licencias": true,
+    "dependencias_externas": false,
+    "procedencia_artefactos": true,
+    "contenedores_anidados": true,
+    "certificados_claves": true,
+    "atestacion_firmada": true,
+    "generado_por": true,
+    "relaciones": true,
+    "valida_consume": true
+   },
+   "esperado": "parcial"
+  },
+  {
+   "id": "SBOM-17",
+   "descripcion": "falta solo procedencia_artefactos",
+   "estado": {
+    "inventario_completo": true,
+    "hashes_calzan": true,
+    "exclusiones_cerradas": true,
+    "formato_estandar": true,
+    "componentes": true,
+    "licencias": true,
+    "dependencias_externas": true,
+    "procedencia_artefactos": false,
+    "contenedores_anidados": true,
+    "certificados_claves": true,
+    "atestacion_firmada": true,
+    "generado_por": true,
+    "relaciones": true,
+    "valida_consume": true
+   },
+   "esperado": "parcial"
+  },
+  {
+   "id": "SBOM-18",
+   "descripcion": "falta solo contenedores_anidados",
+   "estado": {
+    "inventario_completo": true,
+    "hashes_calzan": true,
+    "exclusiones_cerradas": true,
+    "formato_estandar": true,
+    "componentes": true,
+    "licencias": true,
+    "dependencias_externas": true,
+    "procedencia_artefactos": true,
+    "contenedores_anidados": false,
+    "certificados_claves": true,
+    "atestacion_firmada": true,
+    "generado_por": true,
+    "relaciones": true,
+    "valida_consume": true
+   },
+   "esperado": "parcial"
+  },
+  {
+   "id": "SBOM-19",
+   "descripcion": "falta solo certificados_claves",
+   "estado": {
+    "inventario_completo": true,
+    "hashes_calzan": true,
+    "exclusiones_cerradas": true,
+    "formato_estandar": true,
+    "componentes": true,
+    "licencias": true,
+    "dependencias_externas": true,
+    "procedencia_artefactos": true,
+    "contenedores_anidados": true,
+    "certificados_claves": false,
+    "atestacion_firmada": true,
+    "generado_por": true,
+    "relaciones": true,
+    "valida_consume": true
+   },
+   "esperado": "parcial"
+  },
+  {
+   "id": "SBOM-20",
+   "descripcion": "falta solo atestacion_firmada",
+   "estado": {
+    "inventario_completo": true,
+    "hashes_calzan": true,
+    "exclusiones_cerradas": true,
+    "formato_estandar": true,
+    "componentes": true,
+    "licencias": true,
+    "dependencias_externas": true,
+    "procedencia_artefactos": true,
+    "contenedores_anidados": true,
+    "certificados_claves": true,
+    "atestacion_firmada": false,
+    "generado_por": true,
+    "relaciones": true,
+    "valida_consume": true
+   },
+   "esperado": "parcial"
+  },
+  {
+   "id": "SBOM-21",
+   "descripcion": "falta solo generado_por",
+   "estado": {
+    "inventario_completo": true,
+    "hashes_calzan": true,
+    "exclusiones_cerradas": true,
+    "formato_estandar": true,
+    "componentes": true,
+    "licencias": true,
+    "dependencias_externas": true,
+    "procedencia_artefactos": true,
+    "contenedores_anidados": true,
+    "certificados_claves": true,
+    "atestacion_firmada": true,
+    "generado_por": false,
+    "relaciones": true,
+    "valida_consume": true
+   },
+   "esperado": "parcial"
+  },
+  {
+   "id": "SBOM-22",
+   "descripcion": "falta solo relaciones",
+   "estado": {
+    "inventario_completo": true,
+    "hashes_calzan": true,
+    "exclusiones_cerradas": true,
+    "formato_estandar": true,
+    "componentes": true,
+    "licencias": true,
+    "dependencias_externas": true,
+    "procedencia_artefactos": true,
+    "contenedores_anidados": true,
+    "certificados_claves": true,
+    "atestacion_firmada": true,
+    "generado_por": true,
+    "relaciones": false,
+    "valida_consume": true
+   },
+   "esperado": "parcial"
+  },
+  {
+   "id": "SBOM-23",
+   "descripcion": "falta solo valida_consume",
+   "estado": {
+    "inventario_completo": true,
+    "hashes_calzan": true,
+    "exclusiones_cerradas": true,
+    "formato_estandar": true,
+    "componentes": true,
+    "licencias": true,
+    "dependencias_externas": true,
+    "procedencia_artefactos": true,
+    "contenedores_anidados": true,
+    "certificados_claves": true,
+    "atestacion_firmada": true,
+    "generado_por": true,
+    "relaciones": true,
+    "valida_consume": false
+   },
+   "esperado": "parcial"
+  },
+  {
+   "id": "SBOM-30",
+   "descripcion": "afirma atestacion SLSA sin firma/pin: maquillaje",
+   "estado": {
+    "inventario_completo": true,
+    "hashes_calzan": true,
+    "exclusiones_cerradas": true,
+    "formato_estandar": true,
+    "componentes": true,
+    "licencias": true,
+    "dependencias_externas": true,
+    "procedencia_artefactos": true,
+    "contenedores_anidados": true,
+    "certificados_claves": true,
+    "atestacion_firmada": false,
+    "generado_por": true,
+    "relaciones": true,
+    "valida_consume": true,
+    "afirma_atestacion": true
+   },
+   "esperado": "no_cumple"
+  },
+  {
+   "id": "SBOM-31",
+   "descripcion": "v198 afirmando atestacion que no tiene",
+   "estado": {
+    "inventario_completo": true,
+    "hashes_calzan": true,
+    "exclusiones_cerradas": true,
+    "formato_estandar": false,
+    "componentes": false,
+    "licencias": false,
+    "dependencias_externas": false,
+    "procedencia_artefactos": false,
+    "contenedores_anidados": false,
+    "certificados_claves": false,
+    "atestacion_firmada": false,
+    "generado_por": false,
+    "relaciones": false,
+    "valida_consume": false,
+    "afirma_atestacion": true
+   },
+   "esperado": "no_cumple"
+  },
+  {
+   "id": "SBOM-32",
+   "descripcion": "estado vacio",
+   "estado": {},
+   "esperado": "no_cumple"
+  },
+  {
+   "id": "SBOM-33",
+   "descripcion": "estado no dict",
+   "estado": "verde",
+   "esperado": "no_cumple"
+  },
+  {
+   "id": "SBOM-34",
+   "descripcion": "campo presente pero no medido (string)",
+   "estado": {
+    "inventario_completo": true,
+    "hashes_calzan": true,
+    "exclusiones_cerradas": true,
+    "formato_estandar": true,
+    "componentes": true,
+    "licencias": "AGPL",
+    "dependencias_externas": true,
+    "procedencia_artefactos": true,
+    "contenedores_anidados": true,
+    "certificados_claves": true,
+    "atestacion_firmada": true,
+    "generado_por": true,
+    "relaciones": true,
+    "valida_consume": true
+   },
+   "esperado": "parcial"
+  },
+  {
+   "id": "SBOM-35",
+   "descripcion": "campo ausente = faltante, no cumple por omision",
+   "estado": {
+    "inventario_completo": true,
+    "hashes_calzan": true,
+    "exclusiones_cerradas": true,
+    "formato_estandar": true,
+    "componentes": true,
+    "licencias": true,
+    "dependencias_externas": true,
+    "procedencia_artefactos": true,
+    "contenedores_anidados": true,
+    "certificados_claves": true,
+    "atestacion_firmada": true,
+    "generado_por": true,
+    "valida_consume": true
+   },
+   "esperado": "parcial"
+  }
+ ]
+}
