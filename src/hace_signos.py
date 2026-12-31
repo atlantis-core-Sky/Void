@@ -252,4 +252,4 @@ if __name__ == "__main__":
     destino = os.path.join(os.path.dirname(os.path.dirname(
         os.path.abspath(__file__))), "ejemplos", "signos.signos")
     open(destino, "w", encoding="utf-8").write(v.signos() + "\n")
-    print("signos.signos", len(v.nodes) + 1, "nodos ->", destino)
+    print("signos.signos", len(v.nodes) + 1, "nodos -> ejemplos/signos.signos")

@@ -28,7 +28,7 @@
 # signos -> voidc-auto y corre dejando recibo.
 # Solo biblioteca estandar. Sin emojis.
 # Uso: python3 ia/void_ia.py --help
-import argparse, hashlib, json, os, re, shutil
+import argparse, hashlib, json, os, re, shlex, shutil
 import subprocess, sys, tempfile, time
 
 RAIZ = os.path.dirname(os.path.dirname(
@@ -44,9 +44,14 @@ def _hash_archivo(ruta):
 
 def _rel(ruta):
     try:
-        return os.path.relpath(os.path.abspath(ruta), RAIZ)
+        rel = os.path.relpath(os.path.abspath(ruta), RAIZ)
     except Exception:
         return os.path.basename(str(ruta))
+    # Fuera del arbol: solo basename, sin filtrar
+    # la ruta local ni cadenas ../ en el JSON.
+    if rel == ".." or rel.startswith(".." + os.sep):
+        return os.path.basename(str(ruta))
+    return rel
 
 SIGNOS = {1: "◈", 2: "⟁", 3: "⚷", 4: "∅", 5: "▦",
           6: "◷", 7: "✓", 8: "№", 9: "↻", 10: "⌫",
@@ -1780,9 +1785,9 @@ def main():
         d = {"ok": d["valido"], "version": VERSION,
              "archivo": _rel(args.archivo),
              "hash_signos": _hash_archivo(args.archivo),
-             "codigo": None if d["valido"] else (primero.get("clase") if primero else "invalido"),
+             "codigo": None if d["valido"] else ((primero.get("clase") or ("signo_desconocido" if str(primero.get("causa", "")).startswith("signo desconocido") else "invalido")) if primero else "invalido"),
              "arreglo_minimo": None if d["valido"] else (primero.get("sugerencia") if primero else None),
-             "siguiente_comando": ("python3 void.py corre --json " + _rel(args.archivo)) if d["valido"] else ("python3 void.py diagnostica --json " + _rel(args.archivo)),
+             "siguiente_comando": ("python3 void.py corre --json " + shlex.quote(_rel(args.archivo))) if d["valido"] else ("python3 void.py diagnostica --json " + shlex.quote(_rel(args.archivo))),
              **d}
         if args.json:
             print(json.dumps(d, ensure_ascii=False,

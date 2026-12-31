@@ -3849,4 +3849,4 @@ if __name__ == "__main__":
     destino = os.path.join(os.path.dirname(os.path.dirname(
         os.path.abspath(__file__))), "ejemplos", "voidc.signos")
     open(destino, "w", encoding="utf-8").write(v.signos() + "\n")
-    print("voidc.signos", len(v.nodes) + 1, "nodos ->", destino)
+    print("voidc.signos", len(v.nodes) + 1, "nodos -> ejemplos/voidc.signos")
