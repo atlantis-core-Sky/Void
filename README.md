@@ -14,3 +14,5 @@ historica v1-v109, no el estado vigente.
 
 ## License
 VOID core: AGPL-3.0-only, copyright DK. Full text in LICENSE, scope in LICENSE-NOTICE.md. Commercial licensing only by signed agreement with DK, see COMMERCIAL.md. Experimental, no warranty, not production.
+
+Start: QUICKSTART.md
