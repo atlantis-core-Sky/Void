@@ -1,0 +1,111 @@
+.version 7.0
+.target sm_80
+.address_size 64
+
+.visible .entry void_kernel(
+    .param .u64 p_x,
+    .param .u64 p_y,
+    .param .u64 p_c
+) .maxntid 16, 16, 1
+{
+    .reg .pred %p<6>;
+    .reg .b32 %r<16>;
+    .reg .b64 %rd<10>;
+    .reg .f32 %f<5>;
+    .reg .b16 %h<4>;
+    .shared .align 2 .b16 sA[256];
+    .shared .align 2 .b16 sB[256];
+    ld.param.u64 %rd1, [p_x];
+    ld.param.u64 %rd2, [p_y];
+    ld.param.u64 %rd3, [p_c];
+    mov.u32 %r1, %ctaid.x;
+    mov.u32 %r2, %ctaid.y;
+    mov.u32 %r3, %tid.x;
+    mov.u32 %r4, %tid.y;
+    mul.lo.u32 %r5, %r2, 16;
+    add.u32 %r5, %r5, %r4;
+    mul.lo.u32 %r6, %r1, 16;
+    add.u32 %r6, %r6, %r3;
+    mul.lo.u32 %r7, %r4, 16;
+    add.u32 %r7, %r7, %r3;
+    cvta.to.shared.u64 %rd5, sA;
+    cvta.to.shared.u64 %rd6, sB;
+    mov.f32 %f1, 0f00000000;
+    mov.u32 %r8, 0;
+$L_tile:
+    setp.ge.u32 %p1, %r8, 32;
+    @%p1 bra $L_store;
+    mov.b16 %h1, 0;
+    setp.lt.u32 %p2, %r5, 32;
+    add.u32 %r11, %r8, %r3;
+    setp.lt.u32 %p3, %r11, 32;
+    and.pred %p2, %p2, %p3;
+    @!%p2 bra $L_a_cero;
+    mul.lo.u32 %r10, %r5, 32;
+    add.u32 %r10, %r10, %r11;
+    cvt.u64.u32 %rd4, %r10;
+    shl.b64 %rd4, %rd4, 1;
+    add.s64 %rd4, %rd1, %rd4;
+    ld.global.b16 %h1, [%rd4];
+$L_a_cero:
+    cvt.u64.u32 %rd7, %r7;
+    shl.b64 %rd7, %rd7, 1;
+    add.s64 %rd7, %rd5, %rd7;
+    st.shared.b16 [%rd7], %h1;
+    mov.b16 %h2, 0;
+    add.u32 %r11, %r8, %r4;
+    setp.lt.u32 %p2, %r11, 32;
+    setp.lt.u32 %p3, %r6, 32;
+    and.pred %p2, %p2, %p3;
+    @!%p2 bra $L_b_cero;
+    mul.lo.u32 %r10, %r11, 32;
+    add.u32 %r10, %r10, %r6;
+    cvt.u64.u32 %rd4, %r10;
+    shl.b64 %rd4, %rd4, 1;
+    add.s64 %rd4, %rd2, %rd4;
+    ld.global.b16 %h2, [%rd4];
+$L_b_cero:
+    cvt.u64.u32 %rd7, %r7;
+    shl.b64 %rd7, %rd7, 1;
+    add.s64 %rd7, %rd6, %rd7;
+    st.shared.b16 [%rd7], %h2;
+    bar.sync 0;
+    mov.u32 %r9, 0;
+$L_kk:
+    setp.ge.u32 %p1, %r9, 16;
+    @%p1 bra $L_kk_fin;
+    mul.lo.u32 %r10, %r4, 16;
+    add.u32 %r10, %r10, %r9;
+    cvt.u64.u32 %rd7, %r10;
+    shl.b64 %rd7, %rd7, 1;
+    add.s64 %rd7, %rd5, %rd7;
+    ld.shared.b16 %h1, [%rd7];
+    mul.lo.u32 %r10, %r9, 16;
+    add.u32 %r10, %r10, %r3;
+    cvt.u64.u32 %rd7, %r10;
+    shl.b64 %rd7, %rd7, 1;
+    add.s64 %rd7, %rd6, %rd7;
+    ld.shared.b16 %h2, [%rd7];
+    cvt.f32.f16 %f2, %h1;
+    cvt.f32.f16 %f3, %h2;
+    fma.rn.f32 %f1, %f2, %f3, %f1;
+    add.u32 %r9, %r9, 1;
+    bra $L_kk;
+$L_kk_fin:
+    bar.sync 0;
+    add.u32 %r8, %r8, 16;
+    bra $L_tile;
+$L_store:
+    setp.lt.u32 %p2, %r5, 32;
+    setp.lt.u32 %p3, %r6, 32;
+    and.pred %p2, %p2, %p3;
+    @!%p2 bra $L_done;
+    mul.lo.u32 %r10, %r5, 32;
+    add.u32 %r10, %r10, %r6;
+    cvt.u64.u32 %rd4, %r10;
+    shl.b64 %rd4, %rd4, 2;
+    add.s64 %rd4, %rd3, %rd4;
+    st.global.f32 [%rd4], %f1;
+$L_done:
+    ret;
+}

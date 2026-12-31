@@ -1,0 +1,477 @@
+{
+  "spec_version": "0.148-rc1",
+  "version_void": 148,
+  "candidata_estable": true,
+  "es_1_0": false,
+  "bloqueos_1_0": [
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C11",
+    "C12",
+    "C13"
+  ],
+  "congelado": {
+    "ops": "numeros y signos 1..83 exactos; ninguna op se renumera ni se reusa",
+    "formas": "FORMA=1 caza, FORMA=2 revoca, FORMA=3 computo general; conjuntos declarativos cerrados de 1/2",
+    "void2": "magia A7 02, varint canonico base128 little-endian max 10 bytes, u64 sin envoltura",
+    "huella": "FNV-1a 32 sobre la codificacion sin el nodo huella, nodo final op 13 con b=0",
+    "canonico": "ningun campo ignorado lleva valor; texto una linea, omision exacta, decimal sin cero inicial",
+    "llaves": "efecto sin su llave no compila; prohibicion SIN_DISCO/SIN_RED_ENVIAR/SIN_AZAR veta aunque haya llave; destino EXTERNA/6 clavado en la llave, nunca en registros",
+    "rechazo": "exit 9 sin tocar el archivo de salida en conversion y compilacion",
+    "registros": "r0..r7 u64 que nacen en 0, aritmetica mod 2^64"
+  },
+  "cambio_permitido": [
+    "ops nuevas desde 84 sin tocar 1..83",
+    "programas y modulos nuevos del catalogo",
+    "sub-ops nuevas solo donde antes rechazaba, declaradas como cambio menor de spec",
+    "herramientas y docs que no cambien la semantica congelada"
+  ],
+  "ruptura_exige_spec_mayor": [
+    "renumerar o reusar una op o un signo",
+    "cambiar FORMA, VOID2, huella o canonico",
+    "cambiar la semantica de una llave o prohibicion congelada",
+    "aceptar lo que la spec congelada rechaza fuera de sub-op nueva declarada"
+  ],
+  "ops": [
+    {
+      "op": 1,
+      "nombre": "FORMA",
+      "signo": "◈"
+    },
+    {
+      "op": 2,
+      "nombre": "FLUJO_CAZA",
+      "signo": "⟁"
+    },
+    {
+      "op": 3,
+      "nombre": "LLAVE_RED_LEER",
+      "signo": "⚷"
+    },
+    {
+      "op": 4,
+      "nombre": "SIN_DISCO",
+      "signo": "∅"
+    },
+    {
+      "op": 5,
+      "nombre": "ARENA",
+      "signo": "▦"
+    },
+    {
+      "op": 6,
+      "nombre": "PRESUPUESTO_MS",
+      "signo": "◷"
+    },
+    {
+      "op": 7,
+      "nombre": "PRUEBA_RIESGO",
+      "signo": "✓"
+    },
+    {
+      "op": 8,
+      "nombre": "N",
+      "signo": "№"
+    },
+    {
+      "op": 9,
+      "nombre": "REPS",
+      "signo": "↻"
+    },
+    {
+      "op": 10,
+      "nombre": "EFECTO_DISCO",
+      "signo": "⌫"
+    },
+    {
+      "op": 11,
+      "nombre": "EFECTO_RED_ENVIAR",
+      "signo": "⇪"
+    },
+    {
+      "op": 12,
+      "nombre": "SIN_RED_ENVIAR",
+      "signo": "⊘"
+    },
+    {
+      "op": 13,
+      "nombre": "HUELLA",
+      "signo": "⍟"
+    },
+    {
+      "op": 14,
+      "nombre": "LLAVE_DISCO_LEER",
+      "signo": "⚿"
+    },
+    {
+      "op": 15,
+      "nombre": "FUENTE_ARCHIVO",
+      "signo": "▤"
+    },
+    {
+      "op": 16,
+      "nombre": "ACCION_REVOCA_SIM",
+      "signo": "⦸"
+    },
+    {
+      "op": 17,
+      "nombre": "LLAVE_SESION_REVOCAR",
+      "signo": "⚸"
+    },
+    {
+      "op": 18,
+      "nombre": "HUMANO_APRUEBA",
+      "signo": "⍰"
+    },
+    {
+      "op": 19,
+      "nombre": "SOMBRA",
+      "signo": "◐"
+    },
+    {
+      "op": 20,
+      "nombre": "REGISTRO",
+      "signo": "⧗"
+    },
+    {
+      "op": 21,
+      "nombre": "CONST",
+      "signo": "◆"
+    },
+    {
+      "op": 22,
+      "nombre": "MOV",
+      "signo": "⇄"
+    },
+    {
+      "op": 23,
+      "nombre": "ADD",
+      "signo": "⊕"
+    },
+    {
+      "op": 24,
+      "nombre": "SUB",
+      "signo": "⊖"
+    },
+    {
+      "op": 25,
+      "nombre": "MUL",
+      "signo": "⊗"
+    },
+    {
+      "op": 26,
+      "nombre": "DIV",
+      "signo": "∕"
+    },
+    {
+      "op": 27,
+      "nombre": "MOD",
+      "signo": "%"
+    },
+    {
+      "op": 28,
+      "nombre": "AND",
+      "signo": "∧"
+    },
+    {
+      "op": 29,
+      "nombre": "OR",
+      "signo": "∨"
+    },
+    {
+      "op": 30,
+      "nombre": "XOR",
+      "signo": "⊻"
+    },
+    {
+      "op": 31,
+      "nombre": "SHL",
+      "signo": "≪"
+    },
+    {
+      "op": 32,
+      "nombre": "SHR",
+      "signo": "≫"
+    },
+    {
+      "op": 33,
+      "nombre": "CMP",
+      "signo": "≟"
+    },
+    {
+      "op": 34,
+      "nombre": "JMP",
+      "signo": "↪"
+    },
+    {
+      "op": 35,
+      "nombre": "JZ",
+      "signo": "◌"
+    },
+    {
+      "op": 36,
+      "nombre": "JNZ",
+      "signo": "●"
+    },
+    {
+      "op": 37,
+      "nombre": "JEQ",
+      "signo": "="
+    },
+    {
+      "op": 38,
+      "nombre": "JNE",
+      "signo": "≠"
+    },
+    {
+      "op": 39,
+      "nombre": "JB",
+      "signo": "<"
+    },
+    {
+      "op": 40,
+      "nombre": "JAE",
+      "signo": "≥"
+    },
+    {
+      "op": 41,
+      "nombre": "JL",
+      "signo": "≺"
+    },
+    {
+      "op": 42,
+      "nombre": "JGE",
+      "signo": "≽"
+    },
+    {
+      "op": 43,
+      "nombre": "LABEL",
+      "signo": "⚑"
+    },
+    {
+      "op": 44,
+      "nombre": "LOAD8",
+      "signo": "↓"
+    },
+    {
+      "op": 45,
+      "nombre": "STORE8",
+      "signo": "↑"
+    },
+    {
+      "op": 46,
+      "nombre": "LOAD64",
+      "signo": "⇓"
+    },
+    {
+      "op": 47,
+      "nombre": "STORE64",
+      "signo": "⇑"
+    },
+    {
+      "op": 48,
+      "nombre": "ALLOC",
+      "signo": "▣"
+    },
+    {
+      "op": 49,
+      "nombre": "PRINT",
+      "signo": "⎙"
+    },
+    {
+      "op": 50,
+      "nombre": "EXIT",
+      "signo": "⏻"
+    },
+    {
+      "op": 51,
+      "nombre": "CALL",
+      "signo": "⤴"
+    },
+    {
+      "op": 52,
+      "nombre": "RET",
+      "signo": "⤵"
+    },
+    {
+      "op": 53,
+      "nombre": "PUSH",
+      "signo": "⇩"
+    },
+    {
+      "op": 54,
+      "nombre": "POP",
+      "signo": "⇧"
+    },
+    {
+      "op": 55,
+      "nombre": "READFILE",
+      "signo": "⇥"
+    },
+    {
+      "op": 56,
+      "nombre": "WRITEFILE",
+      "signo": "⇤"
+    },
+    {
+      "op": 57,
+      "nombre": "LLAVE_DISCO_ESCRIBIR",
+      "signo": "⚶"
+    },
+    {
+      "op": 58,
+      "nombre": "LOAD8X",
+      "signo": "{"
+    },
+    {
+      "op": 59,
+      "nombre": "STORE8X",
+      "signo": "}"
+    },
+    {
+      "op": 60,
+      "nombre": "LOAD64X",
+      "signo": "["
+    },
+    {
+      "op": 61,
+      "nombre": "STORE64X",
+      "signo": "]"
+    },
+    {
+      "op": 62,
+      "nombre": "ADD64X",
+      "signo": "+"
+    },
+    {
+      "op": 63,
+      "nombre": "VEC",
+      "signo": "~"
+    },
+    {
+      "op": 64,
+      "nombre": "HILO",
+      "signo": "@"
+    },
+    {
+      "op": 65,
+      "nombre": "LLAVE_HILO",
+      "signo": "§"
+    },
+    {
+      "op": 66,
+      "nombre": "ANCHO",
+      "signo": "≋"
+    },
+    {
+      "op": 67,
+      "nombre": "RED",
+      "signo": "⌁"
+    },
+    {
+      "op": 68,
+      "nombre": "LLAVE_RED",
+      "signo": "⚴"
+    },
+    {
+      "op": 69,
+      "nombre": "TIEMPO",
+      "signo": "⏱"
+    },
+    {
+      "op": 70,
+      "nombre": "LLAVE_TIEMPO",
+      "signo": "⌛"
+    },
+    {
+      "op": 71,
+      "nombre": "ARCHIVO",
+      "signo": "▥"
+    },
+    {
+      "op": 72,
+      "nombre": "LLAVE_ARCHIVO_LEER",
+      "signo": "⚹"
+    },
+    {
+      "op": 73,
+      "nombre": "LLAVE_ARCHIVO_ESCRIBIR",
+      "signo": "⚺"
+    },
+    {
+      "op": 74,
+      "nombre": "EXTERNA",
+      "signo": "⌖"
+    },
+    {
+      "op": 75,
+      "nombre": "LLAVE_EXTERNA",
+      "signo": "⚳"
+    },
+    {
+      "op": 76,
+      "nombre": "AZAR",
+      "signo": "⚄"
+    },
+    {
+      "op": 77,
+      "nombre": "LLAVE_AZAR",
+      "signo": "⚅"
+    },
+    {
+      "op": 78,
+      "nombre": "SIN_AZAR",
+      "signo": "⊝"
+    },
+    {
+      "op": 79,
+      "nombre": "EXTERNA6",
+      "signo": "⬡"
+    },
+    {
+      "op": 80,
+      "nombre": "LLAVE_EXTERNA6",
+      "signo": "⬢"
+    },
+    {
+      "op": 81,
+      "nombre": "LLAVE_EXTERNA6B",
+      "signo": "⬣"
+    },
+    {
+      "op": 82,
+      "nombre": "RED6",
+      "signo": "⬤"
+    },
+    {
+      "op": 83,
+      "nombre": "LLAVE_RED6",
+      "signo": "⬥"
+    }
+  ],
+  "archivos_spec": [
+    {
+      "ruta": "ia/ESPECIFICACION.md",
+      "bytes": 14187,
+      "sha256": "a3ebf2ae2c1003bd59ae47a3924bd729d6788b454b5f3aeb0c97137ebdd9f685"
+    },
+    {
+      "ruta": "ESPECIFICACION-DEEPSEEK.md",
+      "bytes": 13118,
+      "sha256": "d7b69f07dfa48889c6edab97bc460258aa6dc8952cedbf3d6475191a82e0c0ee"
+    },
+    {
+      "ruta": "ia/void_ia.py",
+      "bytes": 69904,
+      "sha256": "a8b83dad742137f08bea5b5669d1a0c0ccddc9d2d643cc71c91c598d0e6cbdfc"
+    },
+    {
+      "ruta": "src/voidc.py",
+      "bytes": 199067,
+      "sha256": "58e52b7673edcbd96150e0716dc404c6b903ef67f73b5570f58ec5fdb4997916"
+    }
+  ],
+  "nota": "descongelar exige version nueva de spec con recibo y migracion; tocar un archivo de spec sin regenerar este congelado sale 9 a proposito"
+}

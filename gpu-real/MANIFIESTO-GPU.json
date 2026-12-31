@@ -1,0 +1,67 @@
+{
+  "version": 146,
+  "algoritmo": "sha256",
+  "nota": "hashes del paquete GPU v146; gpu_real solo con recibo de dispatch Vulkan en hardware real, C12",
+  "archivos": [
+    {
+      "ruta": "README.md",
+      "bytes": 2599,
+      "sha256": "bd7a9cb298dc333214097a791b75c9ce80da81519544f51de11c3704d56b9d51"
+    },
+    {
+      "ruta": "corre-gpu.py",
+      "bytes": 35661,
+      "sha256": "79e9e14f554c0696e57fa75a140761cdcb914f2ff8f5d2e5e1eb513b0182dc58"
+    },
+    {
+      "ruta": "kernels/matmul-f16.ptx",
+      "bytes": 2765,
+      "sha256": "e4f82a3f8ddc09738ef654f016e763cf7fe9bca3644902ae88bafe369e695eed"
+    },
+    {
+      "ruta": "kernels/matmul-f16.spv",
+      "bytes": 3848,
+      "sha256": "4051fb7fe1e8f3d02a2ba0e75195754b17cffb74ec478b2980bb81c7e6e168ec"
+    },
+    {
+      "ruta": "kernels/matmul-f32.ptx",
+      "bytes": 1434,
+      "sha256": "7bcdcb0e73a50d12e403f54e539e58cd7ac46ddef0853b75375d6f0a5236be7e"
+    },
+    {
+      "ruta": "kernels/matmul-f32.spv",
+      "bytes": 2200,
+      "sha256": "09e9e8da9b7ba5a9322690c05deec340257a41fd1013e704f58fa3b7008c6681"
+    },
+    {
+      "ruta": "kernels/suma-i32.ptx",
+      "bytes": 926,
+      "sha256": "616b0914204bade68ace32d47e127b261692333c2f3dabf1e1cfa691e299bc7a"
+    },
+    {
+      "ruta": "kernels/suma-i32.spv",
+      "bytes": 1112,
+      "sha256": "66d77f806b2c9ff9e3a58cfa2fa62a695e69ac62c9114f90a7609d45fad0e636"
+    },
+    {
+      "ruta": "puerta.py",
+      "bytes": 78271,
+      "sha256": "82a1f4b0d79d3c234950fe5095fc20eb381f9913e896de10b0333ef787853baf"
+    },
+    {
+      "ruta": "specs/matmul-f16.bin",
+      "bytes": 72,
+      "sha256": "44c5abb70dd52e4245193b66d57bf2164fd1826e10c41508c7d66b51bb31833f"
+    },
+    {
+      "ruta": "specs/matmul-f32.bin",
+      "bytes": 72,
+      "sha256": "99309291880886af5073bce05d464b527c39138ef96437dcf9b5b569ec314b03"
+    },
+    {
+      "ruta": "specs/suma-i32.bin",
+      "bytes": 56,
+      "sha256": "5cffa9f2304c3207aa2daea1ece00b6b9a655e0b9a45821ca11ef3976208cd1f"
+    }
+  ]
+}
