@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "agente": "ia-externa",
+  "capacidades": [
+    "arena",
+    "registro"
+  ],
+  "externa_destinos": [],
+  "externa6_destinos": [],
+  "max_nodos": 1000,
+  "vence_unix": 1798761600
+}

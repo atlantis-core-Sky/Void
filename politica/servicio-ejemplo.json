@@ -1,0 +1,1 @@
+{"agentes_por_uid":{"10002":"ia-externa"},"gid_ia":10002,"gid_servicio":10001,"manifiesto":"manifiesto-despliegue.json","max_programa_bytes":2097152,"memoria_mb":512,"politica":"politica.firmada.json","publica":"clave-publica.txt","salida_max_bytes":262144,"socket":"../run/servicio.sock","socket_modo":"0660","timeout_segundos":30,"uid_servicio":10001,"version":2}
