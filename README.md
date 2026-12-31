@@ -13,6 +13,17 @@ A human gives the logic. An LLM writes VOID as dense signs/graph nodes, declares
 - A native compiler path: validated VOID programs can compile and run as native code.
 - A receipt system: output, exit, fingerprint and errors come back measurable, not as vibes.
 
+## What it is for
+
+- Local private tools without cloud: an LLM builds a small VOID program, you approve its keys, it runs locally and leaves a receipt.
+- Agents with memory and budget: tasks, data and limits declared up front, results checked instead of trusted.
+- Data and task automation: totals, checks, file work and repeatable jobs with exact permissions.
+- IAM and security review: identity routes, veto/revocation checks and hostile-case testing inside a declared frontier.
+- Testing AI-written code: paste the logic, run it in the cage, see what it touched, attempted or was rejected for.
+- Research: break the frontier, publish receipts, measure false positives and speed per task.
+
+The point is not that humans learn VOID syntax. The point is that a human gives logic, an LLM writes signs, VOID enforces keys, and the receipt proves what happened.
+
 ## What VOID is not
 
 - Not 1.0. Not production. `listo_para_1_0=false`.
