@@ -1,4 +1,6 @@
-# void — paquete publico candidata
+# VOID
+Start here: QUICKSTART.md
+Need Linux x86-64, Python 3, git.
 
 Candidata no cerrada, listo_para_1_0=false. No es 1.0 de
 produccion; residuales y bloqueos C08..C13 en el recibo.
@@ -14,5 +16,3 @@ historica v1-v109, no el estado vigente.
 
 ## License
 VOID core: AGPL-3.0-only, copyright DK. Full text in LICENSE, scope in LICENSE-NOTICE.md. Commercial licensing only by signed agreement with DK, see COMMERCIAL.md. Experimental, no warranty, not production.
-
-Start: QUICKSTART.md
