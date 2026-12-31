@@ -1,0 +1,234 @@
+{
+ "casos": [
+  {
+   "id": "ENT-01",
+   "cadena": "servicio",
+   "representacion": "texto",
+   "bytes": 1170025,
+   "acepta": true,
+   "motivo": "ok",
+   "nodos": 45003
+  },
+  {
+   "id": "ENT-04",
+   "cadena": "compuerta",
+   "representacion": "texto",
+   "bytes": 1170025,
+   "acepta": true,
+   "motivo": "ok",
+   "nodos": 45003
+  },
+  {
+   "id": "ENT-02",
+   "cadena": "servicio",
+   "representacion": "texto",
+   "bytes": 2340025,
+   "acepta": true,
+   "motivo": "ok",
+   "nodos": 90003
+  },
+  {
+   "id": "ENT-05",
+   "cadena": "compuerta",
+   "representacion": "texto",
+   "bytes": 2340025,
+   "acepta": true,
+   "motivo": "ok",
+   "nodos": 90003
+  },
+  {
+   "id": "ENT-03",
+   "cadena": "servicio",
+   "representacion": "texto",
+   "bytes": 2599765,
+   "acepta": true,
+   "motivo": "ok",
+   "nodos": 99993
+  },
+  {
+   "id": "ENT-06",
+   "cadena": "compuerta",
+   "representacion": "texto",
+   "bytes": 2599765,
+   "acepta": true,
+   "motivo": "ok",
+   "nodos": 99993
+  },
+  {
+   "id": "ENT-07",
+   "cadena": "signos",
+   "representacion": "texto",
+   "bytes": 4599955,
+   "acepta": true,
+   "motivo": "ok",
+   "nodos": 99999
+  },
+  {
+   "id": "ENT-08",
+   "cadena": "signos",
+   "representacion": "texto",
+   "bytes": 4599956,
+   "acepta": false,
+   "motivo": "entrada_enorme",
+   "nodos": 99999
+  },
+  {
+   "id": "ENT-09",
+   "cadena": "compuerta",
+   "representacion": "texto",
+   "bytes": 5200010,
+   "acepta": false,
+   "motivo": "entrada_enorme"
+  },
+  {
+   "id": "ENT-10",
+   "cadena": "void_ia",
+   "representacion": "texto",
+   "bytes": 1000000000,
+   "acepta": false,
+   "motivo": "entrada_enorme"
+  },
+  {
+   "id": "ENT-11",
+   "cadena": "wasm",
+   "representacion": "binario",
+   "bytes": 2097152,
+   "acepta": true,
+   "motivo": "ok",
+   "nodos": 99999
+  },
+  {
+   "id": "ENT-12",
+   "cadena": "wasm",
+   "representacion": "binario",
+   "bytes": 2097153,
+   "acepta": false,
+   "motivo": "entrada_enorme",
+   "nodos": 99999
+  },
+  {
+   "id": "ENT-13",
+   "cadena": "arm",
+   "representacion": "binario",
+   "bytes": 2099808,
+   "acepta": false,
+   "motivo": "entrada_enorme",
+   "nodos": 99993
+  },
+  {
+   "id": "ENT-14",
+   "cadena": "voidc-auto",
+   "representacion": "binario",
+   "bytes": 2099808,
+   "acepta": false,
+   "motivo": "entrada_enorme",
+   "nodos": 99993
+  },
+  {
+   "id": "ENT-15",
+   "cadena": "oraculo",
+   "representacion": "binario",
+   "bytes": 2099808,
+   "acepta": false,
+   "motivo": "entrada_enorme",
+   "nodos": 99993
+  },
+  {
+   "id": "ENT-16",
+   "cadena": "wasm",
+   "representacion": "binario",
+   "bytes": 1099908,
+   "acepta": true,
+   "motivo": "ok",
+   "nodos": 99993
+  },
+  {
+   "id": "ENT-17",
+   "cadena": "compuerta",
+   "representacion": "texto",
+   "bytes": 2340025,
+   "acepta": false,
+   "motivo": "entrada_enorme",
+   "nodos": 90003,
+   "cota_operador": 2097152
+  },
+  {
+   "id": "ENT-18",
+   "cadena": "servicio",
+   "representacion": "texto",
+   "bytes": 2340025,
+   "acepta": true,
+   "motivo": "ok",
+   "nodos": 90003,
+   "cota_operador": 99999999
+  },
+  {
+   "id": "ENT-19",
+   "cadena": "servicio",
+   "representacion": "texto",
+   "bytes": 100,
+   "acepta": false,
+   "motivo": "cota_operador_invalida",
+   "nodos": 10,
+   "cota_operador": 512
+  },
+  {
+   "id": "ENT-20",
+   "cadena": "wasm",
+   "representacion": "binario",
+   "bytes": 100,
+   "acepta": false,
+   "motivo": "nodos_enorme",
+   "nodos": 100000
+  },
+  {
+   "id": "ENT-21",
+   "cadena": "arm",
+   "representacion": "binario",
+   "bytes": 100,
+   "acepta": false,
+   "motivo": "nodos_invalidos",
+   "nodos": 2
+  },
+  {
+   "id": "ENT-22",
+   "cadena": "void_ia",
+   "representacion": "json",
+   "bytes": 8388608,
+   "acepta": true,
+   "motivo": "ok"
+  },
+  {
+   "id": "ENT-23",
+   "cadena": "void_ia",
+   "representacion": "json",
+   "bytes": 8388609,
+   "acepta": false,
+   "motivo": "entrada_enorme"
+  },
+  {
+   "id": "ENT-24",
+   "cadena": "desconocida",
+   "representacion": "texto",
+   "bytes": 10,
+   "acepta": false,
+   "motivo": "cadena_desconocida"
+  },
+  {
+   "id": "ENT-25",
+   "cadena": "wasm",
+   "representacion": "raro",
+   "bytes": 10,
+   "acepta": false,
+   "motivo": "representacion_desconocida"
+  },
+  {
+   "id": "ENT-26",
+   "cadena": "compuerta",
+   "representacion": "texto",
+   "bytes": -1,
+   "acepta": false,
+   "motivo": "bytes_invalidos"
+  }
+ ]
+}

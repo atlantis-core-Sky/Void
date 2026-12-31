@@ -1,0 +1,73 @@
+{
+ "formato": "VOID-CRED2/VOID-CRED1",
+ "casos": [
+  {
+   "nombre": "viejo acepta en ventana",
+   "esperado": "segun runner"
+  },
+  {
+   "nombre": "nuevo acepta y retira viejo",
+   "esperado": "segun runner"
+  },
+  {
+   "nombre": "contador global: replay cruzando kid veta",
+   "esperado": "segun runner"
+  },
+  {
+   "nombre": "ventana vencida: viejo veta, nuevo entra",
+   "esperado": "segun runner"
+  },
+  {
+   "nombre": "ventana eterna o vencida al emitir veta 4207",
+   "esperado": "segun runner"
+  },
+  {
+   "nombre": "kid desconocido veta",
+   "esperado": "segun runner"
+  },
+  {
+   "nombre": "firma de viejo con kid nuevo veta",
+   "esperado": "segun runner"
+  },
+  {
+   "nombre": "audiencia de otro despliegue veta",
+   "esperado": "segun runner"
+  },
+  {
+   "nombre": "audiencia no depende del modulo IdP",
+   "esperado": "segun runner"
+  },
+  {
+   "nombre": "epoca salta veta 4205",
+   "esperado": "segun runner"
+  },
+  {
+   "nombre": "misma clave rota veta 4206",
+   "esperado": "segun runner"
+  },
+  {
+   "nombre": "kid repetido veta 4204",
+   "esperado": "segun runner"
+  },
+  {
+   "nombre": "credencial igual a IdP veta 4202",
+   "esperado": "segun runner"
+  },
+  {
+   "nombre": "modulo par o corto veta 4201",
+   "esperado": "segun runner"
+  },
+  {
+   "nombre": "formato laxo veta 4200",
+   "esperado": "segun runner"
+  },
+  {
+   "nombre": "CRED1 solo nuevo: viejo veta",
+   "esperado": "segun runner"
+  },
+  {
+   "nombre": "expira ventana auth veta",
+   "esperado": "segun runner"
+  }
+ ]
+}

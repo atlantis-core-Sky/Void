@@ -1,0 +1,884 @@
+{
+  "bloqueos_1_0": [
+    "C08",
+    "C09",
+    "C10",
+    "C11",
+    "C12",
+    "C13"
+  ],
+  "candidata_version": "0.205-rc1",
+  "conteo": {
+    "PASS": 10,
+    "PARTIAL": 66,
+    "FAIL": 8,
+    "UNVERIFIED": 1,
+    "NOT APPLICABLE": 1
+  },
+  "filas": [
+    {
+      "area": "paquete publico sin claves privadas",
+      "bloquea_1_0": false,
+      "comando": "python3 auditoria/audita.py --publico --sin-valida",
+      "estado": "PASS",
+      "evidencia": "auditoria/CRITERIOS-1.0.md C01; insignia o verificador citado ahi, medido solo en su alcance declarado",
+      "id": "C01",
+      "limite": "pasa en el alcance del criterio; no implica 1.0",
+      "ruta_cierre": "mantener regresion; ampliar alcance solo con evidencia nueva medida"
+    },
+    {
+      "area": "manifiesto firmado y rotacion vigente",
+      "bloquea_1_0": false,
+      "comando": "python3 confianza/valida.py --publico",
+      "estado": "PASS",
+      "evidencia": "auditoria/CRITERIOS-1.0.md C02; insignia o verificador citado ahi, medido solo en su alcance declarado",
+      "id": "C02",
+      "limite": "pasa en el alcance del criterio; no implica 1.0",
+      "ruta_cierre": "mantener regresion; ampliar alcance solo con evidencia nueva medida"
+    },
+    {
+      "area": "punto fijo x86 voidc-auto byte a byte",
+      "bloquea_1_0": false,
+      "comando": "python3 confianza/valida.py --publico",
+      "estado": "PASS",
+      "evidencia": "auditoria/CRITERIOS-1.0.md C03; insignia o verificador citado ahi, medido solo en su alcance declarado",
+      "id": "C03",
+      "limite": "pasa en el alcance del criterio; no implica 1.0",
+      "ruta_cierre": "mantener regresion; ampliar alcance solo con evidencia nueva medida"
+    },
+    {
+      "area": "rechazos fail-closed huella y llaves",
+      "bloquea_1_0": false,
+      "comando": "python3 confianza/valida.py --publico",
+      "estado": "PASS",
+      "evidencia": "auditoria/CRITERIOS-1.0.md C04; insignia o verificador citado ahi, medido solo en su alcance declarado",
+      "id": "C04",
+      "limite": "pasa en el alcance del criterio; no implica 1.0",
+      "ruta_cierre": "mantener regresion; ampliar alcance solo con evidencia nueva medida"
+    },
+    {
+      "area": "catalogo contra signos en disco",
+      "bloquea_1_0": false,
+      "comando": "python3 auditoria/audita.py --publico --sin-valida",
+      "estado": "PASS",
+      "evidencia": "auditoria/CRITERIOS-1.0.md C05; insignia o verificador citado ahi, medido solo en su alcance declarado",
+      "id": "C05",
+      "limite": "pasa en el alcance del criterio; no implica 1.0",
+      "ruta_cierre": "mantener regresion; ampliar alcance solo con evidencia nueva medida"
+    },
+    {
+      "area": "punto fijo ARM gen1=gen2=gen3 en simulador",
+      "bloquea_1_0": false,
+      "comando": "python3 confianza/valida.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "auditoria/CRITERIOS-1.0.md C06; insignia o verificador citado ahi, medido solo en su alcance declarado",
+      "id": "C06",
+      "limite": "alcance medido parcial: no es garantia general de produccion ni auditoria formal",
+      "ruta_cierre": "mantener regresion; ampliar alcance solo con evidencia nueva medida"
+    },
+    {
+      "area": "ARM nativo en hardware real",
+      "bloquea_1_0": false,
+      "comando": "python3 confianza/valida.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "auditoria/CRITERIOS-1.0.md C07; insignia o verificador citado ahi, medido solo en su alcance declarado",
+      "id": "C07",
+      "limite": "alcance medido parcial: no es garantia general de produccion ni auditoria formal",
+      "ruta_cierre": "mantener regresion; ampliar alcance solo con evidencia nueva medida"
+    },
+    {
+      "area": "proveedor IAM real Keycloak/Entra/Okta",
+      "bloquea_1_0": true,
+      "comando": "python3 confianza/valida.py --publico",
+      "estado": "FAIL",
+      "evidencia": "auditoria/CRITERIOS-1.0.md C08; insignia o verificador citado ahi, medido solo en su alcance declarado",
+      "id": "C08",
+      "limite": "bloqueo externo abierto: sin recibo de tenant/hardware/ceremonia/auditor/GPU/TLS produccion no cierra",
+      "ruta_cierre": "cerrar con recibo externo reproducible y re-correr valida completa"
+    },
+    {
+      "area": "ancla monotona otra maquina/TPM/HSM",
+      "bloquea_1_0": true,
+      "comando": "python3 confianza/valida.py --publico",
+      "estado": "FAIL",
+      "evidencia": "auditoria/CRITERIOS-1.0.md C09; insignia o verificador citado ahi, medido solo en su alcance declarado",
+      "id": "C09",
+      "limite": "bloqueo externo abierto: sin recibo de tenant/hardware/ceremonia/auditor/GPU/TLS produccion no cierra",
+      "ruta_cierre": "cerrar con recibo externo reproducible y re-correr valida completa"
+    },
+    {
+      "area": "claves de produccion raiz offline/HSM",
+      "bloquea_1_0": true,
+      "comando": "python3 confianza/valida.py --publico",
+      "estado": "FAIL",
+      "evidencia": "auditoria/CRITERIOS-1.0.md C10; insignia o verificador citado ahi, medido solo en su alcance declarado",
+      "id": "C10",
+      "limite": "bloqueo externo abierto: sin recibo de tenant/hardware/ceremonia/auditor/GPU/TLS produccion no cierra",
+      "ruta_cierre": "cerrar con recibo externo reproducible y re-correr valida completa"
+    },
+    {
+      "area": "auditoria externa independiente",
+      "bloquea_1_0": true,
+      "comando": "python3 confianza/valida.py --publico",
+      "estado": "FAIL",
+      "evidencia": "auditoria/CRITERIOS-1.0.md C11; insignia o verificador citado ahi, medido solo en su alcance declarado",
+      "id": "C11",
+      "limite": "bloqueo externo abierto: sin recibo de tenant/hardware/ceremonia/auditor/GPU/TLS produccion no cierra",
+      "ruta_cierre": "cerrar con recibo externo reproducible y re-correr valida completa"
+    },
+    {
+      "area": "kernel GPU real ejecutado",
+      "bloquea_1_0": true,
+      "comando": "python3 confianza/valida.py --publico",
+      "estado": "FAIL",
+      "evidencia": "auditoria/CRITERIOS-1.0.md C12; insignia o verificador citado ahi, medido solo en su alcance declarado",
+      "id": "C12",
+      "limite": "bloqueo externo abierto: sin recibo de tenant/hardware/ceremonia/auditor/GPU/TLS produccion no cierra",
+      "ruta_cierre": "cerrar con recibo externo reproducible y re-correr valida completa"
+    },
+    {
+      "area": "TLS de produccion cadena/SNI/ALPN",
+      "bloquea_1_0": true,
+      "comando": "python3 confianza/valida.py --publico",
+      "estado": "FAIL",
+      "evidencia": "auditoria/CRITERIOS-1.0.md C13; insignia o verificador citado ahi, medido solo en su alcance declarado",
+      "id": "C13",
+      "limite": "bloqueo externo abierto: sin recibo de tenant/hardware/ceremonia/auditor/GPU/TLS produccion no cierra",
+      "ruta_cierre": "cerrar con recibo externo reproducible y re-correr valida completa"
+    },
+    {
+      "area": "insignias IAM/IdP desde paquete publico",
+      "bloquea_1_0": false,
+      "comando": "python3 confianza/valida.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "auditoria/CRITERIOS-1.0.md C14; insignia o verificador citado ahi, medido solo en su alcance declarado",
+      "id": "C14",
+      "limite": "alcance medido parcial: no es garantia general de produccion ni auditoria formal",
+      "ruta_cierre": "mantener regresion; ampliar alcance solo con evidencia nueva medida"
+    },
+    {
+      "area": "politica externa de capacidades IA",
+      "bloquea_1_0": false,
+      "comando": "python3 confianza/valida.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "auditoria/CRITERIOS-1.0.md C15; insignia o verificador citado ahi, medido solo en su alcance declarado",
+      "id": "C15",
+      "limite": "alcance medido parcial: no es garantia general de produccion ni auditoria formal",
+      "ruta_cierre": "mantener regresion; ampliar alcance solo con evidencia nueva medida"
+    },
+    {
+      "area": "aislamiento IA/compuerta servicio endurecido",
+      "bloquea_1_0": false,
+      "comando": "python3 confianza/valida.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "auditoria/CRITERIOS-1.0.md C16; insignia o verificador citado ahi, medido solo en su alcance declarado",
+      "id": "C16",
+      "limite": "alcance medido parcial: no es garantia general de produccion ni auditoria formal",
+      "ruta_cierre": "mantener regresion; ampliar alcance solo con evidencia nueva medida"
+    },
+    {
+      "area": "spec congelada candidata estable",
+      "bloquea_1_0": false,
+      "comando": "python3 confianza/valida.py --publico",
+      "estado": "PASS",
+      "evidencia": "auditoria/CRITERIOS-1.0.md C17; insignia o verificador citado ahi, medido solo en su alcance declarado",
+      "id": "C17",
+      "limite": "pasa en el alcance del criterio; no implica 1.0",
+      "ruta_cierre": "mantener regresion; ampliar alcance solo con evidencia nueva medida"
+    },
+    {
+      "area": "ceremonia raiz offline verificable",
+      "bloquea_1_0": false,
+      "comando": "python3 confianza/valida.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "auditoria/CRITERIOS-1.0.md C18; insignia o verificador citado ahi, medido solo en su alcance declarado",
+      "id": "C18",
+      "limite": "alcance medido parcial: no es garantia general de produccion ni auditoria formal",
+      "ruta_cierre": "mantener regresion; ampliar alcance solo con evidencia nueva medida"
+    },
+    {
+      "area": "candidata estable final verificable",
+      "bloquea_1_0": false,
+      "comando": "python3 confianza/valida.py --publico",
+      "estado": "PASS",
+      "evidencia": "auditoria/CRITERIOS-1.0.md C19; insignia o verificador citado ahi, medido solo en su alcance declarado",
+      "id": "C19",
+      "limite": "pasa en el alcance del criterio; no implica 1.0",
+      "ruta_cierre": "mantener regresion; ampliar alcance solo con evidencia nueva medida"
+    },
+    {
+      "area": "OCSP local verificable",
+      "bloquea_1_0": false,
+      "comando": "python3 confianza/valida.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "auditoria/CRITERIOS-1.0.md C20; insignia o verificador citado ahi, medido solo en su alcance declarado",
+      "id": "C20",
+      "limite": "alcance medido parcial: no es garantia general de produccion ni auditoria formal",
+      "ruta_cierre": "mantener regresion; ampliar alcance solo con evidencia nueva medida"
+    },
+    {
+      "area": "OCSP stapling TLS 1",
+      "bloquea_1_0": false,
+      "comando": "python3 confianza/valida.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "auditoria/CRITERIOS-1.0.md C21; insignia o verificador citado ahi, medido solo en su alcance declarado",
+      "id": "C21",
+      "limite": "alcance medido parcial: no es garantia general de produccion ni auditoria formal",
+      "ruta_cierre": "mantener regresion; ampliar alcance solo con evidencia nueva medida"
+    },
+    {
+      "area": "OCSP stapling en handshake de signos verificable",
+      "bloquea_1_0": false,
+      "comando": "python3 confianza/valida.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "auditoria/CRITERIOS-1.0.md C22; insignia o verificador citado ahi, medido solo en su alcance declarado",
+      "id": "C22",
+      "limite": "alcance medido parcial: no es garantia general de produccion ni auditoria formal",
+      "ruta_cierre": "mantener regresion; ampliar alcance solo con evidencia nueva medida"
+    },
+    {
+      "area": "OCSP por red verificable",
+      "bloquea_1_0": false,
+      "comando": "python3 confianza/valida.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "auditoria/CRITERIOS-1.0.md C23; insignia o verificador citado ahi, medido solo en su alcance declarado",
+      "id": "C23",
+      "limite": "alcance medido parcial: no es garantia general de produccion ni auditoria formal",
+      "ruta_cierre": "mantener regresion; ampliar alcance solo con evidencia nueva medida"
+    },
+    {
+      "area": "CRL por red verificable",
+      "bloquea_1_0": false,
+      "comando": "python3 confianza/valida.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "auditoria/CRITERIOS-1.0.md C24; insignia o verificador citado ahi, medido solo en su alcance declarado",
+      "id": "C24",
+      "limite": "alcance medido parcial: no es garantia general de produccion ni auditoria formal",
+      "ruta_cierre": "mantener regresion; ampliar alcance solo con evidencia nueva medida"
+    },
+    {
+      "area": "revocacion en el ciclo del handshake de signos verificable",
+      "bloquea_1_0": false,
+      "comando": "python3 confianza/valida.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "auditoria/CRITERIOS-1.0.md C25; insignia o verificador citado ahi, medido solo en su alcance declarado",
+      "id": "C25",
+      "limite": "alcance medido parcial: no es garantia general de produccion ni auditoria formal",
+      "ruta_cierre": "mantener regresion; ampliar alcance solo con evidencia nueva medida"
+    },
+    {
+      "area": "status_request_v2 verificable",
+      "bloquea_1_0": false,
+      "comando": "python3 confianza/valida.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "auditoria/CRITERIOS-1.0.md C26; insignia o verificador citado ahi, medido solo en su alcance declarado",
+      "id": "C26",
+      "limite": "alcance medido parcial: no es garantia general de produccion ni auditoria formal",
+      "ruta_cierre": "mantener regresion; ampliar alcance solo con evidencia nueva medida"
+    },
+    {
+      "area": "descarga de revocacion dentro del proceso signos verificable",
+      "bloquea_1_0": false,
+      "comando": "python3 confianza/valida.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "auditoria/CRITERIOS-1.0.md C27; insignia o verificador citado ahi, medido solo en su alcance declarado",
+      "id": "C27",
+      "limite": "alcance medido parcial: no es garantia general de produccion ni auditoria formal",
+      "ruta_cierre": "mantener regresion; ampliar alcance solo con evidencia nueva medida"
+    },
+    {
+      "area": "negociacion TLS 1",
+      "bloquea_1_0": false,
+      "comando": "python3 confianza/valida.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "auditoria/CRITERIOS-1.0.md C28; insignia o verificador citado ahi, medido solo en su alcance declarado",
+      "id": "C28",
+      "limite": "alcance medido parcial: no es garantia general de produccion ni auditoria formal",
+      "ruta_cierre": "mantener regresion; ampliar alcance solo con evidencia nueva medida"
+    },
+    {
+      "area": "matriz de bloqueos 1",
+      "bloquea_1_0": false,
+      "comando": "python3 confianza/valida.py --publico",
+      "estado": "PASS",
+      "evidencia": "auditoria/CRITERIOS-1.0.md C29; insignia o verificador citado ahi, medido solo en su alcance declarado",
+      "id": "C29",
+      "limite": "pasa en el alcance del criterio; no implica 1.0",
+      "ruta_cierre": "mantener regresion; ampliar alcance solo con evidencia nueva medida"
+    },
+    {
+      "area": "OCSP por red dentro del proceso signos verificable",
+      "bloquea_1_0": false,
+      "comando": "python3 confianza/valida.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "auditoria/CRITERIOS-1.0.md C30; insignia o verificador citado ahi, medido solo en su alcance declarado",
+      "id": "C30",
+      "limite": "alcance medido parcial: no es garantia general de produccion ni auditoria formal",
+      "ruta_cierre": "mantener regresion; ampliar alcance solo con evidencia nueva medida"
+    },
+    {
+      "area": "handshake TLS general en signos verificable",
+      "bloquea_1_0": false,
+      "comando": "python3 confianza/valida.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "auditoria/CRITERIOS-1.0.md C31; insignia o verificador citado ahi, medido solo en su alcance declarado",
+      "id": "C31",
+      "limite": "alcance medido parcial: no es garantia general de produccion ni auditoria formal",
+      "ruta_cierre": "mantener regresion; ampliar alcance solo con evidencia nueva medida"
+    },
+    {
+      "area": "AES-GCM TLS en signos verificable",
+      "bloquea_1_0": false,
+      "comando": "python3 confianza/valida.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "auditoria/CRITERIOS-1.0.md C32; insignia o verificador citado ahi, medido solo en su alcance declarado",
+      "id": "C32",
+      "limite": "alcance medido parcial: no es garantia general de produccion ni auditoria formal",
+      "ruta_cierre": "mantener regresion; ampliar alcance solo con evidencia nueva medida"
+    },
+    {
+      "area": "AES-256-GCM/SHA-384 TLS en signos verificable",
+      "bloquea_1_0": false,
+      "comando": "python3 confianza/valida.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "auditoria/CRITERIOS-1.0.md C33; insignia o verificador citado ahi, medido solo en su alcance declarado",
+      "id": "C33",
+      "limite": "alcance medido parcial: no es garantia general de produccion ni auditoria formal",
+      "ruta_cierre": "mantener regresion; ampliar alcance solo con evidencia nueva medida"
+    },
+    {
+      "area": "secp384r1 TLS en signos verificable",
+      "bloquea_1_0": false,
+      "comando": "python3 confianza/valida.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "auditoria/CRITERIOS-1.0.md C34; insignia o verificador citado ahi, medido solo en su alcance declarado",
+      "id": "C34",
+      "limite": "alcance medido parcial: no es garantia general de produccion ni auditoria formal",
+      "ruta_cierre": "mantener regresion; ampliar alcance solo con evidencia nueva medida"
+    },
+    {
+      "area": "Ed25519 TLS en signos verificable",
+      "bloquea_1_0": false,
+      "comando": "python3 confianza/valida.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "auditoria/CRITERIOS-1.0.md C35; insignia o verificador citado ahi, medido solo en su alcance declarado",
+      "id": "C35",
+      "limite": "alcance medido parcial: no es garantia general de produccion ni auditoria formal",
+      "ruta_cierre": "mantener regresion; ampliar alcance solo con evidencia nueva medida"
+    },
+    {
+      "area": "HelloRetryRequest TLS en signos verificable",
+      "bloquea_1_0": false,
+      "comando": "python3 confianza/valida.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "auditoria/CRITERIOS-1.0.md C36; insignia o verificador citado ahi, medido solo en su alcance declarado",
+      "id": "C36",
+      "limite": "alcance medido parcial: no es garantia general de produccion ni auditoria formal",
+      "ruta_cierre": "mantener regresion; ampliar alcance solo con evidencia nueva medida"
+    },
+    {
+      "area": "firma OCSP dentro del proceso signos verificable",
+      "bloquea_1_0": false,
+      "comando": "python3 confianza/valida.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "auditoria/CRITERIOS-1.0.md C37; insignia o verificador citado ahi, medido solo en su alcance declarado",
+      "id": "C37",
+      "limite": "alcance medido parcial: no es garantia general de produccion ni auditoria formal",
+      "ruta_cierre": "mantener regresion; ampliar alcance solo con evidencia nueva medida"
+    },
+    {
+      "area": "PSK externo + KeyUpdate TLS en signos verificable",
+      "bloquea_1_0": false,
+      "comando": "python3 confianza/valida.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "auditoria/CRITERIOS-1.0.md C38; insignia o verificador citado ahi, medido solo en su alcance declarado",
+      "id": "C38",
+      "limite": "alcance medido parcial: no es garantia general de produccion ni auditoria formal",
+      "ruta_cierre": "mantener regresion; ampliar alcance solo con evidencia nueva medida"
+    },
+    {
+      "area": "reanudacion/NST propio TLS en signos verificable",
+      "bloquea_1_0": false,
+      "comando": "python3 confianza/valida.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "auditoria/CRITERIOS-1.0.md C39; insignia o verificador citado ahi, medido solo en su alcance declarado",
+      "id": "C39",
+      "limite": "alcance medido parcial: no es garantia general de produccion ni auditoria formal",
+      "ruta_cierre": "mantener regresion; ampliar alcance solo con evidencia nueva medida"
+    },
+    {
+      "area": "0-RTT TLS en signos con anti-replay fail-closed verificable",
+      "bloquea_1_0": false,
+      "comando": "python3 confianza/valida.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "auditoria/CRITERIOS-1.0.md C40; insignia o verificador citado ahi, medido solo en su alcance declarado",
+      "id": "C40",
+      "limite": "alcance medido parcial: no es garantia general de produccion ni auditoria formal",
+      "ruta_cierre": "mantener regresion; ampliar alcance solo con evidencia nueva medida"
+    },
+    {
+      "area": "handshake general + cadena/ vigencia/CRL/OCSP combinados en signos verificable",
+      "bloquea_1_0": false,
+      "comando": "python3 confianza/valida.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "auditoria/CRITERIOS-1.0.md C41; insignia o verificador citado ahi, medido solo en su alcance declarado",
+      "id": "C41",
+      "limite": "alcance medido parcial: no es garantia general de produccion ni auditoria formal",
+      "ruta_cierre": "mantener regresion; ampliar alcance solo con evidencia nueva medida"
+    },
+    {
+      "area": "sin bypass directo de la compuerta por permisos SO",
+      "bloquea_1_0": false,
+      "comando": "python3 confianza/valida.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "auditoria/CRITERIOS-1.0.md C42; insignia o verificador citado ahi, medido solo en su alcance declarado",
+      "id": "C42",
+      "limite": "alcance medido parcial: no es garantia general de produccion ni auditoria formal",
+      "ruta_cierre": "mantener regresion; ampliar alcance solo con evidencia nueva medida"
+    },
+    {
+      "area": "anti-replay persistente contra restauracion, borrado, snapshots y caidas de escritura verificable",
+      "bloquea_1_0": false,
+      "comando": "python3 confianza/valida.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "auditoria/CRITERIOS-1.0.md C43; insignia o verificador citado ahi, medido solo en su alcance declarado",
+      "id": "C43",
+      "limite": "alcance medido parcial: no es garantia general de produccion ni auditoria formal",
+      "ruta_cierre": "mantener regresion; ampliar alcance solo con evidencia nueva medida"
+    },
+    {
+      "area": "cripto tiempo constante endurecida verificable",
+      "bloquea_1_0": false,
+      "comando": "python3 confianza/valida.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "auditoria/CRITERIOS-1.0.md C44; insignia o verificador citado ahi, medido solo en su alcance declarado",
+      "id": "C44",
+      "limite": "alcance medido parcial: no es garantia general de produccion ni auditoria formal",
+      "ruta_cierre": "mantener regresion; ampliar alcance solo con evidencia nueva medida"
+    },
+    {
+      "area": "flake ECDSA 2002 DER minimo cazado verificable",
+      "bloquea_1_0": false,
+      "comando": "python3 confianza/valida.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "auditoria/CRITERIOS-1.0.md C45; insignia o verificador citado ahi, medido solo en su alcance declarado",
+      "id": "C45",
+      "limite": "alcance medido parcial: no es garantia general de produccion ni auditoria formal",
+      "ruta_cierre": "mantener regresion; ampliar alcance solo con evidencia nueva medida"
+    },
+    {
+      "area": "fuzz adversarial compilador/ memoria/parser/verificador verificable",
+      "bloquea_1_0": false,
+      "comando": "python3 confianza/valida.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "auditoria/CRITERIOS-1.0.md C46; insignia o verificador citado ahi, medido solo en su alcance declarado",
+      "id": "C46",
+      "limite": "alcance medido parcial: no es garantia general de produccion ni auditoria formal",
+      "ruta_cierre": "mantener regresion; ampliar alcance solo con evidencia nueva medida"
+    },
+    {
+      "area": "reproducibilidad entorno limpio byte a byte sin privadas verificable",
+      "bloquea_1_0": false,
+      "comando": "python3 confianza/valida.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "auditoria/CRITERIOS-1.0.md C47; insignia o verificador citado ahi, medido solo en su alcance declarado",
+      "id": "C47",
+      "limite": "alcance medido parcial: no es garantia general de produccion ni auditoria formal",
+      "ruta_cierre": "mantener regresion; ampliar alcance solo con evidencia nueva medida"
+    },
+    {
+      "area": "integracion siete parches Emerson/auditor verificable",
+      "bloquea_1_0": false,
+      "comando": "python3 confianza/valida.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "auditoria/CRITERIOS-1.0.md C48; insignia o verificador citado ahi, medido solo en su alcance declarado",
+      "id": "C48",
+      "limite": "alcance medido parcial: no es garantia general de produccion ni auditoria formal",
+      "ruta_cierre": "mantener regresion; ampliar alcance solo con evidencia nueva medida"
+    },
+    {
+      "area": "frontera seguridad real",
+      "bloquea_1_0": false,
+      "comando": "python3 confianza/valida.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "auditoria/CRITERIOS-1.0.md C49; insignia o verificador citado ahi, medido solo en su alcance declarado",
+      "id": "C49",
+      "limite": "alcance medido parcial: no es garantia general de produccion ni auditoria formal",
+      "ruta_cierre": "mantener regresion; ampliar alcance solo con evidencia nueva medida"
+    },
+    {
+      "area": "matriz definitiva PASS/PARTIAL/FAIL/UNVERIFIED/NOT APPLICABLE",
+      "bloquea_1_0": false,
+      "comando": "python3 auditoria/matriz_definitiva.py",
+      "estado": "PASS",
+      "evidencia": "auditoria/matriz_definitiva.py verifica esta matriz fail-closed con vetos de maquillaje",
+      "id": "C50",
+      "limite": "pasa en el alcance del criterio; no implica 1.0",
+      "ruta_cierre": "mantener regresion; ampliar alcance solo con evidencia nueva medida"
+    },
+    {
+      "area": "integracion bloqueos auditor X01-X06",
+      "bloquea_1_0": false,
+      "comando": "python3 eco/verifica_v182.py --publico",
+      "estado": "PASS",
+      "evidencia": "v182 diffs auditor integrados orden X01-X07 con fusion sandbox v180 y regresion cruzada valida",
+      "id": "C51",
+      "limite": "pasa en el alcance del criterio; X07 benchmark UNVERIFIED y C08..C13 no_cumple",
+      "ruta_cierre": "mantener regresion; cerrar limites X01-X06 con evidencia nueva"
+    },
+    {
+      "area": "integracion caza total auditor v183",
+      "bloquea_1_0": false,
+      "comando": "python3 eco/verifica_v183.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "caza total, auth IdP, enlazador firmado signos, lanzador GPU y seccomp fino integrados arbol principal",
+      "id": "C52",
+      "limite": "ARM sin hardware, GPU simulada, C08-C13 abiertos; replay cerrado v184",
+      "ruta_cierre": "recibos externos y regresion cruzada auditor"
+    },
+    {
+      "area": "residuales v184 X02/X03/X05 seccomp replay granting memoria",
+      "bloquea_1_0": false,
+      "comando": "python3 eco/verifica_v184.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "insignia residuales_v184 dinamica WASM/seccomp/Landlock/replay/granting",
+      "id": "C53",
+      "limite": "ARM hardware y SNI NUL signos dinamico pendientes; C08-C13 abiertos",
+      "ruta_cierre": "recibos ARM/SNI y regresion auditor"
+    },
+    {
+      "area": "v185 SNI NUL, grafo firmado, contencion, conformidad, diagnostico, seccomp fall-through",
+      "bloquea_1_0": false,
+      "comando": "python3 eco/verifica_v185.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "insignia v185_medida dinamica: SNI NUL signos, grafo firmado v3, contencion sandbox, conformidad x86/WASM/ARM, diagnostico y seccomp fall-through auditor sonda cruda compuerta+ayudante",
+      "id": "C54",
+      "limite": "ARM sin ejecutar hardware, memoria cruda interna sigue contenida por sandbox no tipos, C08-C13 abiertos",
+      "ruta_cierre": "recibo ARM real, handles/tipos memoria, recibos externos C08-C13"
+    },
+    {
+      "area": "v186 conformidad efectos/bordes, emisores signos, clave grafo separada, autoria",
+      "bloquea_1_0": false,
+      "comando": "python3 eco/verifica_v186.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "insignia v186_medida dinamica: efectos/seccomp conformes, div/mod cero y shift/exit x86-WASM, emisores voidc-wasm/voidc-arm signos igual oraculos, politica v4 clave grafo separada pin, autor compacto con sugerencia",
+      "id": "C55",
+      "limite": "ALLOC/caida alineados v187 y arena acumulada v188, servicio v4 cableado v187 y medido en despliegue v188; ARM sin ejecutar hardware, C08-C13 abiertos",
+      "ruta_cierre": "recibo ARM real, recibos externos C08-C13, mantener conformidad ALLOC entre backends"
+    },
+    {
+      "area": "v187 ALLOC/caida servicio grafo autoria efectos",
+      "bloquea_1_0": false,
+      "comando": "python3 eco/verifica_v187.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "medido en v187_medida: ALLOC 0/enorme y caida 255 x86/WASM, emisores signos=oraculos, servicio publica_grafo v4, autoria compacta proxy 0.4859, efectos ampliada",
+      "id": "C56",
+      "limite": "ARM ALLOC espejo v188 sin hardware; benchmark LLM UNVERIFIED; C08..C13 no_cumple",
+      "ruta_cierre": "hardware ARM, corridas LLM externas"
+    },
+    {
+      "area": "v188 arena acumulada ARM ALLOC servicio/red/archivo/DNS autoria",
+      "bloquea_1_0": false,
+      "comando": "python3 eco/verifica_v188.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "medido en v188_medida: arena acumulada ARENA_TOTAL=66846720 huella align8 maximo/mitades/mitades+1/huella/cero/enorme 255 x86/WASM ejecutado y ARM emitido e_machine 183 espejo, emisores signos=oraculos en caso acumulado, frente eco/verifica_v188_frente.py servicio grafo v4 root en vivo + ARCHIVO -18 + RED solo 127.0.0.1 + EXTERNA exacto + READFILE/WRITEFILE solo /work + DNS qname/TC/Z/opcode, autoria 18 tareas 2169/4409 ratio 0.4919 y 23/23 errores",
+      "id": "C57",
+      "limite": "ARM emitido sin hardware; puerto RED runtime se recorta u16 (IP clavada, puerto no); benchmark LLM X07 UNVERIFIED; C08..C13 no_cumple",
+      "ruta_cierre": "hardware ARM real, puerto RED exacto sin recorte u16, corridas LLM externas, recibos C08-C13"
+    },
+    {
+      "area": "puerto RED clavado, conformidad efectos/red/archivo/DNS, autoria y memoria tipada v189",
+      "bloquea_1_0": false,
+      "comando": "python3 eco/verifica_v189.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "v189_medida: puerto runtime >65535 o negativo u64 en ESCUCHA/CONECTA/ESCUCHA6 devuelve -22 sin socket/bind/connect x86 dinamico y ARM emitido espejo; frente servicio grafo v4, ARCHIVO confinado, RED/EXTERNA destino exacto y DNS ampliado clase/TXT 3004 y puntero a si mismo 3003; efectos/seccomp red.leer sin socket/connect/bind/listen x86 y ARM64; memoria tipada escalas indexadas, ADD64X wrap, borde arena y LOAD64 no alineado x86/WASM con ARM emitido; autoria 23 tareas compacto 2660 B vs verboso 5322 B ratio 0.4998 y 29/29 errores guionizado",
+      "id": "C58",
+      "limite": "ARM puerto emitido sin hardware; memoria cruda FORMA3 contenida por sandbox/arena, no tipos internos; benchmark LLM externo UNVERIFIED; C08..C13 siguen no_cumple",
+      "ruta_cierre": "recibo ARM hardware, tipos internos de memoria y benchmark externo multi-modelo; no bloquea 1.0 por si solo"
+    },
+    {
+      "area": "conformidad ampliada, autoria/diagnostico, memoria tipada y red/archivo/DNS v190",
+      "bloquea_1_0": false,
+      "comando": "python3 eco/verifica_v190.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "v190_medida: memoria tipada store8x trunca 0x1AB a 171 y load8x cero-extiende, add64x escala2, push/pop y call/ret coinciden x86 ejecutado y WASM node con ARM emitido determinista; efectos/seccomp red.leer sin socket/connect/bind/listen x86 y ARM64; autoria 28 tareas compacto 3264 B vs verboso 6515 B ratio 0.501 y 32/32 errores guionizado con diagnostico de nodos ajenos anclado a nodo_entrada; frente DNS QR/id 3001, rcode 3005, ancount mayor/rdlen truncado 3003, ancount cero 3004, qdcount cero/qtype ajeno 3002 y ARCHIVO vacia -2, no-directorio -20, doble barra y /./ dentro ok, directorio lee -21; auditor v189: audita lista blanca C50..C59, familia clave por nombre, privadas_excluidas canonicas, puerta arch en sirve() y salto despliegue con stderr",
+      "id": "C59",
+      "limite": "ARM emitido sin hardware; seccomp no filtra sockaddr (plantilla+politica clavan destino); memoria cruda FORMA3 contenida por sandbox/arena, no tipos internos; benchmark LLM externo UNVERIFIED; C08..C13 siguen no_cumple",
+      "ruta_cierre": "recibo ARM hardware, tipos internos de memoria y benchmark externo multi-modelo; no bloquea 1.0 por si solo"
+    },
+    {
+      "area": "conformidad/memoria/descriptor, autoria 37 y red/archivo/DNS sockaddr v191",
+      "bloquea_1_0": false,
+      "comando": "python3 eco/verifica_v191.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "v191_medida: conformidad efectos/seccomp delta exacto x86_64 y ARM64, descriptor bounds 7 validas/13 rechazadas por oraculo estatico valida_firma, memoria tipada disp negativo/escala4 solape/store64 no alineado/borde arena add64x/indice grande coinciden x86 ejecutado y WASM node con ARM emitido determinista; autoria 37 tareas compacto 4027 B vs verboso 8069 B ratio 0.4991, 63/63 errores detectados/causa/nodo/reparados guionizado, capacidades minimas 16/16 y subconjunto v190 exacto; frente red/archivo/DNS sockaddr: pack externa/externa6 canonico sin solape de campos, destinos de politica solo canonicos ip:puerto:id, plantilla clava RED 127.0.0.1/RED6 ::1/EXTERNA destino de llave, ARCHIVO confinado al cwd y DNS bordes fail-closed; chequeo auditor v190 REPORT-8aa396b4 corregido: familia llave.pem y publica+privada cazadas en audita/despliega/paquete/audita-paquete/candidata y manifiesto, frescura con piso baked epoca 2/92 dias que el pin solo aprieta, audita c60 en lista blanca, toolchain ARM64 e_machine 183 emitido",
+      "id": "C60",
+      "limite": "ARM emitido sin hardware ni toolchain ARM64 ejecutado en hardware; despliegue servicio root vivo no medido sin root (salto declarado); descriptor bounds solo oraculo estatico; seccomp no filtra sockaddr (plantilla+politica clavan destino, con capacidad red un proceso crudo bajo el filtro puede conectar a otra IP local); ARCHIVO confina por ruta no por inode (hardlink dentro se lee); memoria cruda FORMA3 contenida por sandbox/arena, no tipos internos; benchmark LLM externo UNVERIFIED; C08..C13 siguen no_cumple",
+      "ruta_cierre": "recibo ARM hardware, tipos internos de memoria, mediacion sockaddr en kernel y benchmark externo multi-modelo; no bloquea 1.0 por si solo"
+    },
+    {
+      "area": "conformidad/autoria/memoria/red descriptor signos ARCHIVO inode despliegue vivo v192",
+      "bloquea_1_0": false,
+      "comando": "python3 eco/verifica_v192.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "v192_medida: memoria tipada store8 borde/escala2/add64x disp negativo/push-call/load8 indice grande x86/WASM y ARM emitido; descriptor bounds en enlazador en signos pin RSA fresco 2 validas enlazan 3 invalidas veto 9 intacto; autoria 42 tareas ratio 0.4997 y 71/71 errores nombre canonico; ARCHIVO hardlink inode -18 sin truncar fuera; despliegue vivo root servicio uid dedicado fib 75025 y grafo distinto veto; auditor v191 familia clave 6 puertas cerrada y despliegue publica/stageo veto",
+      "id": "C61",
+      "limite": "ARM sin hardware y servicio ARM64 inexistente (toolchain x86 fijo); hardlink legitimo dentro tambien -18 fail-closed; sockaddr/familia fuera de seccomp; memoria cruda sin tipos internos; benchmark LLM UNVERIFIED; C08..C13 no_cumple",
+      "ruta_cierre": "hardware ARM, sockaddr en seccomp o namespace destino, tipos internos memoria, benchmark LLM externo y bloqueos C08..C13 con recibo externo"
+    },
+    {
+      "area": "conformidad/autoria/memoria/red familia sockaddr servicio ARM64 hardlink v193",
+      "bloquea_1_0": false,
+      "comando": "python3 eco/verifica_v193.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "v193_medida: memoria tipada store64x escala8 disp16/add64x cruza byte/push-pop doble/dos allocs/store8x disp x86/WASM y ARM emitido; familia sockaddr clavada en socket() BPF domain escalar AF_UNIX/AF_NETLINK EPERM red=AF_INET red6=AF_INET6 externa/externa6 dinamico; servicio ARM64 bundle cruzado signos-arm64+voidc-arm64 e_machine 183 stageado ejecutable_en_host=false; hardlink ARCHIVO -18 y seccomp sin linkat/symlinkat/mknodat/renameat2 x86/ARM64; autoria 50 tareas ratio 0.4993 y 83/83 errores subconjunto v192 exacto; secuencia enlazador 193 piso baked; auditor v192 REPORT-ae4590a5 familia clave allowlist nombre/contenido 5 puertas+manifiesto+despliegue (PGP/JSON private_key/DER cifrado/OpenSSH/b64 64/dirs/homografos) y travesia uid omitida declarada",
+      "id": "C62",
+      "limite": "ARM sin hardware en esta corrida; puntero sockaddr bind/connect no inspeccionado, familia clavada al crear y destino plantilla+politica; hardlink legitimo dentro tambien -18 fail-closed; memoria cruda sin tipos internos; benchmark LLM UNVERIFIED; C08..C13 no_cumple",
+      "ruta_cierre": "hardware ARM real con servicio desplegado, tipos internos memoria, benchmark LLM externo y bloqueos C08..C13 con recibo externo"
+    },
+    {
+      "area": "v194 conformidad/autoria/memoria/red familia clave allowlist servicio ARM64",
+      "bloquea_1_0": false,
+      "comando": "python3 eco/verifica_v194.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "v194_medida: conformidad/memoria x86/WASM ARM emitido, familia clave allowlist 5 puertas manifiesto despliegue, sockaddr socket BPF, servicio ARM64 bundle 183, autoria 58 ratio 0.4973 errores 87/87",
+      "id": "C63",
+      "limite": "ARM sin hardware, puntero sockaddr no inspeccionado, memoria sin tipos internos, benchmark LLM UNVERIFIED, C08..C13 no_cumple",
+      "ruta_cierre": "hardware ARM, tipos internos, benchmark externo y recibos C08..C13"
+    },
+    {
+      "area": "v195 familia clave contenedor magic excepcion hash esquema",
+      "bloquea_1_0": false,
+      "comando": "python3 eco/verifica_v195.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "v195_medida: datos.json zip deflated privada veta magic 6 puertas, zip doble/gzip/xz/bz2/b64/hex PEM wrap-32, excepcion ruta+sha256, esquema publica/cert, envoltorios symlink/FIFO/trailing/colisiones; candidata no cerrada hasta re-ataque auditor",
+      "id": "C64",
+      "limite": "re-ataque auditor pendiente; ARM hardware, sockaddr, tipos internos, benchmark LLM; C08..C13 no_cumple",
+      "ruta_cierre": "hardware ARM, tipos internos, benchmark externo y recibos C08..C13"
+    },
+    {
+      "area": "v196 procedencia fd por rangos DNS rebinding TTL conformidad autoria",
+      "bloquea_1_0": false,
+      "comando": "python3 eco/verifica_v196.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "v196_medida: fd por rangos plantilla/voidc-auto/ARM, co-otorgar compila, fd externa revocado via archivo/red -9 sin bytes, poll/epoll vetan externa/archivo, DNS IP no global 3006 y TTL>2^31-1 3003, conformidad/autoria medidas; candidata no cerrada hasta re-ataque auditor",
+      "id": "C65",
+      "limite": "re-ataque auditor corpus completo pendiente; ARM sin hardware, DNS sin plazo bloqueante, sockaddr puntero, tipos internos, benchmark LLM; C08..C13 no_cumple",
+      "ruta_cierre": "re-ataque auditor sin golpe nuevo, hardware ARM, benchmark externo y recibos C08..C13"
+    },
+    {
+      "area": "v197 puerta clave fuente unica corpus completo poll TOCTOU",
+      "bloquea_1_0": false,
+      "comando": "python3 eco/verifica_v197.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "v197_medida: puerta unica eco/puerta.py importada sin copias sincroniza_puerta --verifica, corpus 571 materializado 570 ok 0 escapes 0 falsos 1 no-stagear CLAVE-051, variantes auditor 56/56, regresion 36/36, materializador viaja manifiesto/SBOM/paquete, reconstruccion paquete byte-identica y ELF poll embarcados, poll TOCTOU copia pollfd readiness 0/12000 semilla y voidc-auto; candidata no cerrada hasta re-ataque auditor",
+      "id": "C66",
+      "limite": "re-ataque auditor pendiente; ARM sin hardware, poll puntero malo nfds>0 segfault residual, sockaddr puntero, DNS sin plazo, memoria sin tipos internos, benchmark LLM UNVERIFIED; C08..C13 no_cumple",
+      "ruta_cierre": "re-ataque auditor sin golpe nuevo, hardware ARM, benchmark externo y recibos C08..C13"
+    },
+    {
+      "area": "v198 memoria FORMA3 sin tipos conformidad autoria red bloqueada",
+      "bloquea_1_0": false,
+      "comando": "python3 eco/verifica_v198.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "v198_medida: FORMA3 sin tipos ni bounds internos, 5 casos x86=WASM ARM emitido, divergencia antes-ALLOC/puntero cero x86 -11 WASM [0], ALLOC fail-closed 255, autoria 70 tareas 7852/15620/3439 B razon 0.5027 y 2.2832 contra Python, errores 97/97, capacidades 32/32, subconjunto v196 exacto; candidata no cerrada hasta re-ataque auditor",
+      "id": "C67",
+      "limite": "red bloqueada sin parche: sockaddr puntero, DNS sin plazo bloqueante y poll puntero malo nfds>0 segfault residuales declarados; re-ataque auditor pendiente; ARM sin hardware, memoria sin tipos internos, benchmark LLM UNVERIFIED; C08..C13 no_cumple",
+      "ruta_cierre": "parche red medido sockaddr/DNS plazo/poll puntero, re-ataque auditor sin golpe nuevo, hardware ARM, benchmark externo y recibos C08..C13"
+    },
+    {
+      "area": "v199 sockaddr DNS plazo poll puntero avisos ia puerta auditor v197/v198 regresiones 302/55",
+      "bloquea_1_0": false,
+      "comando": "python3 eco/verifica_v199.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "v199_medida: seccomp familia/tipo/protocolo, longitudes sockaddr 16/28 exactas, sendto sin destino y escalares de red acotados; externa/DNS plazo 1.5 s por operacion, resolver lento 0 11 y normal exacto; poll puntero malo nfds>0 -14 con semantica fd preservada; avisos def-use ia sin cambiar valido con hub RET solo a continuaciones CALL alcanzables; puerta mnemonico caso/separador/envoltorio, esquema politica cerrado en fuente unica, JSON array/partido/agrupado/b64, opacos parseados con PNG texto escaneado, lineal sin DoS, sin sombra; corpus 571 570/0/0 + normalizacion302 301/0/0 1 reclasificado + opacos55 51/0/0 4 reclasificados; candidata no cerrada hasta re-ataque auditor",
+      "id": "C68",
+      "limite": "IP/puerto dentro del sockaddr no se leen por TOCTOU, bind 0.0.0.0 residual; goteo DNS lento total y process_vm pid sin clavar a self en BPF residuales; re-ataque auditor pendiente; ARM sin hardware, memoria sin tipos internos, benchmark LLM UNVERIFIED; C08..C13 no_cumple",
+      "ruta_cierre": "re-ataque auditor sin golpe nuevo, destino sockaddr con frontera sin TOCTOU, plazo DNS total, hardware ARM, benchmark externo y recibos C08..C13"
+    },
+    {
+      "area": "v200 allowlist contenido anti-loop valida progreso audita pycache",
+      "bloquea_1_0": false,
+      "comando": "python3 confianza/valida.py --publico (seccion v200_medida)",
+      "estado": "PARTIAL",
+      "evidencia": "medido en v200_medida: allowlist veto extra datos, familias compartidas escapes 1000 a 39 final v1+v2+v3 FP0 (46 fue etapa v2), corpus571 570/0/0, anti-loop puerta21/61, valida progreso, audita dont_write_bytecode; re-procesamiento auditor v200 no cerrada escapes84 falsos173 lotes62/63 fd48 timeout",
+      "id": "C69",
+      "limite": "candidata v200 no cerrada; FP subio 93 a 173 por pin-o-veto sin registro real; listo_para_1_0=false",
+      "ruta_cierre": "v201 causa raiz y re-procesamiento auditor completo sin golpe nuevo"
+    },
+    {
+      "area": "v201 puerta wordlist canonicas muestra PEM contenedor fd48 plazo",
+      "bloquea_1_0": false,
+      "comando": "python3 confianza/valida.py --publico (seccion v201_medida)",
+      "estado": "PARTIAL",
+      "evidencia": "medido en v201_medida: v2/v3 con wordlist BIP39, formas canonicas exactas, muestra cabeza+cola, PEM publico parseado, contenedor zip/gzip/bz2/lzma parseado colision/symlink veto, familias compartidas 2257 escapes0 falsos2, corpus571 570/0/0, fd48 inventario48 plazo por caso declarado",
+      "id": "C70",
+      "limite": "candidata no cerrada hasta re-procesamiento auditor completo barra v21; mimic canonico residual, registro pins real pendiente, fd48 dinamico en via auditor; listo_para_1_0=false",
+      "ruta_cierre": "re-procesamiento auditor v201 sin golpe nuevo y valida/audita serie en su via"
+    },
+    {
+      "area": "v202 secuencia semilla forma exenta sin corroboracion",
+      "bloquea_1_0": false,
+      "comando": "python3 confianza/valida.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "insignia v202_medida: payload AP dif1 16+ bytes hex/b64/b64 partido fuera docs/ y cfg seed:/opcode alto secuencial vetan antes de pins; 8 escapes auditor v201 RFP-025 PR-001 PR-002 PR-006 PR-009 PR-012 SRF-014 SRF-015 reproducidos antes y vetados despues; 226 casos 3 familias escapes0, falsos acepta sin subir; corpus571 570/0/0; MR-024 subreaper porton_modos_v2 integrado, nieto setsid muerto tras timeout marca no escrita",
+      "id": "C71",
+      "limite": "candidata no cerrada hasta re-procesamiento auditor completo barra v21 sin golpe nuevo; falsos79 y fd48 39/7/2 residuales; vector AP desde 0 y checksums multi-linea pasan por diseno; listo_para_1_0=false",
+      "ruta_cierre": "auditor re-procesamiento completo barra v21 6380 sin golpe nuevo sobre v202"
+    },
+    {
+      "area": "v203 deuda lotes 0-5 supervisor pins zip anidados",
+      "bloquea_1_0": false,
+      "comando": "python3 confianza/valida.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "insignia v203_medida: supervisor dedicado 432 lineas hijo ajeno vivo, bisnieto setsid y salida normal con nieto sin marca; registro pins version206 3202 pins sin_etiqueta247 ausentes0/3202 desviacion emision excepcion hash exacto parche-fd7; zip anidados 4 manifiestos internos verifican 18/18 originales intactos; FD-043-POLL/FD-043-REV renombre sin colision; corpus571 en corrida candidata",
+      "id": "C72",
+      "limite": "candidata no cerrada hasta re-procesamiento auditor completo barra v21 sin golpe nuevo; FP89 residual (79+10 nuevos) promovidos0, fd48 39/7/2 parcial fd7 sin integrar, firma pins HMAC prototipo C10 pendiente, supervisor muerto nieto setsid sobrevive veredicto fail-closed, bwrap no_verificado caja auditor, listo_para_1_0=false",
+      "ruta_cierre": "auditor re-procesamiento completo barra v21 6380 sin golpe nuevo sobre v203"
+    },
+    {
+      "id": "C73",
+      "area": "v204 golpes post-v203 pins zip dos cache modos enlaces entorno cli concurrencia fd7",
+      "estado": "PARTIAL",
+      "evidencia": "insignia v204_medida: PIN-001 manipulado no pinea firma falsa marca, zip nombres 11/11 controles 6/6, DOS ventana1MiB 8MiB benigno pasa semilla borde veta, cache tipos str, modos sin /proc 36/36 nunca ok, hardlinks arbol0 veto, progreso symlink no sigue, CLI canonico duplicado y tope18 rc2, concurrencia O_NOFOLLOW, fd7 modulos eco/red + cableado FD-033/034 rangos loopback exacto si privada/doc/traductor no destino firmado exacto, FD-022 ProcedenciaFd, FD-031/032 politica loopback; pins207 2706 ausentes literal0 reconciliados",
+      "comando": "python3 confianza/valida.py --publico (seccion v204_medida)",
+      "limite": "candidata no cerrada hasta re-procesamiento auditor completo barra v21 sin golpe nuevo; FP103 medido v206, v207 esperado102 esperado90 +1, fd48 41/6/1, FD-035/045 consumidor bloqueo, FD-031/032 kernel BPF/netns bloqueo, FD-022 token fuera grafo/dup barrera bloqueo, C10 HMAC prototipo, listo_para_1_0=false",
+      "ruta_cierre": "auditor re-procesamiento completo barra v21 6380 + fd48 sin golpe nuevo sobre v204",
+      "bloquea_1_0": false
+    },
+    {
+      "id": "C74",
+      "area": "v205 lote post-congelado procedencia binaria valida concentrada",
+      "estado": "PARTIAL",
+      "bloquea_1_0": false,
+      "evidencia": "insignia v205_medida: secretos2/3, compresion acotada, json enlace acotado, memoria cache, ELF/ZIPHDR, procedencia binaria BIN-002..016 ruta+sha256+formato, accesibilidad, senales preserva destino, i18n, compatibilidad, valida flake/puertos/sleeps/bwrap/timeout/resultado + runner secciones, privacidad sin ruta operador, licencias AGPLv3 nucleo+comercial publicacion pendiente",
+      "comando": "python3 confianza/valida.py --publico (seccion v205_medida)",
+      "limite": "candidata no cerrada hasta re-procesamiento auditor completo barra v21 sin golpe nuevo; FP103 medido v206, v207 esperado102 esperado90 +1, fd48 41/6/1, FD-035/045 consumidor bloqueo, FD-031/032 kernel BPF/netns bloqueo, FD-022 token fuera grafo/dup barrera bloqueo, C10 HMAC prototipo, listo_para_1_0=false",
+      "ruta_cierre": "auditor re-procesamiento completo barra v21 6380 + fd48 sin golpe nuevo sobre v205"
+    },
+    {
+      "area": "ARM indice 4 ops X integrado",
+      "bloquea_1_0": false,
+      "comando": "python3 eco/verifica_v182.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "v182 indice4-arm.diff integrado: dos validadores ARM rechazan indice 4, voidc-arm regenerado 102220 B",
+      "id": "X01",
+      "limite": "sin hardware ARM probado en esta integracion; oraculo y signos proxy",
+      "ruta_cierre": "probar en ARM real y mantener conformidad"
+    },
+    {
+      "area": "nodos igualados 99999 integrado",
+      "bloquea_1_0": false,
+      "comando": "python3 eco/verifica_v184.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "v184 entrada comun 2MiB: WASM emite >1MiB y veta >2MiB, ARM gen0/signos IN_CAP 2097152",
+      "id": "X02",
+      "limite": "ARM >1MiB sin hardware/simulator en corrida; ejecucion ARM no medida",
+      "ruta_cierre": "recibo ARM real entrada >1MiB"
+    },
+    {
+      "area": "TLS DER/SNI/duplicados/stapling/frescura integrado",
+      "bloquea_1_0": false,
+      "comando": "python3 eco/verifica_v185.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "v185 ClientHello crudo SNI NUL/control/underscore contra servidor TLS general signos veto 2015 dinamico; LDH oraculos v184",
+      "id": "X03",
+      "limite": "solo pareja general loopback SNI exacto; TLS produccion C13 abierto",
+      "ruta_cierre": "fuzz TLS externo y TLS produccion"
+    },
+    {
+      "area": "salida acotada servicio/compuerta integrada",
+      "bloquea_1_0": false,
+      "comando": "python3 eco/verifica_v182.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "v182 01+02 fusionados con sandbox v180: kill al exceder salida en servicio y compuerta",
+      "id": "X04",
+      "limite": "cota por flujo 262144 defecto; disco total sin cuota sigue abierto",
+      "ruta_cierre": "cuota disco y regresion servicio concurrente"
+    },
+    {
+      "area": "presupuesto PRESUPUESTO_MS impuesto integrado",
+      "bloquea_1_0": false,
+      "comando": "python3 eco/verifica_v184.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "v184 FORMA3 techo presupuesto politica v2, compilacion cuenta pared compuerta/servicio, CPU prlimit",
+      "id": "X05",
+      "limite": "sin politica v2 manda timeout operador; pared no CPU exacto",
+      "ruta_cierre": "politica v2 obligatoria despliegue"
+    },
+    {
+      "area": "banderas regla B cadena CMP integrada",
+      "bloquea_1_0": false,
+      "comando": "python3 eco/verifica_v182.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "v182 todos-fuente.diff banderas B: verificador 7 sitios, 34 TLS corregidos, compiladores regenerados punto fijo",
+      "id": "X06",
+      "limite": "ARM sin hardware; regla lineal no de flujo",
+      "ruta_cierre": "barrido 216 y bateria 94 en regresion cruzada"
+    },
+    {
+      "area": "benchmark LLM void vs Python/Rust/Go",
+      "bloquea_1_0": false,
+      "comando": "python3 bench/llm/scorer.py --help",
+      "estado": "UNVERIFIED",
+      "evidencia": "bench/llm protocolo y scorer; proxy local v188 18 tareas compacto 2169/verboso 4409 ratio 0.4919, compacto/Python 2.5883, autor 18/18 y 23/23 errores guionizado; sin corridas de modelos externos",
+      "id": "X07",
+      "limite": "tokens aproximados si el proveedor no reporta uso exacto",
+      "ruta_cierre": "correr mismos modelos/tareas/tokens/intentos y publicar errores"
+    },
+    {
+      "area": "memoria cruda FORMA 3 y pila",
+      "bloquea_1_0": false,
+      "comando": "python3 eco/verifica_v185.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "v185 contencion medida sandbox: loop/alloc matados por presupuesto, div0 SIGFPE y recursion SIGSEGV contenidos, prlimit AS/stack8MiB",
+      "id": "X08",
+      "limite": "LOAD/STORE arbitrarios dentro proceso; frontera es sandbox",
+      "ruta_cierre": "handles/tipos o sandbox permanente declarado"
+    },
+    {
+      "area": "principal y otorgamiento firmado",
+      "bloquea_1_0": false,
+      "comando": "python3 eco/verifica_v188.py --publico",
+      "estado": "PARTIAL",
+      "evidencia": "v185 politica v3 grafo firmado por principal; v186 clave grafo separada del operador politica v4; v188 despliegue root medido en vivo legitimo corre y operador/ajena/misma clave/expirado vetan fail-closed, compat v1",
+      "id": "X09",
+      "limite": "ancla externa C09 abierta; despliegue medido en esta maquina",
+      "ruta_cierre": "ancla externa otra maquina/TPM/HSM"
+    },
+    {
+      "area": "ecosistema externo y adopcion",
+      "bloquea_1_0": false,
+      "comando": "revision manual de releases/adopcion con recibos",
+      "estado": "FAIL",
+      "evidencia": "sin usuarios externos, paquetes publicos ni segundo mantenedor medidos",
+      "id": "X10",
+      "limite": "ecosistema interno no cuenta como externo",
+      "ruta_cierre": "publicar con licencia, ejemplos, soporte y usuarios reales"
+    },
+    {
+      "area": "licencia y gobernanza",
+      "bloquea_1_0": false,
+      "comando": "revision manual del arbol publico",
+      "estado": "FAIL",
+      "evidencia": "sin licencia elegida ni gobernanza publica en el arbol v199; X11 pendiente decision de DK, sin elegir licencia",
+      "id": "X11",
+      "limite": "no se puede adoptar legalmente con claridad todavia",
+      "ruta_cierre": "elegir licencia, contribucion, seguridad y releases"
+    },
+    {
+      "area": "ergonomia humana directa",
+      "bloquea_1_0": false,
+      "comando": "ia/ESPECIFICACION.md y RECIBO.md",
+      "estado": "NOT APPLICABLE",
+      "evidencia": "void es para IA/LLM por diseno; humano lee logica y recibos, no signos",
+      "id": "X12",
+      "limite": "no aplicar como lenguaje humano general",
+      "ruta_cierre": "mantener herramientas de inspeccion para auditor humano"
+    }
+  ],
+  "listo_para_1_0": false,
+  "nota": "v205 matriz 86 filas: PASS 10, PARTIAL 66, FAIL 8, UNVERIFIED 1, NOT APPLICABLE 1; sockaddr IP/puerto, goteo DNS total y process_vm pid residuales declarados; candidata no cerrada hasta re-procesamiento auditor; listo_para_1_0=false, C08..C13 bloquean",
+  "spec_version": "0.148-rc1",
+  "version": 205
+}

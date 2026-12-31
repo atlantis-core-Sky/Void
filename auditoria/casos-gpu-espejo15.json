@@ -1,0 +1,17 @@
+{"version":1,"regla":"espejo signos del lanzador GPU: misma maquina de vetos 5101-5105 y mismo orden que eco/lanzador_gpu.py; registro en cwd del lanzador, replay entre cwd residual declarado","casos":[
+{"id":"GE-01","caso":"sin recibo o largo/magia malos","esperado":"veto 5101, nonce no quemado"},
+{"id":"GE-02","caso":"recibo viejo sin firma GL1/G2L/G3L","esperado":"veto 5101/5102, no corre"},
+{"id":"GE-03","caso":"firma forjada contra publica horneada","esperado":"veto 5102, nonce no quemado"},
+{"id":"GE-04","caso":"ventana expirada reloj monotonico AHORA","esperado":"veto 5102 sin quemar; vigente despues corre"},
+{"id":"GE-05","caso":"spec de otro trabajo huella/campos no calzan","esperado":"veto 5103, nonce no quemado"},
+{"id":"GE-06","caso":"spec no canonica reservado o version","esperado":"veto 5103"},
+{"id":"GE-07","caso":"valido v1/v2/v3","esperado":"corre una vez, salida 1 version huella nonce_lo nonce_hi"},
+{"id":"GE-08","caso":"replay mismo cwd","esperado":"veto 5104"},
+{"id":"GE-09","caso":"replay copiado a otro cwd registro distinto","esperado":"corre: residual declarado, no paridad total"},
+{"id":"GE-10","caso":"8 concurrentes mismo recibo mismo cwd","esperado":"1 corre 7 veto 5104 via CANDADO"},
+{"id":"GE-11","caso":"registro corrupto largo no multiplo 64 o FNV malo","esperado":"veto 5105 sin correr"},
+{"id":"GE-12","caso":"registro symlink que sale del cwd","esperado":"veto archivo -18 mapeado 5105"},
+{"id":"GE-13","caso":"clave debil factor chico o primo al generar","esperado":"generador veta, no se hornea"},
+{"id":"GE-14","caso":"corrida falla tras consumir","esperado":"nonce quemado, aprobacion nueva"},
+{"id":"GE-15","caso":"consumidor sin pasar por lanzador","esperado":"fuera de alcance declarado, unico camino al driver exigido"}
+]}

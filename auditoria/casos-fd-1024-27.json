@@ -1,0 +1,141 @@
+{
+ "version": 1,
+ "contrato": "rangos fd bajo 1024 fail-closed -24",
+ "casos": [
+  {
+   "id": "FD1024-01",
+   "clase": "preflight",
+   "descripcion": "blando 256 duro 1048576 sube a 1024 ok"
+  },
+  {
+   "id": "FD1024-02",
+   "clase": "preflight",
+   "descripcion": "blando 1024 duro 1024 ok"
+  },
+  {
+   "id": "FD1024-03",
+   "clase": "preflight",
+   "descripcion": "blando 4096 duro 4096 ok efectivo 4096 nombrado"
+  },
+  {
+   "id": "FD1024-04",
+   "clase": "preflight",
+   "descripcion": "duro 896 veto antes de correr, no familias parciales"
+  },
+  {
+   "id": "FD1024-05",
+   "clase": "preflight",
+   "descripcion": "duro 128 veto"
+  },
+  {
+   "id": "FD1024-06",
+   "clase": "preflight",
+   "descripcion": "blando mayor que duro veto"
+  },
+  {
+   "id": "FD1024-07",
+   "clase": "preflight",
+   "descripcion": "limite bool/no entero veto"
+  },
+  {
+   "id": "FD1024-08",
+   "clase": "sanear",
+   "descripcion": "heredados 3..1023 se cierran, stdio queda"
+  },
+  {
+   "id": "FD1024-09",
+   "clase": "sanear",
+   "descripcion": "heredado en rango archivo 100 cerrado antes exec"
+  },
+  {
+   "id": "FD1024-10",
+   "clase": "sanear",
+   "descripcion": "heredado en rango red 400 cerrado antes exec"
+  },
+  {
+   "id": "FD1024-11",
+   "clase": "pass_fd",
+   "descripcion": "seccomp pipe en 64..895 invalido"
+  },
+  {
+   "id": "FD1024-12",
+   "clase": "pass_fd",
+   "descripcion": "seccomp pipe en 896..1023 valido y consumido antes exec"
+  },
+  {
+   "id": "FD1024-13",
+   "clase": "reserva",
+   "descripcion": "rango libre reserva base"
+  },
+  {
+   "id": "FD1024-14",
+   "clase": "reserva",
+   "descripcion": "rango lleno -24 sin efecto"
+  },
+  {
+   "id": "FD1024-15",
+   "clase": "reserva",
+   "descripcion": "limite bajo base -24 sin efecto (sin truncar/conectar)"
+  },
+  {
+   "id": "FD1024-16",
+   "clase": "reserva",
+   "descripcion": "ocupados heredados no cuentan tras sanear"
+  },
+  {
+   "id": "FD1024-17",
+   "clase": "crea",
+   "descripcion": "archivo_escribir sin slot no trunca"
+  },
+  {
+   "id": "FD1024-18",
+   "clase": "crea",
+   "descripcion": "externa sin slot no conecta"
+  },
+  {
+   "id": "FD1024-19",
+   "clase": "crea",
+   "descripcion": "red_acepta sin slot no acepta"
+  },
+  {
+   "id": "FD1024-20",
+   "clase": "consumidor",
+   "descripcion": "sin sanear veto de corrida, rango no prueba origen"
+  },
+  {
+   "id": "FD1024-21",
+   "clase": "consumidor",
+   "descripcion": "saneado fd en rango ok, fuera -9"
+  },
+  {
+   "id": "FD1024-22",
+   "clase": "interno",
+   "descripcion": "interno plantilla en 896..1023 nunca familia"
+  },
+  {
+   "id": "FD1024-23",
+   "clase": "interno",
+   "descripcion": "interno lleno -24"
+  },
+  {
+   "id": "FD1024-24",
+   "clase": "capacidad",
+   "descripcion": "capacidades declaradas por familia en recibo"
+  },
+  {
+   "id": "FD1024-25",
+   "clase": "dinamico_v198",
+   "descripcion": "heredado 100 archivo_lee lee secreto hoy"
+  },
+  {
+   "id": "FD1024-26",
+   "clase": "dinamico_v198",
+   "descripcion": "limite 128 archivo_escribir trunca y da -24 hoy"
+  },
+  {
+   "id": "FD1024-27",
+   "clase": "dinamico_v198",
+   "descripcion": "epoll 33o -24 rango lleno hoy"
+  }
+ ]
+}

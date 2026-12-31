@@ -1,0 +1,117 @@
+{
+ "casos": [
+  {
+   "esperado": "ok",
+   "id": "ok-load-R"
+  },
+  {
+   "esperado": "ok",
+   "id": "ok-store-W"
+  },
+  {
+   "esperado": "ok",
+   "id": "ok-cursor-mas-2a40"
+  },
+  {
+   "esperado": "ok",
+   "id": "ok-indexado-W"
+  },
+  {
+   "esperado": "ok",
+   "id": "ok-seleccion-W-W"
+  },
+  {
+   "esperado": "ok",
+   "id": "ok-push-pop"
+  },
+  {
+   "esperado": "ok",
+   "id": "ok-call-interno"
+  },
+  {
+   "esperado": "ok",
+   "id": "ok-lanza-hijo"
+  },
+  {
+   "esperado": "ok",
+   "id": "ok-vec-store-W"
+  },
+  {
+   "esperado": "ok",
+   "id": "ok-atomico-X"
+  },
+  {
+   "esperado": "ok",
+   "id": "ok-red-lee-W"
+  },
+  {
+   "esperado": "ok",
+   "id": "ok-externo-mismo-desc"
+  },
+  {
+   "esperado": 4303,
+   "id": "store-R"
+  },
+  {
+   "esperado": 4303,
+   "id": "load-W"
+  },
+  {
+   "esperado": 4303,
+   "id": "atomico-W"
+  },
+  {
+   "esperado": 4303,
+   "id": "vec-store-R"
+  },
+  {
+   "esperado": 4302,
+   "id": "store-absoluto"
+  },
+  {
+   "esperado": 4302,
+   "id": "puntero-lavado-memoria"
+  },
+  {
+   "esperado": 4302,
+   "id": "mezcla-campo-entero"
+  },
+  {
+   "esperado": 4301,
+   "id": "sin-descriptor"
+  },
+  {
+   "esperado": 4301,
+   "id": "descriptor-legado-pelado"
+  },
+  {
+   "esperado": 4304,
+   "id": "reescribe-descriptor"
+  },
+  {
+   "esperado": 4305,
+   "id": "alloc-sin-cota"
+  },
+  {
+   "esperado": 4305,
+   "id": "readfile-sin-cota"
+  },
+  {
+   "esperado": 4306,
+   "id": "externo-otro-desc"
+  },
+  {
+   "esperado": 4307,
+   "id": "poll-sin-cota"
+  },
+  {
+   "esperado": 4303,
+   "id": "red-lee-R"
+  },
+  {
+   "id": "pisa-r0",
+   "esperado": 4302
+  }
+ ],
+ "descripcion": "Puntero calculado acotado a campo; esperado ok o codigo veto al enlazar; el fuera-de-rango con procedencia ok aqui y lo caza el chequeo en corrida"
+}

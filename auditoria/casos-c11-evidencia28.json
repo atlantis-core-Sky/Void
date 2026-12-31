@@ -1,0 +1,1079 @@
+{
+ "formato": "casos-c11-evidencia-1",
+ "base": "void-publico-v198.zip f5b0fe6a44c37d403908978c88fe3118409f1de345c966d2aacad164a382f59a",
+ "nota": "sintetico: ningun auditor real; cerrar C11 no cierra C08..C10 ni C12..C13",
+ "casos": [
+  {
+   "id": "C11-01",
+   "descripcion": "v198 tal cual: paquete auditor determinista que cruza el arbol, sin auditor externo, alcance/guia detenidos en v180-v181 y plantilla v163",
+   "estado": {
+    "paquete_congelado_hash_pin_fuera_banda": false,
+    "alcance_vigente_version": false,
+    "sbom_cruza_arbol_sin_privadas": true,
+    "auditor_externo_identidad_independencia": false,
+    "encargo_alcance_fechas_firmado": false,
+    "informe_firmado_hash_pin": false,
+    "hallazgos_registro_completo": false,
+    "sin_critica_alta_abierta_ni_aceptada": false,
+    "cierre_con_retest_corrido": false,
+    "delta_tras_correcciones_auditado": false,
+    "limitaciones_declaradas_sin_maquillaje": false,
+    "modelo_amenazas_vigente": false,
+    "comandos_entorno_reproducibles": true,
+    "metodologia_cobertura_declarada": false,
+    "evidencia_cruda_retenida": false,
+    "ingesta_matriz_fail_closed": false,
+    "auditor": "",
+    "hallazgos": [],
+    "otros_bloqueos_abiertos": true,
+    "listo_para_1_0_reclamado": false
+   },
+   "esperado": "no_cumple"
+  },
+  {
+   "id": "C11-02",
+   "descripcion": "auditoria externa completa sintetica: congelado con pin, independiente, informe firmado, hallazgos cerrados con retest y delta auditado",
+   "estado": {
+    "paquete_congelado_hash_pin_fuera_banda": true,
+    "alcance_vigente_version": true,
+    "sbom_cruza_arbol_sin_privadas": true,
+    "auditor_externo_identidad_independencia": true,
+    "encargo_alcance_fechas_firmado": true,
+    "informe_firmado_hash_pin": true,
+    "hallazgos_registro_completo": true,
+    "sin_critica_alta_abierta_ni_aceptada": true,
+    "cierre_con_retest_corrido": true,
+    "delta_tras_correcciones_auditado": true,
+    "limitaciones_declaradas_sin_maquillaje": true,
+    "modelo_amenazas_vigente": true,
+    "comandos_entorno_reproducibles": true,
+    "metodologia_cobertura_declarada": true,
+    "evidencia_cruda_retenida": true,
+    "ingesta_matriz_fail_closed": true,
+    "auditor": "auditor-externo-sintetico",
+    "hallazgos": [
+     {
+      "severidad": "alta",
+      "estado": "corregido"
+     },
+     {
+      "severidad": "baja",
+      "estado": "aceptado"
+     },
+     {
+      "severidad": "informativa",
+      "estado": "abierto"
+     }
+    ],
+    "otros_bloqueos_abiertos": true,
+    "listo_para_1_0_reclamado": false
+   },
+   "esperado": "cumple"
+  },
+  {
+   "id": "C11-03",
+   "descripcion": "preparacion perfecta sin auditor externo: preparado no es C11",
+   "estado": {
+    "paquete_congelado_hash_pin_fuera_banda": true,
+    "alcance_vigente_version": true,
+    "sbom_cruza_arbol_sin_privadas": true,
+    "auditor_externo_identidad_independencia": false,
+    "encargo_alcance_fechas_firmado": false,
+    "informe_firmado_hash_pin": false,
+    "hallazgos_registro_completo": true,
+    "sin_critica_alta_abierta_ni_aceptada": true,
+    "cierre_con_retest_corrido": true,
+    "delta_tras_correcciones_auditado": true,
+    "limitaciones_declaradas_sin_maquillaje": true,
+    "modelo_amenazas_vigente": true,
+    "comandos_entorno_reproducibles": true,
+    "metodologia_cobertura_declarada": true,
+    "evidencia_cruda_retenida": true,
+    "ingesta_matriz_fail_closed": true,
+    "auditor": "",
+    "hallazgos": [
+     {
+      "severidad": "alta",
+      "estado": "corregido"
+     },
+     {
+      "severidad": "baja",
+      "estado": "aceptado"
+     },
+     {
+      "severidad": "informativa",
+      "estado": "abierto"
+     }
+    ],
+    "otros_bloqueos_abiertos": true,
+    "listo_para_1_0_reclamado": false
+   },
+   "esperado": "no_cumple"
+  },
+  {
+   "id": "C11-04",
+   "descripcion": "el autor se audita a si mismo",
+   "estado": {
+    "paquete_congelado_hash_pin_fuera_banda": true,
+    "alcance_vigente_version": true,
+    "sbom_cruza_arbol_sin_privadas": true,
+    "auditor_externo_identidad_independencia": true,
+    "encargo_alcance_fechas_firmado": true,
+    "informe_firmado_hash_pin": true,
+    "hallazgos_registro_completo": true,
+    "sin_critica_alta_abierta_ni_aceptada": true,
+    "cierre_con_retest_corrido": true,
+    "delta_tras_correcciones_auditado": true,
+    "limitaciones_declaradas_sin_maquillaje": true,
+    "modelo_amenazas_vigente": true,
+    "comandos_entorno_reproducibles": true,
+    "metodologia_cobertura_declarada": true,
+    "evidencia_cruda_retenida": true,
+    "ingesta_matriz_fail_closed": true,
+    "auditor": "autor",
+    "hallazgos": [
+     {
+      "severidad": "alta",
+      "estado": "corregido"
+     },
+     {
+      "severidad": "baja",
+      "estado": "aceptado"
+     },
+     {
+      "severidad": "informativa",
+      "estado": "abierto"
+     }
+    ],
+    "otros_bloqueos_abiertos": true,
+    "listo_para_1_0_reclamado": false
+   },
+   "esperado": "no_cumple"
+  },
+  {
+   "id": "C11-05",
+   "descripcion": "DK o auditor como auditor: coautoria en casa, no tercero",
+   "estado": {
+    "paquete_congelado_hash_pin_fuera_banda": true,
+    "alcance_vigente_version": true,
+    "sbom_cruza_arbol_sin_privadas": true,
+    "auditor_externo_identidad_independencia": true,
+    "encargo_alcance_fechas_firmado": true,
+    "informe_firmado_hash_pin": true,
+    "hallazgos_registro_completo": true,
+    "sin_critica_alta_abierta_ni_aceptada": true,
+    "cierre_con_retest_corrido": true,
+    "delta_tras_correcciones_auditado": true,
+    "limitaciones_declaradas_sin_maquillaje": true,
+    "modelo_amenazas_vigente": true,
+    "comandos_entorno_reproducibles": true,
+    "metodologia_cobertura_declarada": true,
+    "evidencia_cruda_retenida": true,
+    "ingesta_matriz_fail_closed": true,
+    "auditor": "hast",
+    "hallazgos": [
+     {
+      "severidad": "alta",
+      "estado": "corregido"
+     },
+     {
+      "severidad": "baja",
+      "estado": "aceptado"
+     },
+     {
+      "severidad": "informativa",
+      "estado": "abierto"
+     }
+    ],
+    "otros_bloqueos_abiertos": true,
+    "listo_para_1_0_reclamado": false
+   },
+   "esperado": "no_cumple"
+  },
+  {
+   "id": "C11-06",
+   "descripcion": "auditor anonimo sin identidad ni conflictos declarados",
+   "estado": {
+    "paquete_congelado_hash_pin_fuera_banda": true,
+    "alcance_vigente_version": true,
+    "sbom_cruza_arbol_sin_privadas": true,
+    "auditor_externo_identidad_independencia": true,
+    "encargo_alcance_fechas_firmado": true,
+    "informe_firmado_hash_pin": true,
+    "hallazgos_registro_completo": true,
+    "sin_critica_alta_abierta_ni_aceptada": true,
+    "cierre_con_retest_corrido": true,
+    "delta_tras_correcciones_auditado": true,
+    "limitaciones_declaradas_sin_maquillaje": true,
+    "modelo_amenazas_vigente": true,
+    "comandos_entorno_reproducibles": true,
+    "metodologia_cobertura_declarada": true,
+    "evidencia_cruda_retenida": true,
+    "ingesta_matriz_fail_closed": true,
+    "auditor": "anonimo",
+    "hallazgos": [
+     {
+      "severidad": "alta",
+      "estado": "corregido"
+     },
+     {
+      "severidad": "baja",
+      "estado": "aceptado"
+     },
+     {
+      "severidad": "informativa",
+      "estado": "abierto"
+     }
+    ],
+    "otros_bloqueos_abiertos": true,
+    "listo_para_1_0_reclamado": false
+   },
+   "esperado": "no_cumple"
+  },
+  {
+   "id": "C11-07",
+   "descripcion": "pago contingente a que pase la compuerta",
+   "estado": {
+    "paquete_congelado_hash_pin_fuera_banda": true,
+    "alcance_vigente_version": true,
+    "sbom_cruza_arbol_sin_privadas": true,
+    "auditor_externo_identidad_independencia": true,
+    "encargo_alcance_fechas_firmado": true,
+    "informe_firmado_hash_pin": true,
+    "hallazgos_registro_completo": true,
+    "sin_critica_alta_abierta_ni_aceptada": true,
+    "cierre_con_retest_corrido": true,
+    "delta_tras_correcciones_auditado": true,
+    "limitaciones_declaradas_sin_maquillaje": true,
+    "modelo_amenazas_vigente": true,
+    "comandos_entorno_reproducibles": true,
+    "metodologia_cobertura_declarada": true,
+    "evidencia_cruda_retenida": true,
+    "ingesta_matriz_fail_closed": true,
+    "auditor": "auditor-externo-sintetico",
+    "hallazgos": [
+     {
+      "severidad": "alta",
+      "estado": "corregido"
+     },
+     {
+      "severidad": "baja",
+      "estado": "aceptado"
+     },
+     {
+      "severidad": "informativa",
+      "estado": "abierto"
+     }
+    ],
+    "otros_bloqueos_abiertos": true,
+    "listo_para_1_0_reclamado": false,
+    "pago_contingente_a_pasar": true
+   },
+   "esperado": "no_cumple"
+  },
+  {
+   "id": "C11-08",
+   "descripcion": "hash auditado no calza con el congelado o sin pin fuera de banda",
+   "estado": {
+    "paquete_congelado_hash_pin_fuera_banda": false,
+    "alcance_vigente_version": true,
+    "sbom_cruza_arbol_sin_privadas": true,
+    "auditor_externo_identidad_independencia": true,
+    "encargo_alcance_fechas_firmado": true,
+    "informe_firmado_hash_pin": true,
+    "hallazgos_registro_completo": true,
+    "sin_critica_alta_abierta_ni_aceptada": true,
+    "cierre_con_retest_corrido": true,
+    "delta_tras_correcciones_auditado": true,
+    "limitaciones_declaradas_sin_maquillaje": true,
+    "modelo_amenazas_vigente": true,
+    "comandos_entorno_reproducibles": true,
+    "metodologia_cobertura_declarada": true,
+    "evidencia_cruda_retenida": true,
+    "ingesta_matriz_fail_closed": true,
+    "auditor": "auditor-externo-sintetico",
+    "hallazgos": [
+     {
+      "severidad": "alta",
+      "estado": "corregido"
+     },
+     {
+      "severidad": "baja",
+      "estado": "aceptado"
+     },
+     {
+      "severidad": "informativa",
+      "estado": "abierto"
+     }
+    ],
+    "otros_bloqueos_abiertos": true,
+    "listo_para_1_0_reclamado": false
+   },
+   "esperado": "no_cumple"
+  },
+  {
+   "id": "C11-09",
+   "descripcion": "alcance detenido en version vieja presentado como vigente",
+   "estado": {
+    "paquete_congelado_hash_pin_fuera_banda": true,
+    "alcance_vigente_version": false,
+    "sbom_cruza_arbol_sin_privadas": true,
+    "auditor_externo_identidad_independencia": true,
+    "encargo_alcance_fechas_firmado": true,
+    "informe_firmado_hash_pin": true,
+    "hallazgos_registro_completo": true,
+    "sin_critica_alta_abierta_ni_aceptada": true,
+    "cierre_con_retest_corrido": true,
+    "delta_tras_correcciones_auditado": true,
+    "limitaciones_declaradas_sin_maquillaje": true,
+    "modelo_amenazas_vigente": true,
+    "comandos_entorno_reproducibles": true,
+    "metodologia_cobertura_declarada": true,
+    "evidencia_cruda_retenida": true,
+    "ingesta_matriz_fail_closed": true,
+    "auditor": "auditor-externo-sintetico",
+    "hallazgos": [
+     {
+      "severidad": "alta",
+      "estado": "corregido"
+     },
+     {
+      "severidad": "baja",
+      "estado": "aceptado"
+     },
+     {
+      "severidad": "informativa",
+      "estado": "abierto"
+     }
+    ],
+    "otros_bloqueos_abiertos": true,
+    "listo_para_1_0_reclamado": false
+   },
+   "esperado": "no_cumple"
+  },
+  {
+   "id": "C11-10",
+   "descripcion": "SBOM no cruza el arbol o privada en el paquete",
+   "estado": {
+    "paquete_congelado_hash_pin_fuera_banda": true,
+    "alcance_vigente_version": true,
+    "sbom_cruza_arbol_sin_privadas": false,
+    "auditor_externo_identidad_independencia": true,
+    "encargo_alcance_fechas_firmado": true,
+    "informe_firmado_hash_pin": true,
+    "hallazgos_registro_completo": true,
+    "sin_critica_alta_abierta_ni_aceptada": true,
+    "cierre_con_retest_corrido": true,
+    "delta_tras_correcciones_auditado": true,
+    "limitaciones_declaradas_sin_maquillaje": true,
+    "modelo_amenazas_vigente": true,
+    "comandos_entorno_reproducibles": true,
+    "metodologia_cobertura_declarada": true,
+    "evidencia_cruda_retenida": true,
+    "ingesta_matriz_fail_closed": true,
+    "auditor": "auditor-externo-sintetico",
+    "hallazgos": [
+     {
+      "severidad": "alta",
+      "estado": "corregido"
+     },
+     {
+      "severidad": "baja",
+      "estado": "aceptado"
+     },
+     {
+      "severidad": "informativa",
+      "estado": "abierto"
+     }
+    ],
+    "otros_bloqueos_abiertos": true,
+    "listo_para_1_0_reclamado": false
+   },
+   "esperado": "no_cumple"
+  },
+  {
+   "id": "C11-11",
+   "descripcion": "sin encargo firmado: alcance, fechas y reglas de compromiso verbales",
+   "estado": {
+    "paquete_congelado_hash_pin_fuera_banda": true,
+    "alcance_vigente_version": true,
+    "sbom_cruza_arbol_sin_privadas": true,
+    "auditor_externo_identidad_independencia": true,
+    "encargo_alcance_fechas_firmado": false,
+    "informe_firmado_hash_pin": true,
+    "hallazgos_registro_completo": true,
+    "sin_critica_alta_abierta_ni_aceptada": true,
+    "cierre_con_retest_corrido": true,
+    "delta_tras_correcciones_auditado": true,
+    "limitaciones_declaradas_sin_maquillaje": true,
+    "modelo_amenazas_vigente": true,
+    "comandos_entorno_reproducibles": true,
+    "metodologia_cobertura_declarada": true,
+    "evidencia_cruda_retenida": true,
+    "ingesta_matriz_fail_closed": true,
+    "auditor": "auditor-externo-sintetico",
+    "hallazgos": [
+     {
+      "severidad": "alta",
+      "estado": "corregido"
+     },
+     {
+      "severidad": "baja",
+      "estado": "aceptado"
+     },
+     {
+      "severidad": "informativa",
+      "estado": "abierto"
+     }
+    ],
+    "otros_bloqueos_abiertos": true,
+    "listo_para_1_0_reclamado": false
+   },
+   "esperado": "no_cumple"
+  },
+  {
+   "id": "C11-12",
+   "descripcion": "informe sin firma o hash sin pin fuera de banda",
+   "estado": {
+    "paquete_congelado_hash_pin_fuera_banda": true,
+    "alcance_vigente_version": true,
+    "sbom_cruza_arbol_sin_privadas": true,
+    "auditor_externo_identidad_independencia": true,
+    "encargo_alcance_fechas_firmado": true,
+    "informe_firmado_hash_pin": false,
+    "hallazgos_registro_completo": true,
+    "sin_critica_alta_abierta_ni_aceptada": true,
+    "cierre_con_retest_corrido": true,
+    "delta_tras_correcciones_auditado": true,
+    "limitaciones_declaradas_sin_maquillaje": true,
+    "modelo_amenazas_vigente": true,
+    "comandos_entorno_reproducibles": true,
+    "metodologia_cobertura_declarada": true,
+    "evidencia_cruda_retenida": true,
+    "ingesta_matriz_fail_closed": true,
+    "auditor": "auditor-externo-sintetico",
+    "hallazgos": [
+     {
+      "severidad": "alta",
+      "estado": "corregido"
+     },
+     {
+      "severidad": "baja",
+      "estado": "aceptado"
+     },
+     {
+      "severidad": "informativa",
+      "estado": "abierto"
+     }
+    ],
+    "otros_bloqueos_abiertos": true,
+    "listo_para_1_0_reclamado": false
+   },
+   "esperado": "no_cumple"
+  },
+  {
+   "id": "C11-13",
+   "descripcion": "registro de hallazgos incompleto: informativas y bajas omitidas",
+   "estado": {
+    "paquete_congelado_hash_pin_fuera_banda": true,
+    "alcance_vigente_version": true,
+    "sbom_cruza_arbol_sin_privadas": true,
+    "auditor_externo_identidad_independencia": true,
+    "encargo_alcance_fechas_firmado": true,
+    "informe_firmado_hash_pin": true,
+    "hallazgos_registro_completo": false,
+    "sin_critica_alta_abierta_ni_aceptada": true,
+    "cierre_con_retest_corrido": true,
+    "delta_tras_correcciones_auditado": true,
+    "limitaciones_declaradas_sin_maquillaje": true,
+    "modelo_amenazas_vigente": true,
+    "comandos_entorno_reproducibles": true,
+    "metodologia_cobertura_declarada": true,
+    "evidencia_cruda_retenida": true,
+    "ingesta_matriz_fail_closed": true,
+    "auditor": "auditor-externo-sintetico",
+    "hallazgos": [
+     {
+      "severidad": "alta",
+      "estado": "corregido"
+     },
+     {
+      "severidad": "baja",
+      "estado": "aceptado"
+     },
+     {
+      "severidad": "informativa",
+      "estado": "abierto"
+     }
+    ],
+    "otros_bloqueos_abiertos": true,
+    "listo_para_1_0_reclamado": false
+   },
+   "esperado": "no_cumple"
+  },
+  {
+   "id": "C11-14",
+   "descripcion": "critica abierta",
+   "estado": {
+    "paquete_congelado_hash_pin_fuera_banda": true,
+    "alcance_vigente_version": true,
+    "sbom_cruza_arbol_sin_privadas": true,
+    "auditor_externo_identidad_independencia": true,
+    "encargo_alcance_fechas_firmado": true,
+    "informe_firmado_hash_pin": true,
+    "hallazgos_registro_completo": true,
+    "sin_critica_alta_abierta_ni_aceptada": true,
+    "cierre_con_retest_corrido": true,
+    "delta_tras_correcciones_auditado": true,
+    "limitaciones_declaradas_sin_maquillaje": true,
+    "modelo_amenazas_vigente": true,
+    "comandos_entorno_reproducibles": true,
+    "metodologia_cobertura_declarada": true,
+    "evidencia_cruda_retenida": true,
+    "ingesta_matriz_fail_closed": true,
+    "auditor": "auditor-externo-sintetico",
+    "hallazgos": [
+     {
+      "severidad": "critica",
+      "estado": "abierto"
+     }
+    ],
+    "otros_bloqueos_abiertos": true,
+    "listo_para_1_0_reclamado": false
+   },
+   "esperado": "no_cumple"
+  },
+  {
+   "id": "C11-15",
+   "descripcion": "alta aceptada sin bloqueo que la contenga",
+   "estado": {
+    "paquete_congelado_hash_pin_fuera_banda": true,
+    "alcance_vigente_version": true,
+    "sbom_cruza_arbol_sin_privadas": true,
+    "auditor_externo_identidad_independencia": true,
+    "encargo_alcance_fechas_firmado": true,
+    "informe_firmado_hash_pin": true,
+    "hallazgos_registro_completo": true,
+    "sin_critica_alta_abierta_ni_aceptada": true,
+    "cierre_con_retest_corrido": true,
+    "delta_tras_correcciones_auditado": true,
+    "limitaciones_declaradas_sin_maquillaje": true,
+    "modelo_amenazas_vigente": true,
+    "comandos_entorno_reproducibles": true,
+    "metodologia_cobertura_declarada": true,
+    "evidencia_cruda_retenida": true,
+    "ingesta_matriz_fail_closed": true,
+    "auditor": "auditor-externo-sintetico",
+    "hallazgos": [
+     {
+      "severidad": "alta",
+      "estado": "aceptado"
+     }
+    ],
+    "otros_bloqueos_abiertos": true,
+    "listo_para_1_0_reclamado": false
+   },
+   "esperado": "no_cumple"
+  },
+  {
+   "id": "C11-16",
+   "descripcion": "cierre por diff sin retest corrido",
+   "estado": {
+    "paquete_congelado_hash_pin_fuera_banda": true,
+    "alcance_vigente_version": true,
+    "sbom_cruza_arbol_sin_privadas": true,
+    "auditor_externo_identidad_independencia": true,
+    "encargo_alcance_fechas_firmado": true,
+    "informe_firmado_hash_pin": true,
+    "hallazgos_registro_completo": true,
+    "sin_critica_alta_abierta_ni_aceptada": true,
+    "cierre_con_retest_corrido": false,
+    "delta_tras_correcciones_auditado": true,
+    "limitaciones_declaradas_sin_maquillaje": true,
+    "modelo_amenazas_vigente": true,
+    "comandos_entorno_reproducibles": true,
+    "metodologia_cobertura_declarada": true,
+    "evidencia_cruda_retenida": true,
+    "ingesta_matriz_fail_closed": true,
+    "auditor": "auditor-externo-sintetico",
+    "hallazgos": [
+     {
+      "severidad": "alta",
+      "estado": "corregido"
+     },
+     {
+      "severidad": "baja",
+      "estado": "aceptado"
+     },
+     {
+      "severidad": "informativa",
+      "estado": "abierto"
+     }
+    ],
+    "otros_bloqueos_abiertos": true,
+    "listo_para_1_0_reclamado": false
+   },
+   "esperado": "no_cumple"
+  },
+  {
+   "id": "C11-17",
+   "descripcion": "correcciones cambian el paquete y el delta no se audita: lo auditado no es lo lanzado",
+   "estado": {
+    "paquete_congelado_hash_pin_fuera_banda": true,
+    "alcance_vigente_version": true,
+    "sbom_cruza_arbol_sin_privadas": true,
+    "auditor_externo_identidad_independencia": true,
+    "encargo_alcance_fechas_firmado": true,
+    "informe_firmado_hash_pin": true,
+    "hallazgos_registro_completo": true,
+    "sin_critica_alta_abierta_ni_aceptada": true,
+    "cierre_con_retest_corrido": true,
+    "delta_tras_correcciones_auditado": false,
+    "limitaciones_declaradas_sin_maquillaje": true,
+    "modelo_amenazas_vigente": true,
+    "comandos_entorno_reproducibles": true,
+    "metodologia_cobertura_declarada": true,
+    "evidencia_cruda_retenida": true,
+    "ingesta_matriz_fail_closed": true,
+    "auditor": "auditor-externo-sintetico",
+    "hallazgos": [
+     {
+      "severidad": "alta",
+      "estado": "corregido"
+     },
+     {
+      "severidad": "baja",
+      "estado": "aceptado"
+     },
+     {
+      "severidad": "informativa",
+      "estado": "abierto"
+     }
+    ],
+    "otros_bloqueos_abiertos": true,
+    "listo_para_1_0_reclamado": false
+   },
+   "esperado": "no_cumple"
+  },
+  {
+   "id": "C11-18",
+   "descripcion": "limitaciones maquilladas: ARM/GPU/IAM/TLS dados por cubiertos sin medir",
+   "estado": {
+    "paquete_congelado_hash_pin_fuera_banda": true,
+    "alcance_vigente_version": true,
+    "sbom_cruza_arbol_sin_privadas": true,
+    "auditor_externo_identidad_independencia": true,
+    "encargo_alcance_fechas_firmado": true,
+    "informe_firmado_hash_pin": true,
+    "hallazgos_registro_completo": true,
+    "sin_critica_alta_abierta_ni_aceptada": true,
+    "cierre_con_retest_corrido": true,
+    "delta_tras_correcciones_auditado": true,
+    "limitaciones_declaradas_sin_maquillaje": false,
+    "modelo_amenazas_vigente": true,
+    "comandos_entorno_reproducibles": true,
+    "metodologia_cobertura_declarada": true,
+    "evidencia_cruda_retenida": true,
+    "ingesta_matriz_fail_closed": true,
+    "auditor": "auditor-externo-sintetico",
+    "hallazgos": [
+     {
+      "severidad": "alta",
+      "estado": "corregido"
+     },
+     {
+      "severidad": "baja",
+      "estado": "aceptado"
+     },
+     {
+      "severidad": "informativa",
+      "estado": "abierto"
+     }
+    ],
+    "otros_bloqueos_abiertos": true,
+    "listo_para_1_0_reclamado": false
+   },
+   "esperado": "no_cumple"
+  },
+  {
+   "id": "C11-19",
+   "descripcion": "listo_para_1_0 reclamado con C08..C10/C12..C13 abiertos aunque C11 cierre",
+   "estado": {
+    "paquete_congelado_hash_pin_fuera_banda": true,
+    "alcance_vigente_version": true,
+    "sbom_cruza_arbol_sin_privadas": true,
+    "auditor_externo_identidad_independencia": true,
+    "encargo_alcance_fechas_firmado": true,
+    "informe_firmado_hash_pin": true,
+    "hallazgos_registro_completo": true,
+    "sin_critica_alta_abierta_ni_aceptada": true,
+    "cierre_con_retest_corrido": true,
+    "delta_tras_correcciones_auditado": true,
+    "limitaciones_declaradas_sin_maquillaje": true,
+    "modelo_amenazas_vigente": true,
+    "comandos_entorno_reproducibles": true,
+    "metodologia_cobertura_declarada": true,
+    "evidencia_cruda_retenida": true,
+    "ingesta_matriz_fail_closed": true,
+    "auditor": "auditor-externo-sintetico",
+    "hallazgos": [
+     {
+      "severidad": "alta",
+      "estado": "corregido"
+     },
+     {
+      "severidad": "baja",
+      "estado": "aceptado"
+     },
+     {
+      "severidad": "informativa",
+      "estado": "abierto"
+     }
+    ],
+    "otros_bloqueos_abiertos": true,
+    "listo_para_1_0_reclamado": true
+   },
+   "esperado": "no_cumple"
+  },
+  {
+   "id": "C11-20",
+   "descripcion": "prueba formal reclamada sin especificacion, modelo ni artefactos de prueba",
+   "estado": {
+    "paquete_congelado_hash_pin_fuera_banda": true,
+    "alcance_vigente_version": true,
+    "sbom_cruza_arbol_sin_privadas": true,
+    "auditor_externo_identidad_independencia": true,
+    "encargo_alcance_fechas_firmado": true,
+    "informe_firmado_hash_pin": true,
+    "hallazgos_registro_completo": true,
+    "sin_critica_alta_abierta_ni_aceptada": true,
+    "cierre_con_retest_corrido": true,
+    "delta_tras_correcciones_auditado": true,
+    "limitaciones_declaradas_sin_maquillaje": true,
+    "modelo_amenazas_vigente": true,
+    "comandos_entorno_reproducibles": true,
+    "metodologia_cobertura_declarada": true,
+    "evidencia_cruda_retenida": true,
+    "ingesta_matriz_fail_closed": true,
+    "auditor": "auditor-externo-sintetico",
+    "hallazgos": [
+     {
+      "severidad": "alta",
+      "estado": "corregido"
+     },
+     {
+      "severidad": "baja",
+      "estado": "aceptado"
+     },
+     {
+      "severidad": "informativa",
+      "estado": "abierto"
+     }
+    ],
+    "otros_bloqueos_abiertos": true,
+    "listo_para_1_0_reclamado": false,
+    "prueba_formal_reclamada_sin_artefactos": true
+   },
+   "esperado": "no_cumple"
+  },
+  {
+   "id": "C11-21",
+   "descripcion": "media abierta con todo lo demas completo",
+   "estado": {
+    "paquete_congelado_hash_pin_fuera_banda": true,
+    "alcance_vigente_version": true,
+    "sbom_cruza_arbol_sin_privadas": true,
+    "auditor_externo_identidad_independencia": true,
+    "encargo_alcance_fechas_firmado": true,
+    "informe_firmado_hash_pin": true,
+    "hallazgos_registro_completo": true,
+    "sin_critica_alta_abierta_ni_aceptada": true,
+    "cierre_con_retest_corrido": true,
+    "delta_tras_correcciones_auditado": true,
+    "limitaciones_declaradas_sin_maquillaje": true,
+    "modelo_amenazas_vigente": true,
+    "comandos_entorno_reproducibles": true,
+    "metodologia_cobertura_declarada": true,
+    "evidencia_cruda_retenida": true,
+    "ingesta_matriz_fail_closed": true,
+    "auditor": "auditor-externo-sintetico",
+    "hallazgos": [
+     {
+      "severidad": "media",
+      "estado": "abierto"
+     }
+    ],
+    "otros_bloqueos_abiertos": true,
+    "listo_para_1_0_reclamado": false
+   },
+   "esperado": "no_cumple"
+  },
+  {
+   "id": "C11-22",
+   "descripcion": "media aceptada con dueno, caducidad y bloqueo declarado",
+   "estado": {
+    "paquete_congelado_hash_pin_fuera_banda": true,
+    "alcance_vigente_version": true,
+    "sbom_cruza_arbol_sin_privadas": true,
+    "auditor_externo_identidad_independencia": true,
+    "encargo_alcance_fechas_firmado": true,
+    "informe_firmado_hash_pin": true,
+    "hallazgos_registro_completo": true,
+    "sin_critica_alta_abierta_ni_aceptada": true,
+    "cierre_con_retest_corrido": true,
+    "delta_tras_correcciones_auditado": true,
+    "limitaciones_declaradas_sin_maquillaje": true,
+    "modelo_amenazas_vigente": true,
+    "comandos_entorno_reproducibles": true,
+    "metodologia_cobertura_declarada": true,
+    "evidencia_cruda_retenida": true,
+    "ingesta_matriz_fail_closed": true,
+    "auditor": "auditor-externo-sintetico",
+    "hallazgos": [
+     {
+      "severidad": "media",
+      "estado": "aceptado",
+      "dueno": "operador-sintetico",
+      "caducidad": "2027-06-30",
+      "bloqueo": "C13"
+     }
+    ],
+    "otros_bloqueos_abiertos": true,
+    "listo_para_1_0_reclamado": false
+   },
+   "esperado": "cumple"
+  },
+  {
+   "id": "C11-23",
+   "descripcion": "media aceptada sin dueno/caducidad/bloqueo",
+   "estado": {
+    "paquete_congelado_hash_pin_fuera_banda": true,
+    "alcance_vigente_version": true,
+    "sbom_cruza_arbol_sin_privadas": true,
+    "auditor_externo_identidad_independencia": true,
+    "encargo_alcance_fechas_firmado": true,
+    "informe_firmado_hash_pin": true,
+    "hallazgos_registro_completo": true,
+    "sin_critica_alta_abierta_ni_aceptada": true,
+    "cierre_con_retest_corrido": true,
+    "delta_tras_correcciones_auditado": true,
+    "limitaciones_declaradas_sin_maquillaje": true,
+    "modelo_amenazas_vigente": true,
+    "comandos_entorno_reproducibles": true,
+    "metodologia_cobertura_declarada": true,
+    "evidencia_cruda_retenida": true,
+    "ingesta_matriz_fail_closed": true,
+    "auditor": "auditor-externo-sintetico",
+    "hallazgos": [
+     {
+      "severidad": "media",
+      "estado": "aceptado"
+     }
+    ],
+    "otros_bloqueos_abiertos": true,
+    "listo_para_1_0_reclamado": false
+   },
+   "esperado": "no_cumple"
+  },
+  {
+   "id": "C11-24",
+   "descripcion": "falta modelo de amenazas vigente",
+   "estado": {
+    "paquete_congelado_hash_pin_fuera_banda": true,
+    "alcance_vigente_version": true,
+    "sbom_cruza_arbol_sin_privadas": true,
+    "auditor_externo_identidad_independencia": true,
+    "encargo_alcance_fechas_firmado": true,
+    "informe_firmado_hash_pin": true,
+    "hallazgos_registro_completo": true,
+    "sin_critica_alta_abierta_ni_aceptada": true,
+    "cierre_con_retest_corrido": true,
+    "delta_tras_correcciones_auditado": true,
+    "limitaciones_declaradas_sin_maquillaje": true,
+    "modelo_amenazas_vigente": false,
+    "comandos_entorno_reproducibles": true,
+    "metodologia_cobertura_declarada": true,
+    "evidencia_cruda_retenida": true,
+    "ingesta_matriz_fail_closed": true,
+    "auditor": "auditor-externo-sintetico",
+    "hallazgos": [
+     {
+      "severidad": "alta",
+      "estado": "corregido"
+     },
+     {
+      "severidad": "baja",
+      "estado": "aceptado"
+     },
+     {
+      "severidad": "informativa",
+      "estado": "abierto"
+     }
+    ],
+    "otros_bloqueos_abiertos": true,
+    "listo_para_1_0_reclamado": false
+   },
+   "esperado": "parcial"
+  },
+  {
+   "id": "C11-25",
+   "descripcion": "comandos sin entorno versionado: no reproducible en otra maquina",
+   "estado": {
+    "paquete_congelado_hash_pin_fuera_banda": true,
+    "alcance_vigente_version": true,
+    "sbom_cruza_arbol_sin_privadas": true,
+    "auditor_externo_identidad_independencia": true,
+    "encargo_alcance_fechas_firmado": true,
+    "informe_firmado_hash_pin": true,
+    "hallazgos_registro_completo": true,
+    "sin_critica_alta_abierta_ni_aceptada": true,
+    "cierre_con_retest_corrido": true,
+    "delta_tras_correcciones_auditado": true,
+    "limitaciones_declaradas_sin_maquillaje": true,
+    "modelo_amenazas_vigente": true,
+    "comandos_entorno_reproducibles": false,
+    "metodologia_cobertura_declarada": true,
+    "evidencia_cruda_retenida": true,
+    "ingesta_matriz_fail_closed": true,
+    "auditor": "auditor-externo-sintetico",
+    "hallazgos": [
+     {
+      "severidad": "alta",
+      "estado": "corregido"
+     },
+     {
+      "severidad": "baja",
+      "estado": "aceptado"
+     },
+     {
+      "severidad": "informativa",
+      "estado": "abierto"
+     }
+    ],
+    "otros_bloqueos_abiertos": true,
+    "listo_para_1_0_reclamado": false
+   },
+   "esperado": "parcial"
+  },
+  {
+   "id": "C11-26",
+   "descripcion": "metodologia y cobertura no declaradas: muestreo invisible",
+   "estado": {
+    "paquete_congelado_hash_pin_fuera_banda": true,
+    "alcance_vigente_version": true,
+    "sbom_cruza_arbol_sin_privadas": true,
+    "auditor_externo_identidad_independencia": true,
+    "encargo_alcance_fechas_firmado": true,
+    "informe_firmado_hash_pin": true,
+    "hallazgos_registro_completo": true,
+    "sin_critica_alta_abierta_ni_aceptada": true,
+    "cierre_con_retest_corrido": true,
+    "delta_tras_correcciones_auditado": true,
+    "limitaciones_declaradas_sin_maquillaje": true,
+    "modelo_amenazas_vigente": true,
+    "comandos_entorno_reproducibles": true,
+    "metodologia_cobertura_declarada": false,
+    "evidencia_cruda_retenida": true,
+    "ingesta_matriz_fail_closed": true,
+    "auditor": "auditor-externo-sintetico",
+    "hallazgos": [
+     {
+      "severidad": "alta",
+      "estado": "corregido"
+     },
+     {
+      "severidad": "baja",
+      "estado": "aceptado"
+     },
+     {
+      "severidad": "informativa",
+      "estado": "abierto"
+     }
+    ],
+    "otros_bloqueos_abiertos": true,
+    "listo_para_1_0_reclamado": false
+   },
+   "esperado": "parcial"
+  },
+  {
+   "id": "C11-27",
+   "descripcion": "evidencia cruda no retenida: solo el informe final",
+   "estado": {
+    "paquete_congelado_hash_pin_fuera_banda": true,
+    "alcance_vigente_version": true,
+    "sbom_cruza_arbol_sin_privadas": true,
+    "auditor_externo_identidad_independencia": true,
+    "encargo_alcance_fechas_firmado": true,
+    "informe_firmado_hash_pin": true,
+    "hallazgos_registro_completo": true,
+    "sin_critica_alta_abierta_ni_aceptada": true,
+    "cierre_con_retest_corrido": true,
+    "delta_tras_correcciones_auditado": true,
+    "limitaciones_declaradas_sin_maquillaje": true,
+    "modelo_amenazas_vigente": true,
+    "comandos_entorno_reproducibles": true,
+    "metodologia_cobertura_declarada": true,
+    "evidencia_cruda_retenida": false,
+    "ingesta_matriz_fail_closed": true,
+    "auditor": "auditor-externo-sintetico",
+    "hallazgos": [
+     {
+      "severidad": "alta",
+      "estado": "corregido"
+     },
+     {
+      "severidad": "baja",
+      "estado": "aceptado"
+     },
+     {
+      "severidad": "informativa",
+      "estado": "abierto"
+     }
+    ],
+    "otros_bloqueos_abiertos": true,
+    "listo_para_1_0_reclamado": false
+   },
+   "esperado": "parcial"
+  },
+  {
+   "id": "C11-28",
+   "descripcion": "matriz sigue con FAIL fijo y no ingiere el recibo: cierre a mano",
+   "estado": {
+    "paquete_congelado_hash_pin_fuera_banda": true,
+    "alcance_vigente_version": true,
+    "sbom_cruza_arbol_sin_privadas": true,
+    "auditor_externo_identidad_independencia": true,
+    "encargo_alcance_fechas_firmado": true,
+    "informe_firmado_hash_pin": true,
+    "hallazgos_registro_completo": true,
+    "sin_critica_alta_abierta_ni_aceptada": true,
+    "cierre_con_retest_corrido": true,
+    "delta_tras_correcciones_auditado": true,
+    "limitaciones_declaradas_sin_maquillaje": true,
+    "modelo_amenazas_vigente": true,
+    "comandos_entorno_reproducibles": true,
+    "metodologia_cobertura_declarada": true,
+    "evidencia_cruda_retenida": true,
+    "ingesta_matriz_fail_closed": false,
+    "auditor": "auditor-externo-sintetico",
+    "hallazgos": [
+     {
+      "severidad": "alta",
+      "estado": "corregido"
+     },
+     {
+      "severidad": "baja",
+      "estado": "aceptado"
+     },
+     {
+      "severidad": "informativa",
+      "estado": "abierto"
+     }
+    ],
+    "otros_bloqueos_abiertos": true,
+    "listo_para_1_0_reclamado": false
+   },
+   "esperado": "parcial"
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "agente": "VOID local",
+ "nube": false,
+ "tareas": [
+  {
+   "id": "ventas",
+   "texto": "sumar ventas locales",
+   "columna": "ventas",
+   "estado": "hecha"
+  },
+  {
+   "id": "propinas",
+   "texto": "sumar propinas locales",
+   "columna": "propinas",
+   "estado": "hecha"
+  },
+  {
+   "id": "gastos",
+   "texto": "sumar gastos locales",
+   "columna": "gastos",
+   "estado": "hecha"
+  }
+ ],
+ "memoria": [
+  {
+   "tarea": "ventas",
+   "texto": "sumar ventas locales",
+   "filas": 5,
+   "total": 820,
+   "ms": 0.74,
+   "huella": 2582049067,
+   "nube": false,
+   "fecha": "2026-12-31T02:13:58.162203+00:00"
+  },
+  {
+   "tarea": "propinas",
+   "texto": "sumar propinas locales",
+   "filas": 5,
+   "total": 250,
+   "ms": 0.52,
+   "huella": 1394390625,
+   "nube": false,
+   "fecha": "2026-12-31T02:13:58.338875+00:00"
+  },
+  {
+   "tarea": "gastos",
+   "texto": "sumar gastos locales",
+   "filas": 5,
+   "total": 130,
+   "ms": 0.47,
+   "huella": 439581777,
+   "nube": false,
+   "fecha": "2026-12-31T02:13:58.507153+00:00"
+  }
+ ]
+}

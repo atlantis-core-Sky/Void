@@ -1,14 +1,16 @@
-# VOID
-Experimental programming language for AI/LLM systems.
-Programs are dense sign graphs. Humans give logic, an LLM writes signs, VOID validates, compiles native and returns a receipt.
-Status: experimental developer preview, not 1.0, not production.
-Evidence: adversarial bar 6380 cases, 0 escapes outside descriptor key, validation 65/65, equivalence 65/65.
-Limits: ecosystem small, interfaces may change, security under evaluation, provenance and flexibility still in progress.
-License: AGPL-3.0-only core, copyright DK. Commercial licensing by signed agreement with DK.
+# void — paquete publico candidata
 
-Demo note: agente-local requires VOID core tools from the full release; this preview package does not bundle the full compiler core.
+Candidata no cerrada, listo_para_1_0=false. No es 1.0 de
+produccion; residuales y bloqueos C08..C13 en el recibo.
 
-Evidence detail: adversarial bar 6380 cases, escapes 0 outside key-descriptor cases, FP102 outside key cases. Security under evaluation.
-Demo preview: agente.py requires VOID core at ../ia/void_ia.py, not included here. Do not claim standalone reproducibility from this zip alone.
-Evidence: adversarial bar 6380 cases, 0 escapes outside descriptor key, FP102 outside. Internal measurement by DK: validation 65/65 and equivalence 65/65; not an independent adversarial closure verdict.
-Demo video: demo/void-en-vivo.mp4, 176344 bytes, SHA-256 in MANIFIESTO.txt. Recorded by DK for this experimental preview; no third-party footage declared. Encoder metadata: Lavf63.16.100.
+- RECIBO.md: estado, veredicto y residuales de la candidata.
+- PLANO.md: plano vigente e historial declarado.
+- VISIBLE.md: codigo visible y como compila.
+- PUBLICO.json: inventario publico y privadas excluidas.
+- confianza/valida.py --publico: valida el paquete tal cual.
+
+Los documentos *-deepseek y RECIBO-*-LIGERO son foto
+historica v1-v109, no el estado vigente.
+
+## License
+VOID core: AGPL-3.0-only, copyright DK. Full text in LICENSE, scope in LICENSE-NOTICE.md. Commercial licensing only by signed agreement with DK, see COMMERCIAL.md. Experimental, no warranty, not production.

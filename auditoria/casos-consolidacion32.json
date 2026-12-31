@@ -1,0 +1,247 @@
+{
+ "formato": "consolidacion-laterales-v1",
+ "base": "v198 f5b0fe6a",
+ "casos": [
+  {
+   "id": "plan-base",
+   "esperado": "ok"
+  },
+  {
+   "id": "ola0-cerrada",
+   "esperado": "ok",
+   "cerradas": [
+    "docs-viejos",
+    "fuzzing-corpus"
+   ]
+  },
+  {
+   "id": "dep-ok",
+   "esperado": "ok",
+   "cerradas": [
+    "sockaddr",
+    "sendmsg-porton"
+   ]
+  },
+  {
+   "id": "dep-abierta",
+   "esperado": "predecesora_abierta:sockaddr->sendmsg-porton",
+   "cerradas": [
+    "sendmsg-porton"
+   ]
+  },
+  {
+   "id": "externa-sin-evidencia",
+   "esperado": "externa_sin_evidencia:c08-iam-real",
+   "cerradas": [
+    "scim-etag",
+    "scim-pin",
+    "dns-lento",
+    "sockaddr",
+    "c08-iam-real"
+   ]
+  },
+  {
+   "id": "externa-con-evidencia",
+   "esperado": "ok",
+   "cerradas": [
+    "sockaddr",
+    "dns-lento",
+    "scim-etag",
+    "scim-pin",
+    "c08-iam-real"
+   ],
+   "externas_reales": [
+    "c08-iam-real"
+   ]
+  },
+  {
+   "id": "adopcion-sin-licencia",
+   "esperado": "predecesora_abierta:licencia-gobernanza->adopcion-lanzamiento",
+   "cerradas": [
+    "sbom-procedencia",
+    "adopcion-lanzamiento"
+   ],
+   "externas_reales": [
+    "adopcion-lanzamiento"
+   ]
+  },
+  {
+   "id": "orden-roto",
+   "esperado": "orden_roto:sockaddr->sendmsg-porton",
+   "mueve": [
+    "sockaddr",
+    2
+   ]
+  },
+  {
+   "id": "ciclo",
+   "esperado": "ciclo",
+   "dep_extra": [
+    "sockaddr",
+    "sendmsg-porton"
+   ]
+  },
+  {
+   "id": "dep-desconocida",
+   "esperado": "dep_desconocida:no-existe",
+   "dep_extra": [
+    "sockaddr",
+    "no-existe"
+   ]
+  },
+  {
+   "id": "externa-0",
+   "esperado": "externa_sin_evidencia:c09-tpm-hsm",
+   "cerradas": [
+    "c09-tpm-hsm"
+   ]
+  },
+  {
+   "id": "externa-1",
+   "esperado": "externa_sin_evidencia:c10-raiz-offline",
+   "cerradas": [
+    "c10-raiz-offline"
+   ]
+  },
+  {
+   "id": "externa-2",
+   "esperado": "externa_sin_evidencia:c11-evidencia",
+   "cerradas": [
+    "c11-evidencia"
+   ]
+  },
+  {
+   "id": "externa-3",
+   "esperado": "externa_sin_evidencia:c12-gpu-real",
+   "cerradas": [
+    "c12-gpu-real"
+   ]
+  },
+  {
+   "id": "externa-4",
+   "esperado": "externa_sin_evidencia:c13-tls-produccion",
+   "cerradas": [
+    "c13-tls-produccion"
+   ]
+  },
+  {
+   "id": "pre-0",
+   "esperado": "predecesora_abierta:fd-1024->epoll-tiempo",
+   "cerradas": [
+    "epoll-tiempo"
+   ]
+  },
+  {
+   "id": "pre-1",
+   "esperado": "predecesora_abierta:poll-snapshot->poll-puntero",
+   "cerradas": [
+    "poll-puntero"
+   ]
+  },
+  {
+   "id": "pre-2",
+   "esperado": "predecesora_abierta:helper-failopen->hardlink",
+   "cerradas": [
+    "hardlink"
+   ]
+  },
+  {
+   "id": "pre-3",
+   "esperado": "predecesora_abierta:enlazador-puntero->store-r-buffers",
+   "cerradas": [
+    "store-r-buffers"
+   ]
+  },
+  {
+   "id": "pre-4",
+   "esperado": "predecesora_abierta:store-r-buffers->contexto-hijo",
+   "cerradas": [
+    "contexto-hijo"
+   ]
+  },
+  {
+   "id": "pre-5",
+   "esperado": "predecesora_abierta:x05-forma3->cuota-disco",
+   "cerradas": [
+    "cuota-disco"
+   ]
+  },
+  {
+   "id": "pre-6",
+   "esperado": "predecesora_abierta:jwt-aud->jwt-jwks",
+   "cerradas": [
+    "jwt-jwks"
+   ]
+  },
+  {
+   "id": "pre-7",
+   "esperado": "predecesora_abierta:scim-etag->scim-pin",
+   "cerradas": [
+    "scim-pin"
+   ]
+  },
+  {
+   "id": "pre-8",
+   "esperado": "predecesora_abierta:paridad-diferencial->arm64-toolchain",
+   "cerradas": [
+    "arm64-toolchain"
+   ]
+  },
+  {
+   "id": "pre-9",
+   "esperado": "predecesora_abierta:manifiesto-frescura->manifiesto-toctou",
+   "cerradas": [
+    "manifiesto-toctou"
+   ]
+  },
+  {
+   "id": "pre-10",
+   "esperado": "predecesora_abierta:manifiesto-toctou->gpu-espejo",
+   "cerradas": [
+    "gpu-espejo"
+   ]
+  },
+  {
+   "id": "pre-11",
+   "esperado": "predecesora_abierta:sbom-procedencia->bootstrap-semilla",
+   "cerradas": [
+    "bootstrap-semilla"
+   ]
+  },
+  {
+   "id": "pre-12",
+   "esperado": "predecesora_abierta:x05-forma3->entrada-1mib",
+   "cerradas": [
+    "entrada-1mib"
+   ]
+  },
+  {
+   "id": "pre-13",
+   "esperado": "predecesora_abierta:x05-forma3->terminacion-combustible",
+   "cerradas": [
+    "terminacion-combustible"
+   ]
+  },
+  {
+   "id": "pre-14",
+   "esperado": "predecesora_abierta:jwt-jwks->idp-rotacion",
+   "cerradas": [
+    "idp-rotacion"
+   ]
+  },
+  {
+   "id": "pre-15",
+   "esperado": "predecesora_abierta:manifiesto-frescura->enlazador-epoca",
+   "cerradas": [
+    "enlazador-epoca"
+   ]
+  },
+  {
+   "id": "pre-16",
+   "esperado": "predecesora_abierta:pila-arena->paridad-diferencial",
+   "cerradas": [
+    "paridad-diferencial"
+   ]
+  }
+ ]
+}

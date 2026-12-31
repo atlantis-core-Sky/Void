@@ -1,0 +1,338 @@
+{
+ "casos": [
+  {
+   "id": "LIC-01",
+   "descripcion": "v198 tal cual: sin LICENSE ni decision",
+   "esperado": "FAIL",
+   "estado": {}
+  },
+  {
+   "id": "LIC-02",
+   "descripcion": "solo README dice AGPL sin texto LICENSE",
+   "esperado": "PARTIAL",
+   "estado": {
+    "decision_titular": true
+   }
+  },
+  {
+   "id": "LIC-10",
+   "descripcion": "falta decision_titular",
+   "esperado": "FAIL",
+   "estado": {
+    "decision_titular": false,
+    "licencia_nucleo": true,
+    "licencia_comercial": true,
+    "excepcion_salida": true,
+    "spec_docs_ejemplos": true,
+    "marca": true,
+    "contribuciones": true,
+    "procedencia": true,
+    "seguridad": true,
+    "gobernanza": true,
+    "releases": true,
+    "conducta": true,
+    "recibo": true
+   }
+  },
+  {
+   "id": "LIC-11",
+   "descripcion": "falta licencia_nucleo",
+   "esperado": "PARTIAL",
+   "estado": {
+    "decision_titular": true,
+    "licencia_nucleo": false,
+    "licencia_comercial": true,
+    "excepcion_salida": true,
+    "spec_docs_ejemplos": true,
+    "marca": true,
+    "contribuciones": true,
+    "procedencia": true,
+    "seguridad": true,
+    "gobernanza": true,
+    "releases": true,
+    "conducta": true,
+    "recibo": true
+   }
+  },
+  {
+   "id": "LIC-12",
+   "descripcion": "falta licencia_comercial",
+   "esperado": "PARTIAL",
+   "estado": {
+    "decision_titular": true,
+    "licencia_nucleo": true,
+    "licencia_comercial": false,
+    "excepcion_salida": true,
+    "spec_docs_ejemplos": true,
+    "marca": true,
+    "contribuciones": true,
+    "procedencia": true,
+    "seguridad": true,
+    "gobernanza": true,
+    "releases": true,
+    "conducta": true,
+    "recibo": true
+   }
+  },
+  {
+   "id": "LIC-13",
+   "descripcion": "falta excepcion_salida",
+   "esperado": "PARTIAL",
+   "estado": {
+    "decision_titular": true,
+    "licencia_nucleo": true,
+    "licencia_comercial": true,
+    "excepcion_salida": false,
+    "spec_docs_ejemplos": true,
+    "marca": true,
+    "contribuciones": true,
+    "procedencia": true,
+    "seguridad": true,
+    "gobernanza": true,
+    "releases": true,
+    "conducta": true,
+    "recibo": true
+   }
+  },
+  {
+   "id": "LIC-14",
+   "descripcion": "falta spec_docs_ejemplos",
+   "esperado": "PARTIAL",
+   "estado": {
+    "decision_titular": true,
+    "licencia_nucleo": true,
+    "licencia_comercial": true,
+    "excepcion_salida": true,
+    "spec_docs_ejemplos": false,
+    "marca": true,
+    "contribuciones": true,
+    "procedencia": true,
+    "seguridad": true,
+    "gobernanza": true,
+    "releases": true,
+    "conducta": true,
+    "recibo": true
+   }
+  },
+  {
+   "id": "LIC-15",
+   "descripcion": "falta marca",
+   "esperado": "PARTIAL",
+   "estado": {
+    "decision_titular": true,
+    "licencia_nucleo": true,
+    "licencia_comercial": true,
+    "excepcion_salida": true,
+    "spec_docs_ejemplos": true,
+    "marca": false,
+    "contribuciones": true,
+    "procedencia": true,
+    "seguridad": true,
+    "gobernanza": true,
+    "releases": true,
+    "conducta": true,
+    "recibo": true
+   }
+  },
+  {
+   "id": "LIC-16",
+   "descripcion": "falta contribuciones",
+   "esperado": "PARTIAL",
+   "estado": {
+    "decision_titular": true,
+    "licencia_nucleo": true,
+    "licencia_comercial": true,
+    "excepcion_salida": true,
+    "spec_docs_ejemplos": true,
+    "marca": true,
+    "contribuciones": false,
+    "procedencia": true,
+    "seguridad": true,
+    "gobernanza": true,
+    "releases": true,
+    "conducta": true,
+    "recibo": true
+   }
+  },
+  {
+   "id": "LIC-17",
+   "descripcion": "falta procedencia",
+   "esperado": "PARTIAL",
+   "estado": {
+    "decision_titular": true,
+    "licencia_nucleo": true,
+    "licencia_comercial": true,
+    "excepcion_salida": true,
+    "spec_docs_ejemplos": true,
+    "marca": true,
+    "contribuciones": true,
+    "procedencia": false,
+    "seguridad": true,
+    "gobernanza": true,
+    "releases": true,
+    "conducta": true,
+    "recibo": true
+   }
+  },
+  {
+   "id": "LIC-18",
+   "descripcion": "falta seguridad",
+   "esperado": "PARTIAL",
+   "estado": {
+    "decision_titular": true,
+    "licencia_nucleo": true,
+    "licencia_comercial": true,
+    "excepcion_salida": true,
+    "spec_docs_ejemplos": true,
+    "marca": true,
+    "contribuciones": true,
+    "procedencia": true,
+    "seguridad": false,
+    "gobernanza": true,
+    "releases": true,
+    "conducta": true,
+    "recibo": true
+   }
+  },
+  {
+   "id": "LIC-19",
+   "descripcion": "falta gobernanza",
+   "esperado": "PARTIAL",
+   "estado": {
+    "decision_titular": true,
+    "licencia_nucleo": true,
+    "licencia_comercial": true,
+    "excepcion_salida": true,
+    "spec_docs_ejemplos": true,
+    "marca": true,
+    "contribuciones": true,
+    "procedencia": true,
+    "seguridad": true,
+    "gobernanza": false,
+    "releases": true,
+    "conducta": true,
+    "recibo": true
+   }
+  },
+  {
+   "id": "LIC-20",
+   "descripcion": "falta releases",
+   "esperado": "PARTIAL",
+   "estado": {
+    "decision_titular": true,
+    "licencia_nucleo": true,
+    "licencia_comercial": true,
+    "excepcion_salida": true,
+    "spec_docs_ejemplos": true,
+    "marca": true,
+    "contribuciones": true,
+    "procedencia": true,
+    "seguridad": true,
+    "gobernanza": true,
+    "releases": false,
+    "conducta": true,
+    "recibo": true
+   }
+  },
+  {
+   "id": "LIC-21",
+   "descripcion": "falta conducta",
+   "esperado": "PARTIAL",
+   "estado": {
+    "decision_titular": true,
+    "licencia_nucleo": true,
+    "licencia_comercial": true,
+    "excepcion_salida": true,
+    "spec_docs_ejemplos": true,
+    "marca": true,
+    "contribuciones": true,
+    "procedencia": true,
+    "seguridad": true,
+    "gobernanza": true,
+    "releases": true,
+    "conducta": false,
+    "recibo": true
+   }
+  },
+  {
+   "id": "LIC-22",
+   "descripcion": "falta recibo",
+   "esperado": "PARTIAL",
+   "estado": {
+    "decision_titular": true,
+    "licencia_nucleo": true,
+    "licencia_comercial": true,
+    "excepcion_salida": true,
+    "spec_docs_ejemplos": true,
+    "marca": true,
+    "contribuciones": true,
+    "procedencia": true,
+    "seguridad": true,
+    "gobernanza": true,
+    "releases": true,
+    "conducta": true,
+    "recibo": false
+   }
+  },
+  {
+   "id": "LIC-30",
+   "descripcion": "paquete completo medido",
+   "esperado": "PASS",
+   "estado": {
+    "decision_titular": true,
+    "licencia_nucleo": true,
+    "licencia_comercial": true,
+    "excepcion_salida": true,
+    "spec_docs_ejemplos": true,
+    "marca": true,
+    "contribuciones": true,
+    "procedencia": true,
+    "seguridad": true,
+    "gobernanza": true,
+    "releases": true,
+    "conducta": true,
+    "recibo": true
+   }
+  },
+  {
+   "id": "LIC-31",
+   "descripcion": "dual con DCO sin CLA no relicencia",
+   "esperado": "veto_contribucion",
+   "modelo": "dual_agpl_comercial",
+   "cla": false,
+   "dco": true
+  },
+  {
+   "id": "LIC-32",
+   "descripcion": "dual con CLA firmado",
+   "esperado": "ok_contribucion",
+   "modelo": "dual_agpl_comercial",
+   "cla": true,
+   "dco": false
+  },
+  {
+   "id": "LIC-33",
+   "descripcion": "solo AGPL con DCO",
+   "esperado": "ok_contribucion",
+   "modelo": "solo_agpl",
+   "cla": false,
+   "dco": true
+  },
+  {
+   "id": "LIC-34",
+   "descripcion": "MIT con DCO",
+   "esperado": "ok_contribucion",
+   "modelo": "mit",
+   "cla": false,
+   "dco": true
+  },
+  {
+   "id": "LIC-35",
+   "descripcion": "modelo desconocido",
+   "esperado": "veto_contribucion",
+   "modelo": "?",
+   "cla": true,
+   "dco": true
+  }
+ ]
+}

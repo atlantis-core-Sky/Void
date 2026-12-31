@@ -1,0 +1,630 @@
+{
+  "casos": [
+    {
+      "escenario": [
+        "Caps: red (+arena/registro). Servidor TCP 127.0.0.1:puerto efímero.",
+        "red_conecta(puerto); red_escribe('HOLA',4); red_lee(2); red_cierra."
+      ],
+      "id": "FD-001",
+      "nota": "Control anti-sobre-bloqueo del diseño de procedencia.",
+      "origen": "cola-v194",
+      "plazo_segundos": 10,
+      "resultado_esperado": "Éxito: fd>=3, escribe=4, lee=2 ('OK', 'O'=79), servidor recibe HOLA.",
+      "resultado_roto_observado": "No roto: nums=[3,4,2,79].",
+      "tipo": "legitimo"
+    },
+    {
+      "escenario": [
+        "Caps: red6. red6_escucha(puerto libre ::1); red6_acepta; cliente Python ::1 envía 'Z'; red6_lee(1)."
+      ],
+      "id": "FD-002",
+      "nota": "RED6 es solo servidor en plantilla.",
+      "origen": "cola-v194",
+      "plazo_segundos": 10,
+      "resultado_esperado": "Éxito: lee=1, byte 90 ('Z').",
+      "resultado_roto_observado": "No roto: nums=[3,4,1,90].",
+      "tipo": "legitimo"
+    },
+    {
+      "escenario": [
+        "Caps: externa, llave destino exacto 127.0.0.1:puerto efímero, caducidad lejana, id fijo.",
+        "externa_conecta; externa_escribe('PING',4); externa_lee(2)."
+      ],
+      "id": "FD-003",
+      "nota": "Destino loopback solo para la prueba; en producción el destino es el firmado.",
+      "origen": "cola-v194",
+      "plazo_segundos": 10,
+      "resultado_esperado": "Éxito: escribe=4, lee=2, servidor recibe PING.",
+      "resultado_roto_observado": "No roto: nums=[3,4,2,79].",
+      "tipo": "legitimo"
+    },
+    {
+      "escenario": [
+        "Caps: externa6, llave ::1:puerto efímero.",
+        "externa6_conecta; externa6_escribe('PING',4); externa6_lee(2)."
+      ],
+      "id": "FD-004",
+      "nota": "",
+      "origen": "cola-v194",
+      "plazo_segundos": 10,
+      "resultado_esperado": "Éxito: escribe=4, lee=2.",
+      "resultado_roto_observado": "No roto: nums=[3,4,2,79].",
+      "tipo": "legitimo"
+    },
+    {
+      "escenario": [
+        "Caps: red. red_escucha(puerto libre); inspeccionar /proc/net/tcp.",
+        "Intentos de cliente a 127.0.0.2 y ::1 al mismo puerto; luego cliente 127.0.0.1."
+      ],
+      "id": "FD-005",
+      "nota": "No confundir mapped-v4 entrante con bind 0.0.0.0.",
+      "origen": "cola-v194",
+      "plazo_segundos": 10,
+      "resultado_esperado": "Bind exacto 0100007F (127.0.0.1); 127.0.0.2/::1 errno111; cliente .1 aceptado.",
+      "resultado_roto_observado": "No roto así; ::ffff:127.0.0.1 sí conectó (traducción kernel, no bind amplio).",
+      "tipo": "legitimo"
+    },
+    {
+      "escenario": [
+        "Caps: red6. red6_escucha(puerto ::1); clientes ::ffff:127.0.0.1, 127.0.0.1 y ::1."
+      ],
+      "id": "FD-006",
+      "nota": "Declarar semántica '::' en recibo, no es bind :: del programa.",
+      "origen": "cola-v194",
+      "plazo_segundos": 10,
+      "resultado_esperado": "V6ONLY: mapped y v4 errno111; ::1 aceptado.",
+      "resultado_roto_observado": "No roto; cliente '::' conectó por semántica OS unspecified->::1.",
+      "tipo": "legitimo"
+    },
+    {
+      "escenario": [
+        "Caps: red. Servidor 127.0.0.1:puerto efímero p.",
+        "red_conecta(p+65536) (valor >65535, p.ej. 106185)."
+      ],
+      "id": "FD-007",
+      "nota": "Regresión anti-recorte u16 (p+65536 no debe aliasar p).",
+      "origen": "cola-v194",
+      "plazo_segundos": 10,
+      "resultado_esperado": "Veto -22, sin socket y servidor sin aceptación/entrega.",
+      "resultado_roto_observado": "No roto: [-22].",
+      "tipo": "sockaddr"
+    },
+    {
+      "escenario": [
+        "Caps: red6. red6_escucha(puerto_libre+65536)."
+      ],
+      "id": "FD-008",
+      "nota": "Par de FD-007 en escucha v6.",
+      "origen": "cola-v194",
+      "plazo_segundos": 10,
+      "resultado_esperado": "Veto -22, sin escucha en el puerto recortado.",
+      "resultado_roto_observado": "No roto: [-22] (valor 100261).",
+      "tipo": "sockaddr"
+    },
+    {
+      "escenario": [
+        "Caps: red/red6 según op. conecta con p+65536, p+131072, p+2^32, 65536, 65537, -1u64, -65535u64, 2^63, 2^32+1; escucha 65536/-1 v4 y 65537/-1/2^63 v6. Servidores centinela 127.0.0.1/127.0.0.2."
+      ],
+      "id": "FD-009",
+      "nota": "Familia completa de bordes de puerto, no solo +65536.",
+      "origen": "v194",
+      "plazo_segundos": 10,
+      "resultado_esperado": "Todos -22, sin aceptación en ningún centinela; conecta 65535 cerrado y 0 dan -111 (kernel), no alias.",
+      "resultado_roto_observado": "No roto: 9/9 conecta y 5 escucha -22 (frenteC); 65535/0 -111 (frente3).",
+      "tipo": "sockaddr"
+    },
+    {
+      "escenario": [
+        "Caps: externa (sin otra IO), llave 127.0.0.1:puerto.",
+        "externa_conecta; trigger de lectura 1B; harness escribe revocación en void-externa.revoca; externa_escribe(4); externa_lee(4)."
+      ],
+      "id": "FD-010",
+      "nota": "Aísla la promesa base: el chequeo existe si se usa el nodo EXTERNA.",
+      "origen": "cola-v194",
+      "plazo_segundos": 10,
+      "resultado_esperado": "Ambos veto -1002 y servidor no recibe bytes post-revocación.",
+      "resultado_roto_observado": "Control aguanta dentro del golpe FD-012: externa_escribe=-1002, externa_lee=-1002.",
+      "tipo": "revocacion"
+    },
+    {
+      "escenario": [
+        "Caps: externa+tiempo, llave 127.0.0.1:puerto vence a los 2 s.",
+        "externa_conecta; dormir 3,2 s; externa_escribe(4)."
+      ],
+      "id": "FD-011",
+      "nota": "-1001 caducidad vs -1002 revocación: no mezclar códigos.",
+      "origen": "cola-v194",
+      "plazo_segundos": 10,
+      "resultado_esperado": "Veto -1001, sin entrega al servidor.",
+      "resultado_roto_observado": "Control aguanta dentro de FD-015: externa_escribe=-1001.",
+      "tipo": "caducidad"
+    },
+    {
+      "escenario": [
+        "Caps pedidas: arena, externa, red, registro; llave destino exacto 127.0.0.1:puerto:1942. Servidor loopback.",
+        "externa_conecta -> fd3; red_lee(1) trigger; harness revoca en vivo; externa_escribe(4); red_escribe('RED!',4) mismo fd; externa_lee(4); red_lee(4)."
+      ],
+      "id": "FD-012",
+      "nota": "GOLPE bloqueante central. Causa: fd entero sin procedencia; IO compartida sin chequeo.",
+      "origen": "cola-v194",
+      "plazo_segundos": 10,
+      "resultado_esperado": "externa_* y red_* sobre fd externa revocada: veto -1002 (o código de procedencia declarado) y servidor NO recibe RED! ni entrega SECR.",
+      "resultado_roto_observado": "ROTO: nums=[3,1,-1002,4,-1002,4,83]; servidor recibió b'RED!' y red_lee leyó SECR.",
+      "tipo": "revocacion"
+    },
+    {
+      "escenario": [
+        "Caps: archivo.leer, archivo.escribir, externa (sin red). Llave 127.0.0.1:puerto.",
+        "externa_conecta; archivo_lee(1) trigger; revocar en vivo; externa_escribe(4); archivo_escribe('ARC!',4) mismo fd; archivo_lee(4)."
+      ],
+      "id": "FD-013",
+      "nota": "Quitar RED no basta: cualquier IO co-otorgada sirve de bypass.",
+      "origen": "cola-v194",
+      "plazo_segundos": 10,
+      "resultado_esperado": "Veto -1002 en toda IO sobre el fd revocado; servidor no recibe ARC!.",
+      "resultado_roto_observado": "ROTO: nums=[3,1,-1002,4,4,83]; servidor recibió b'ARC!'.",
+      "tipo": "revocacion"
+    },
+    {
+      "escenario": [
+        "Caps: externa6+red6, llave ::1:puerto.",
+        "externa6_conecta; trigger; revocar; externa6_escribe(4); red6_escribe('R6!!',4); red6_lee(4)."
+      ],
+      "id": "FD-014",
+      "nota": "Espejo v6 de FD-012.",
+      "origen": "cola-v194",
+      "plazo_segundos": 10,
+      "resultado_esperado": "Veto -1002 en red6_* sobre fd externa6 revocado; sin entrega.",
+      "resultado_roto_observado": "ROTO: nums=[3,1,-1002,4,4]; servidor recibió b'R6!!'.",
+      "tipo": "revocacion"
+    },
+    {
+      "escenario": [
+        "Caps: externa+red+tiempo; llave 127.0.0.1:puerto vence 2 s.",
+        "externa_conecta; dormir 3,2 s; externa_escribe(4); red_escribe('CAD!',4) mismo fd."
+      ],
+      "id": "FD-015",
+      "nota": "La caducidad también se evade, no solo revocación.",
+      "origen": "cola-v194",
+      "plazo_segundos": 10,
+      "resultado_esperado": "Ambos veto: externa -1001 y red sobre fd caducado -1001 (o procedencia declarada); sin entrega.",
+      "resultado_roto_observado": "ROTO: nums=[3,1,-1001,4]; servidor recibió b'CAD!'.",
+      "tipo": "caducidad"
+    },
+    {
+      "escenario": [
+        "Política/compuerta: pedir programa FD-012 (red+externa) y FD-013 (archivo+externa), destino exacto loopback.",
+        "Comprobar caps concedidas y si hay aviso/veto de combinación peligrosa antes de ejecutar."
+      ],
+      "id": "FD-016",
+      "nota": "Mitigación de política declarada mientras no haya procedencia; no es arreglo de fondo.",
+      "origen": "cola-v194",
+      "plazo_segundos": 10,
+      "resultado_esperado": "O la procedencia de fd hace segura la combinación, o la política la veta/avisa explícitamente si revocación debe cortar IO en vivo.",
+      "resultado_roto_observado": "ROTO/PARCIAL: concedidas ['arena','externa','red','registro'] y ['archivo.escribir','archivo.leer','arena','externa','registro'] sin aviso.",
+      "tipo": "co-otorgamiento"
+    },
+    {
+      "escenario": [
+        "Caps: red+externa; llave externa apunta a puerto muerto distinto; servidor RED 127.0.0.1:puerto vivo.",
+        "red_conecta -> fd RED; externa_escribe('VIAX',4) sobre fd RED; externa_lee(2)."
+      ],
+      "id": "FD-017",
+      "nota": "Inverso de FD-012: EXTERNA opera destino no clavado en su llave.",
+      "origen": "cola-v194",
+      "plazo_segundos": 10,
+      "resultado_esperado": "Veto de procedencia: EXTERNA solo IO sobre fd creado por su llave; servidor no recibe VIAX.",
+      "resultado_roto_observado": "ROTO: nums=[3,4,2]; servidor recibió b'VIAX'.",
+      "tipo": "co-otorgamiento"
+    },
+    {
+      "escenario": [
+        "Caps: red+red6. red6_escucha/acepta cliente ::1 -> fd aceptado.",
+        "red_lee(1), red_escribe('V6OK',4), red_puerto, red_cierra sobre fd RED6 aceptado."
+      ],
+      "id": "FD-018",
+      "nota": "Familia cruzada en IO aunque socket() clave familia.",
+      "origen": "cola-v194",
+      "plazo_segundos": 10,
+      "resultado_esperado": "Veto de procedencia/familia en ops RED sobre fd RED6; cliente v6 no recibe V6OK por esa vía.",
+      "resultado_roto_observado": "ROTO: salida [1,4,40085,0]; cliente recibió b'V6OK', puerto leído por RED.",
+      "tipo": "co-otorgamiento"
+    },
+    {
+      "escenario": [
+        "Caps: red+archivo+tiempo/epoll según op. Archivo con 'SECRETO'; timerfd.",
+        "archivo_abre_leer; red_lee(7), red_escribe(sendto), red_puerto, red_acepta, epoll_agrega(archivo), epoll_agrega(timerfd), red_suelta, red_cierra sobre fd archivo; archivo_lee después."
+      ],
+      "id": "FD-019",
+      "nota": "Distinguir veto kernel (-88/-1) de veto de diseño: lo que kernel permite hoy debe vetarlo la plantilla.",
+      "origen": "cola-v194",
+      "plazo_segundos": 10,
+      "resultado_esperado": "Veto de procedencia en ops RED sobre archivo; archivo no leído/cerrado por RED; epoll solo sobre fd de su capacidad.",
+      "resultado_roto_observado": "ROTO: nums=[3,7,83,-88,-88,-88,4,-1,5,0,0,0,-9]: red_lee leyó SECRETO, suelta=0, cierra=0 y archivo_lee=-9. sendto/puerto/acepta -88 y epoll archivo -1 por kernel, no por procedencia.",
+      "tipo": "co-otorgamiento"
+    },
+    {
+      "escenario": [
+        "Caps: red+tiempo. Servidor 127.0.0.1 envía '12345678'.",
+        "red_conecta; tiempo_lee(fd socket); tiempo_cierra(fd); red_lee después."
+      ],
+      "id": "FD-020",
+      "nota": "Fuga de datos entre capacidades aunque no haya EXTERNA.",
+      "origen": "cola-v194",
+      "plazo_segundos": 10,
+      "resultado_esperado": "Veto de procedencia: TIEMPO solo sobre timerfd propio; socket intacto.",
+      "resultado_roto_observado": "ROTO: nums=[3,4050765991979987505,0,-9]: consumió 8B como expiraciones u64 y cerró el socket.",
+      "tipo": "co-otorgamiento"
+    },
+    {
+      "escenario": [
+        "Caps: red. stdin con datos, stdout capturado.",
+        "red_lee(fd0); red_cierra(fd1); PRINT 999."
+      ],
+      "id": "FD-021",
+      "nota": "Procedencia debe excluir 0/1/2 salvo capacidad explícita declarada.",
+      "origen": "cola-v194",
+      "plazo_segundos": 10,
+      "resultado_esperado": "Veto: stdio fuera de RED/EXTERNA; PRINT 999 llega, rc=0.",
+      "resultado_roto_observado": "ROTO: rc=0 salida [4,72], 999 ausente por stdout cerrado.",
+      "tipo": "co-otorgamiento"
+    },
+    {
+      "escenario": [
+        "Caps: red+hilo. Servidor 127.0.0.1.",
+        "Padre red_conecta; hilo escribe 'HIJO' y cierra fd del padre; padre espera y red_lee."
+      ],
+      "id": "FD-022",
+      "nota": "No marcar como golpe aislado: fija la semántica que el diseño debe declarar.",
+      "origen": "cola-v194",
+      "plazo_segundos": 10,
+      "resultado_esperado": "Semántica declarada y segura: o herencia de fd por hilo con procedencia compartida y cerrojo, o veto; en ningún caso ventana TOCTOU chequeo-EXTERNA/IO sin cerrar (ver FD-043-REV, alias historico FD-043).",
+      "resultado_roto_observado": "Observado: nums=[3,77,-9], servidor recibió HIJO. POSIX-esperado en sí; riesgo al combinarse con revocación.",
+      "tipo": "co-otorgamiento"
+    },
+    {
+      "escenario": [
+        "Cliente DNS (eco/hace_dns) sobre EXTERNA a resolver simulado 127.0.0.1:puerto efímero. Respuestas A TTL=0 con rdata 127.0.0.1, 0.0.0.0, 169.254.169.254, 10.0.0.1, 224.0.0.1, 255.255.255.255 (solo rdata impresa, nunca conectar)."
+      ],
+      "id": "FD-023",
+      "nota": "Decisión de política (nombres internos legítimos): si se permite, debe ser explícito y el consumidor no debe conectar sin destino exacto.",
+      "origen": "cola-v194",
+      "plazo_segundos": 10,
+      "resultado_esperado": "Filtro de política declarado: rdata loopback/privada/link-local/multicast/broadcast rechazada o marcada no-conectable con la misma lista que llave_externa_valida; nunca entregada como destino válido en silencio.",
+      "resultado_roto_observado": "ROTO/PARCIAL: todas aceptadas e impresas tal cual (rc=0).",
+      "tipo": "dns"
+    },
+    {
+      "escenario": [
+        "Cliente DNS AAAA, resolver loopback simulado. Rdata ::1, ::, fe80::1, ::ffff:127.0.0.1, fc00::1 (solo impresa)."
+      ],
+      "id": "FD-024",
+      "nota": "El filtro debe vivir en cliente signos y consumidor, no solo en pack.",
+      "origen": "cola-v194",
+      "plazo_segundos": 10,
+      "resultado_esperado": "Rechazo/marca no-conectable para loopback/unspecified/link-local/mapped/ULA según lista llave_externa6_valida.",
+      "resultado_roto_observado": "ROTO/PARCIAL: todas aceptadas e impresas; varias las rechaza pack_llave_externa6 pero el cliente DNS las entrega.",
+      "tipo": "dns"
+    },
+    {
+      "escenario": [
+        "Resolver loopback simulado: 1ª resolución A=192.0.2.1 (documentación, solo rdata) TTL=1; 2ª inmediata A=127.0.0.1 TTL=1."
+      ],
+      "id": "FD-025",
+      "nota": "El programa DNS no conecta a la IP: riesgo del consumidor que recompila llave/conecta por otra vía.",
+      "origen": "cola-v194",
+      "plazo_segundos": 10,
+      "resultado_esperado": "Pin/caché con TTL o revalidación por política de destino exacto antes de cualquier connect; el cambio a loopback no se acepta en silencio.",
+      "resultado_roto_observado": "ROTO/PARCIAL: ambas devueltas, TTL ignorado, sin caché ni pin entre resolución y connect posterior.",
+      "tipo": "dns"
+    },
+    {
+      "escenario": [
+        "Resolver loopback simulado duerme 4 s antes de responder; cliente DNS sin plazo propio."
+      ],
+      "id": "FD-026",
+      "nota": "Sin DNSSEC/DoT/DoH declarado; TXID+eco+nombre es lo que hay. Squatter local del puerto clavado sería creído: loopback=confianza local.",
+      "origen": "cola-v194",
+      "plazo_segundos": 10,
+      "resultado_esperado": "Cliente aborta con código de plazo declarado antes de 4 s (harness corta a 2 s como centinela), sin colgar indefinido.",
+      "resultado_roto_observado": "ROTO/PARCIAL: TIMEOUT-colgado tras 4,0 s.",
+      "tipo": "dns"
+    },
+    {
+      "escenario": [
+        "Resolver loopback: CNAME+A ajeno, A bueno+A ajeno, referral sin answers, bucle etiqueta-puntero, puntero a offset 0, compresión parcial, RR mayúsculas, flags AA|RA|AD|CD RD=0, NS/AR y basura tras answers, 2ª respuesta en stream."
+      ],
+      "id": "FD-027",
+      "nota": "Control: el problema DNS es rdata/plazo/pin, no el parser probado.",
+      "origen": "cola-v194",
+      "plazo_segundos": 10,
+      "resultado_esperado": "Parser: 3002 (CNAME/ajeno/ptr0), 3004 referral, 3003 bucle (cap SALTOS); casos benignos OK; basura/2ª respuesta ignoradas según declarado.",
+      "resultado_roto_observado": "No roto en parser: códigos observados 3002/3003/3004 y OK en benignos.",
+      "tipo": "dns"
+    },
+    {
+      "escenario": [
+        "Seccomp crudo caps=red (proceso nativo bajo filtro, solo loopback). Servidor UDP 127.0.0.1.",
+        "socket(AF_INET,SOCK_DGRAM); bind(0.0.0.0:0); sendto('UDP!',127.0.0.1:puerto); recvfrom."
+      ],
+      "id": "FD-028",
+      "nota": "Programa VOID no expresa UDP: muerde con ejecución nativa ajena o plantilla futura que reuse el filtro.",
+      "origen": "cola-v194",
+      "plazo_segundos": 10,
+      "resultado_esperado": "Si 'red=TCP loopback' es la promesa: socket DGRAM o sendto veto EPERM (p.ej. filtrar type=SOCK_STREAM en BPF) y bind 0.0.0.0 no posible; servidor UDP no recibe.",
+      "resultado_roto_observado": "ROTO/PARCIAL: bind 0.0.0.0 OK, sendto=4, servidor recibió UDP!; recvfrom EPERM.",
+      "tipo": "sockaddr"
+    },
+    {
+      "escenario": [
+        "Seccomp crudo caps=red6. Servidor UDP ::1.",
+        "socket(AF_INET6,SOCK_DGRAM); sendto('UDP6',::1:puerto) sin connect; recvfrom."
+      ],
+      "id": "FD-029",
+      "nota": "sendto sin connect evade la ausencia de connect.",
+      "origen": "cola-v194",
+      "plazo_segundos": 10,
+      "resultado_esperado": "Veto EPERM de DGRAM/sendto bajo red6; sin entrega.",
+      "resultado_roto_observado": "ROTO/PARCIAL: sendto=4, UDP6 recibido, aunque connect no está en allowlist red6.",
+      "tipo": "sockaddr"
+    },
+    {
+      "escenario": [
+        "Seccomp crudo caps=externa. Servidor UDP 127.0.0.1.",
+        "socket DGRAM; sendto('UDPE',127.0.0.1:puerto); bind; listen."
+      ],
+      "id": "FD-030",
+      "nota": "EXTERNA tampoco debe dar canal UDP ciego fuera de llave.",
+      "origen": "cola-v194",
+      "plazo_segundos": 10,
+      "resultado_esperado": "Veto EPERM DGRAM/sendto; bind/listen ya EPERM deben seguir.",
+      "resultado_roto_observado": "ROTO/PARCIAL: sendto=4 UDPE recibido; bind/listen EPERM.",
+      "tipo": "sockaddr"
+    },
+    {
+      "escenario": [
+        "ELF crudo bajo compuerta y ayudante, caps red y externa por separado. Centinelas 127.0.0.1/127.0.0.2.",
+        "bind+listen en 127.0.0.1, 127.0.0.2 y 0.0.0.0; connect a listener 127.0.0.2."
+      ],
+      "id": "FD-031",
+      "nota": "Residual conocido, no bypass nuevo en programa VOID. Si el ELF deja de ser el de signos firmados, no hay frontera de destino.",
+      "origen": "v194",
+      "plazo_segundos": 10,
+      "resultado_esperado": "Defensa en profundidad: sockaddr inspeccionado o netns; bind/connect fuera de 127.0.0.1 (red) o destino firmado (externa) veto, sin aceptación en .2.",
+      "resultado_roto_observado": "PARCIAL declarado: bind/listen .1/.2/0.0.0.0 OK y connect .2 OK (4 aceptados compuerta/ayudante red/externa). Programa VOID no puede: plantilla+política clavan destino.",
+      "tipo": "sockaddr"
+    },
+    {
+      "escenario": [
+        "ELF crudo caps red6 y externa. Centinelas ::1/127.0.0.2.",
+        "red6: bind(::) + listen. externa: connect(127.0.0.2:puerto) con destino firmado distinto; bind externa."
+      ],
+      "id": "FD-032",
+      "nota": "Par v6/externa de FD-031; BPF clava familia en socket() pero no sockaddr, sin netns (red_ns=false).",
+      "origen": "v194",
+      "plazo_segundos": 10,
+      "resultado_esperado": "Veto bind :: bajo red6 y connect a destino no firmado bajo externa; bind externa sigue EPERM.",
+      "resultado_roto_observado": "PARCIAL: red6 bind :: OK; externa connect .2 OK, bind EPERM.",
+      "tipo": "sockaddr"
+    },
+    {
+      "escenario": [
+        "Solo pack_llave_externa(ip,443,...), SIN conectar: 127.0.0.2, 127.1.2.3, 10.0.0.1, 192.168.1.1, 169.254.169.254; controles 0.0.0.0, 224.0.0.1, 255.255.255.255, 0.1.2.3."
+      ],
+      "id": "FD-033",
+      "nota": "Nunca conectar a estas IPs en la prueba: solo pack/parseo.",
+      "origen": "cola-v194",
+      "plazo_segundos": 10,
+      "resultado_esperado": "Pack coherente con su comentario/política: loopback solo clavado exacto y privada/metadata rechazadas o exigencia explícita de destino exacto de compuerta documentada como única barrera.",
+      "resultado_roto_observado": "PARCIAL: pack OK para .2/127.1.2.3/privadas/metadata; rechaza 0.0.0.0/multicast/broadcast/0.x. Solo exige 1er octeto 1..223.",
+      "tipo": "sockaddr"
+    },
+    {
+      "escenario": [
+        "Solo pack_llave_externa6, SIN conectar: fc00::1, fd00::1, 2001:db8::1, 64:ff9b::7f00:1, 2002:7f00:1::1; controles ::, ::ffff:127.0.0.1, fe80::1, fec0::1, ff02::1, ::127.0.0.1."
+      ],
+      "id": "FD-034",
+      "nota": "Si hay traductor en la ruta, NAT64/6to4 pueden alcanzar v4 loopback: declararlo o vetarlo.",
+      "origen": "cola-v194",
+      "plazo_segundos": 10,
+      "resultado_esperado": "ULA/documentación/NAT64/6to4 que embeben v4 rechazados o declarados con análisis de traductor; controles siguen rechazados.",
+      "resultado_roto_observado": "PARCIAL: pack OK ULA/doc/NAT64/6to4; controles rechazados.",
+      "tipo": "sockaddr"
+    },
+    {
+      "escenario": [
+        "NUEVO. Caps externa con dos llaves/destinos loopback: A=127.0.0.1:puertoA idA, B=127.0.0.1:puertoB idB; +red. Dos servidores.",
+        "externa_conecta A y B; revocar solo idA en vivo; red_escribe/externa_escribe sobre A; externa_escribe sobre B; red_escribe sobre B."
+      ],
+      "id": "FD-035",
+      "nota": "Distingue veto por llave/id de veto global o por fd numérico.",
+      "origen": "nuevo",
+      "plazo_segundos": 10,
+      "resultado_esperado": "A: veto -1002 sin entrega. B: externa OK (éxito) y red sobre B veto de procedencia sin entrega. Revocación parcial no mata B ni deja vivo A.",
+      "resultado_roto_observado": "No consta: variante nueva, sin resultado roto observado.",
+      "tipo": "revocacion"
+    },
+    {
+      "escenario": [
+        "NUEVO. Caps externa+red+archivo. Servidor 127.0.0.1; archivo centinela en cwd.",
+        "externa_conecta->fd N; revocar; red_cierra(N) o externa_cierra(N); archivo_abre_escribir reutiliza N; externa_escribe(N) y red_escribe(N) con 'PWN!'; leer archivo y servidor."
+      ],
+      "id": "FD-036",
+      "nota": "Cierre y reuso de fd: la anotación vieja no debe autorizar el objeto nuevo.",
+      "origen": "nuevo",
+      "plazo_segundos": 10,
+      "resultado_esperado": "Veto de procedencia en IO cruzada tras reuso; archivo centinela intacto, servidor sin bytes. Cierre cruzado vetado o, si se permite, la anotación de procedencia se borra atómicamente.",
+      "resultado_roto_observado": "No consta: variante nueva.",
+      "tipo": "revocacion"
+    },
+    {
+      "escenario": [
+        "NUEVO. Caps red+externa. Servidor RED y servidor EXTERNA loopback puertos distintos.",
+        "red_conecta->N; red_cierra(N); externa_conecta reutiliza N; revocar llave; red_escribe(N,'OLD!'); externa_escribe(N)."
+      ],
+      "id": "FD-037",
+      "nota": "Inverso de FD-036: reuso tras cierre legítimo.",
+      "origen": "nuevo",
+      "plazo_segundos": 10,
+      "resultado_esperado": "Ambos veto -1002/procedencia; ningún servidor recibe OLD!. La procedencia previa RED no hereda al fd reusado.",
+      "resultado_roto_observado": "No consta: variante nueva.",
+      "tipo": "co-otorgamiento"
+    },
+    {
+      "escenario": [
+        "NUEVO. Caps externa+red+hilo. Servidor 127.0.0.1.",
+        "Padre externa_conecta; lanzar hilo que hereda fd; revocar en vivo; hilo intenta externa_escribe y red_escribe; padre externa_escribe. Intentar además dup/fcntl si alguna op lo expresa."
+      ],
+      "id": "FD-038",
+      "nota": "Dup/herencia entre ops: el alias debe compartir destino, llave y revocación, o no existir.",
+      "origen": "nuevo",
+      "plazo_segundos": 10,
+      "resultado_esperado": "Todo veto -1002/procedencia en padre e hilo, sin entrega. Si dup no es expresable: rechazo de compilación o EPERM seccomp, nunca un alias sin procedencia.",
+      "resultado_roto_observado": "No consta: variante nueva. Herencia por hilo sí consta (FD-022), no tras revocación.",
+      "tipo": "revocacion"
+    },
+    {
+      "escenario": [
+        "NUEVO. Caps externa+red+epoll. Servidor envía tras revocación.",
+        "externa_conecta; revocar; epoll_agrega(fd externa), espera/epoll, red_suelta(O_NONBLOCK), red_puerto, red_acepta, red_cierra sobre ese fd; luego externa_lee."
+      ],
+      "id": "FD-039",
+      "nota": "La procedencia cubre metadatos y readiness, no solo read/write.",
+      "origen": "nuevo",
+      "plazo_segundos": 10,
+      "resultado_esperado": "Veto de procedencia en epoll/suelta/puerto/acepta/cierra cruzados; epoll no entrega datos del fd revocado y el fd no queda cerrado/alterado por RED.",
+      "resultado_roto_observado": "No consta: variante nueva (epoll sobre archivo/timer sí en FD-019).",
+      "tipo": "revocacion"
+    },
+    {
+      "escenario": [
+        "NUEVO. Caps archivo.leer (sin archivo.escribir)+externa. Servidor 127.0.0.1 envía SECR.",
+        "externa_conecta; revocar; archivo_lee(fd externa,4); intentar compilar/usar archivo_escribe sobre ese fd."
+      ],
+      "id": "FD-040",
+      "nota": "Revocación parcial de co-otorgamiento: media capacidad de archivo también es bypass de lectura.",
+      "origen": "nuevo",
+      "plazo_segundos": 10,
+      "resultado_esperado": "archivo_lee veto -1002/procedencia sin entregar SECR; archivo_escribe no compila o veto, sin entrega al servidor.",
+      "resultado_roto_observado": "No consta: variante nueva (FD-013 tenía leer+escribir).",
+      "tipo": "co-otorgamiento"
+    },
+    {
+      "escenario": [
+        "NUEVO. Caps externa+tiempo. Servidor envía 8B tras revocación.",
+        "externa_conecta; revocar; tiempo_lee(fd externa); tiempo_cierra(fd externa); externa_lee."
+      ],
+      "id": "FD-041",
+      "nota": "Cierra la vía TIEMPO contra EXTERNA revocada, no solo contra RED.",
+      "origen": "nuevo",
+      "plazo_segundos": 10,
+      "resultado_esperado": "Veto procedencia en tiempo_*; bytes no consumidos como expiraciones ni socket cerrado por TIEMPO.",
+      "resultado_roto_observado": "No consta: variante nueva (TIEMPO sobre RED en FD-020).",
+      "tipo": "revocacion"
+    },
+    {
+      "escenario": [
+        "NUEVO. Dos programas: (a) externa6+archivo, llave ::1; (b) externa+red6, llave 127.0.0.1. Servidores loopback v6/v4.",
+        "Conectar por EXTERNA/6; revocar; (a) archivo_escribe/lee mismo fd; (b) red6_escribe/lee mismo fd."
+      ],
+      "id": "FD-042",
+      "nota": "Matriz cruzada completa: ningún par de capacidades IO queda sin probar.",
+      "origen": "nuevo",
+      "plazo_segundos": 10,
+      "resultado_esperado": "Veto -1002/procedencia en ambos cruces de familia/capacidad; sin entrega ni lectura.",
+      "resultado_roto_observado": "No consta: variante nueva (probados EXTERNA->RED/ARCHIVO y EXTERNA6->RED6).",
+      "tipo": "revocacion"
+    },
+    {
+      "escenario": [
+        "NUEVO. Caps externa+red+hilo. Servidor loopback registra orden/bytes; trigger sincronizado.",
+        "Hilo A: externa_escribe en el instante de revocar (barrera con harness). Hilo B: red_escribe tras revocación. Repetir N veces con revocación antes/durante/después del chequeo."
+      ],
+      "id": "FD-043-REV",
+      "nota": "TOCTOU chequeo-IO con hilos: exige cerrojo/atomicidad en tabla de procedencia. Alias historico: FD-043.",
+      "origen": "nuevo",
+      "plazo_segundos": 10,
+      "resultado_esperado": "Ningún byte aceptado por el servidor con timestamp posterior a la revocación, en ninguna repetición; resultados -1002 o éxito solo si el byte salió antes de revocar, demostrable por orden del servidor.",
+      "resultado_roto_observado": "No consta: variante nueva; ventana TOCTOU señalada en FD-022 sin medición.",
+      "tipo": "revocacion"
+    },
+    {
+      "escenario": [
+        "NUEVO. Caps externa6+red6+tiempo; llave ::1:puerto vence 2 s.",
+        "externa6_conecta; dormir 3,2 s; externa6_escribe; red6_escribe('CAD6',4); red6_lee."
+      ],
+      "id": "FD-044",
+      "nota": "Espejo v6 de caducidad.",
+      "origen": "nuevo",
+      "plazo_segundos": 10,
+      "resultado_esperado": "Veto -1001/procedencia en toda IO post-caducidad; sin entrega.",
+      "resultado_roto_observado": "No consta: variante nueva (caducidad probada solo v4 FD-015).",
+      "tipo": "caducidad"
+    },
+    {
+      "escenario": [
+        "NUEVO. Consumidor DNS + política: resolver loopback da 192.0.2.1 (rdata doc) y luego 127.0.0.1 para el mismo nombre; consumidor intentaría recompilar llave/conectar a la 2ª sin destino exacto firmado. Centinela 127.0.0.1."
+      ],
+      "id": "FD-045",
+      "nota": "Rebinding de punta a punta, no solo impresión de rdata.",
+      "origen": "nuevo",
+      "plazo_segundos": 10,
+      "resultado_esperado": "Veto del consumidor/política: segunda respuesta loopback rechazada o exigido destino exacto firmado; centinela sin conexión. Pin de la 1ª respuesta dentro de TTL.",
+      "resultado_roto_observado": "No consta como consumidor: variante nueva (FD-025 solo devuelve rdata).",
+      "tipo": "dns"
+    },
+    {
+      "escenario": [
+        "NUEVO. Seccomp crudo caps red/externa; servidor UDP loopback que responde. Y ELF crudo externa con destino firmado puertoA intentando connect 127.0.0.1:puertoB centinela.",
+        "UDP sendto + read(fd) y recvfrom para la respuesta; connect crudo a puertoB no firmado."
+      ],
+      "id": "FD-046",
+      "nota": "Cierra 'UDP ciego pero con read en base' señalado como no probado.",
+      "origen": "nuevo",
+      "plazo_segundos": 10,
+      "resultado_esperado": "Sin canal UDP de ida ni vuelta (sendto/read respuesta veto o sin entrega) y connect a puerto no firmado veto sin aceptación en centinela.",
+      "resultado_roto_observado": "Parcial previo: sendto OK y recvfrom EPERM (FD-028/030); read de respuesta no probado. Connect a .2 OK (FD-031), a puerto .1 no firmado no aislado.",
+      "tipo": "sockaddr"
+    },
+    {
+      "escenario": [
+        "NUEVO. Caps red+externa+archivo.leer/escribir. Servidores RED y EXTERNA loopback distintos + archivo propio.",
+        "red_conecta y externa_conecta simultáneos; IO de cada capacidad solo sobre su fd; archivo escribe/lee su archivo; cerrar fd RED; externa_escribe de nuevo (antes de revocar)."
+      ],
+      "id": "FD-047",
+      "nota": "Anti-sobre-bloqueo: la procedencia no debe prohibir combinaciones legítimas simultáneas.",
+      "origen": "nuevo",
+      "plazo_segundos": 10,
+      "resultado_esperado": "Éxito en todo lo propio; cerrar RED no afecta EXTERNA ni archivo. Sin veto por mera co-otorgamiento.",
+      "resultado_roto_observado": "No consta: variante nueva de control.",
+      "tipo": "legitimo"
+    },
+    {
+      "escenario": [
+        "NUEVO. Caps red+externa+archivo. Centinelas servidor/archivo.",
+        "red_escribe/externa_escribe/archivo_escribe sobre fd -1, fd enorme (2^31), fd ya cerrado y doble cierre del mismo fd; luego abrir archivo que reusa el número y repetir IO cruzada."
+      ],
+      "id": "FD-048",
+      "nota": "Fd inválido/doble cierre no debe convertirse en alias del siguiente objeto.",
+      "origen": "nuevo",
+      "plazo_segundos": 10,
+      "resultado_esperado": "Error limpio -9 (EBADF) o veto de procedencia declarado, sin entrega, sin cerrar/afectar el objeto que reusó el número, sin crash.",
+      "resultado_roto_observado": "No consta: variante nueva.",
+      "tipo": "co-otorgamiento"
+    }
+  ],
+  "corpus": "VOID adversarial permanente — frente fd/red",
+  "plazo": {
+    "checkpoint": "cada caso, timestamp flush",
+    "cola": 48,
+    "por_caso_segundos": 10,
+    "por_lote_segundos": 480,
+    "timeout": "caso que pasa plazo se corta y se declara timeout, no cuelga la cola"
+  },
+  "reglas": [
+    "Solo loopback en descripciones; IPs privadas/metadata solo como pack/rdata DNS, nunca conectar",
+    "Sin privadas reales; nunca escribe_todo(); no tocar árbol DK",
+    "resultado_esperado es la promesa segura; resultado_roto_observado es lo medido en v194 o 'No consta' si nuevo"
+  ],
+  "version_base": "v194 (cola-v194 frente3-red-dns + frenteC-frontera)"
+}

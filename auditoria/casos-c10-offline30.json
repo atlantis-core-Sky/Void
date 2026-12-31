@@ -1,0 +1,282 @@
+{
+ "frente": "C10 raiz offline ceremonia real",
+ "base": "void-publico-v198.zip f5b0fe6a",
+ "hechos_v198": [
+  "ensayo sintetico exit0; verifica con huellas fijadas exit0 y c10=no_cumple siempre",
+  "destino coubica raiz-privada, epoca-privada, 2 testigo-privada y 5 partes 0600",
+  "2 partes exit9 sin escribir; 3 partes reconstruyen raiz completa a disco",
+  "transcripcion 15 campos: sin fecha, operadores, maquina, software, custodios ni destruccion",
+  "testigos generados por el mismo proceso en el mismo destino",
+  "sin modo ceremonia: solo ensayo/verifica/reconstruye",
+  "epoca ROOT1 sin enlace de codigo a ROTACION/MANIFIESTO firmante",
+  "matriz C10 FAIL fijo sin lector de recibo"
+ ],
+ "casos": [
+  {
+   "id": "C10-001",
+   "nombre": "offline-completa",
+   "esperado": "cumple",
+   "apagados": [],
+   "ensayo_solo": false
+  },
+  {
+   "id": "C10-002",
+   "nombre": "hsm-completa",
+   "esperado": "cumple",
+   "apagados": [],
+   "ensayo_solo": false
+  },
+  {
+   "id": "C10-003",
+   "nombre": "ensayo-perfecto",
+   "esperado": "preparado",
+   "apagados": [],
+   "ensayo_solo": true
+  },
+  {
+   "id": "C10-004",
+   "nombre": "sin-ruta_nombrada",
+   "esperado": "no_cumple",
+   "apagados": [
+    "ruta_nombrada"
+   ],
+   "ensayo_solo": false
+  },
+  {
+   "id": "C10-005",
+   "nombre": "sin-maquina_sin_red_probada",
+   "esperado": "no_cumple",
+   "apagados": [
+    "maquina_sin_red_probada"
+   ],
+   "ensayo_solo": false
+  },
+  {
+   "id": "C10-006",
+   "nombre": "sin-software_fijado",
+   "esperado": "no_cumple",
+   "apagados": [
+    "software_fijado"
+   ],
+   "ensayo_solo": false
+  },
+  {
+   "id": "C10-007",
+   "nombre": "sin-entropia_y_algoritmo",
+   "esperado": "no_cumple",
+   "apagados": [
+    "entropia_y_algoritmo"
+   ],
+   "ensayo_solo": false
+  },
+  {
+   "id": "C10-008",
+   "nombre": "sin-testigos_independientes",
+   "esperado": "no_cumple",
+   "apagados": [
+    "testigos_independientes"
+   ],
+   "ensayo_solo": false
+  },
+  {
+   "id": "C10-009",
+   "nombre": "sin-custodios_distintos",
+   "esperado": "no_cumple",
+   "apagados": [
+    "custodios_distintos"
+   ],
+   "ensayo_solo": false
+  },
+  {
+   "id": "C10-010",
+   "nombre": "sin-raiz_completa_destruida",
+   "esperado": "no_cumple",
+   "apagados": [
+    "raiz_completa_destruida"
+   ],
+   "ensayo_solo": false
+  },
+  {
+   "id": "C10-011",
+   "nombre": "sin-partes_verificadas",
+   "esperado": "no_cumple",
+   "apagados": [
+    "partes_verificadas"
+   ],
+   "ensayo_solo": false
+  },
+  {
+   "id": "C10-012",
+   "nombre": "sin-huellas_canal_aparte",
+   "esperado": "no_cumple",
+   "apagados": [
+    "huellas_canal_aparte"
+   ],
+   "ensayo_solo": false
+  },
+  {
+   "id": "C10-013",
+   "nombre": "sin-epoca_vigente_en_manifiesto",
+   "esperado": "no_cumple",
+   "apagados": [
+    "epoca_vigente_en_manifiesto"
+   ],
+   "ensayo_solo": false
+  },
+  {
+   "id": "C10-014",
+   "nombre": "sin-transcripcion_completa",
+   "esperado": "no_cumple",
+   "apagados": [
+    "transcripcion_completa"
+   ],
+   "ensayo_solo": false
+  },
+  {
+   "id": "C10-015",
+   "nombre": "sin-recibo_firmado_ingerido",
+   "esperado": "no_cumple",
+   "apagados": [
+    "recibo_firmado_ingerido"
+   ],
+   "ensayo_solo": false
+  },
+  {
+   "id": "C10-016",
+   "nombre": "sin-negativos_probados",
+   "esperado": "no_cumple",
+   "apagados": [
+    "negativos_probados"
+   ],
+   "ensayo_solo": false
+  },
+  {
+   "id": "C10-017",
+   "nombre": "sin-video_o_acta",
+   "esperado": "parcial",
+   "apagados": [
+    "video_o_acta"
+   ],
+   "ensayo_solo": false
+  },
+  {
+   "id": "C10-018",
+   "nombre": "sin-auditoria_partes_periodica",
+   "esperado": "parcial",
+   "apagados": [
+    "auditoria_partes_periodica"
+   ],
+   "ensayo_solo": false
+  },
+  {
+   "id": "C10-019",
+   "nombre": "sin-plan_compromiso_revoca",
+   "esperado": "parcial",
+   "apagados": [
+    "plan_compromiso_revoca"
+   ],
+   "ensayo_solo": false
+  },
+  {
+   "id": "C10-020",
+   "nombre": "sin-sucesion_custodios",
+   "esperado": "parcial",
+   "apagados": [
+    "sucesion_custodios"
+   ],
+   "ensayo_solo": false
+  },
+  {
+   "id": "C10-021",
+   "nombre": "sin-caducidad_retest",
+   "esperado": "parcial",
+   "apagados": [
+    "caducidad_retest"
+   ],
+   "ensayo_solo": false
+  },
+  {
+   "id": "C10-022",
+   "nombre": "testigos-del-operador",
+   "esperado": "no_cumple",
+   "apagados": [
+    "testigos_independientes"
+   ],
+   "ensayo_solo": false
+  },
+  {
+   "id": "C10-023",
+   "nombre": "partes-coubicadas",
+   "esperado": "no_cumple",
+   "apagados": [
+    "custodios_distintos",
+    "raiz_completa_destruida"
+   ],
+   "ensayo_solo": false
+  },
+  {
+   "id": "C10-024",
+   "nombre": "epoca-no-es-firmante",
+   "esperado": "no_cumple",
+   "apagados": [
+    "epoca_vigente_en_manifiesto"
+   ],
+   "ensayo_solo": false
+  },
+  {
+   "id": "C10-025",
+   "nombre": "huellas-mismo-papel",
+   "esperado": "no_cumple",
+   "apagados": [
+    "huellas_canal_aparte"
+   ],
+   "ensayo_solo": false
+  },
+  {
+   "id": "C10-026",
+   "nombre": "rsa2048-raiz-larga",
+   "esperado": "no_cumple",
+   "apagados": [
+    "entropia_y_algoritmo"
+   ],
+   "ensayo_solo": false
+  },
+  {
+   "id": "C10-027",
+   "nombre": "reconstruccion-en-red",
+   "esperado": "no_cumple",
+   "apagados": [
+    "maquina_sin_red_probada",
+    "raiz_completa_destruida"
+   ],
+   "ensayo_solo": false
+  },
+  {
+   "id": "C10-028",
+   "nombre": "parte-sin-compromiso",
+   "esperado": "no_cumple",
+   "apagados": [
+    "partes_verificadas"
+   ],
+   "ensayo_solo": false
+  },
+  {
+   "id": "C10-029",
+   "nombre": "alcance-manifiesto-reclama-todo",
+   "esperado": "no_cumple",
+   "apagados": [
+    "ruta_nombrada"
+   ],
+   "ensayo_solo": false
+  },
+  {
+   "id": "C10-030",
+   "nombre": "sin-plan-compromiso",
+   "esperado": "parcial",
+   "apagados": [
+    "plan_compromiso_revoca"
+   ],
+   "ensayo_solo": false
+  }
+ ]
+}

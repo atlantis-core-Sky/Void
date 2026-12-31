@@ -1,0 +1,276 @@
+{
+ "version": 1,
+ "casos": [
+  {
+   "id": "CC-01",
+   "tipo": "cota",
+   "pesos": [
+    5,
+    1,
+    2,
+    3,
+    9
+   ],
+   "idx": 0,
+   "destino": 4,
+   "esperado": 6
+  },
+  {
+   "id": "CC-02",
+   "tipo": "cota",
+   "pesos": [
+    5,
+    1,
+    2,
+    3,
+    9
+   ],
+   "idx": 2,
+   "destino": 3,
+   "esperado": 0
+  },
+  {
+   "id": "CC-03",
+   "tipo": "cota",
+   "pesos": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "idx": 0,
+   "destino": 10,
+   "esperado": 0
+  },
+  {
+   "id": "CC-04",
+   "tipo": "entrada",
+   "saltos": [
+    [
+     0,
+     5
+    ]
+   ],
+   "ini": 3,
+   "fin": 6,
+   "esperado": true
+  },
+  {
+   "id": "CC-05",
+   "tipo": "entrada",
+   "saltos": [
+    [
+     4,
+     5
+    ]
+   ],
+   "ini": 3,
+   "fin": 6,
+   "esperado": false
+  },
+  {
+   "id": "CC-06",
+   "tipo": "entrada",
+   "saltos": [
+    [
+     9,
+     5
+    ]
+   ],
+   "ini": 3,
+   "fin": 6,
+   "esperado": true
+  },
+  {
+   "id": "CC-07",
+   "tipo": "entrada",
+   "saltos": [
+    [
+     0,
+     2
+    ]
+   ],
+   "ini": 3,
+   "fin": 6,
+   "esperado": false
+  },
+  {
+   "id": "CC-08",
+   "tipo": "entrada",
+   "saltos": [
+    [
+     4,
+     5
+    ],
+    [
+     0,
+     5
+    ]
+   ],
+   "ini": 3,
+   "fin": 6,
+   "esperado": true
+  },
+  {
+   "id": "CC-09",
+   "tipo": "banderas",
+   "tipos": [
+    "otro",
+    "pone",
+    "salto"
+   ],
+   "esperado": [
+    true,
+    false,
+    true
+   ]
+  },
+  {
+   "id": "CC-10",
+   "tipo": "banderas",
+   "tipos": [
+    "otro",
+    "salto",
+    "pone"
+   ],
+   "esperado": [
+    false,
+    true,
+    true
+   ]
+  },
+  {
+   "id": "CC-11",
+   "tipo": "banderas",
+   "tipos": [],
+   "esperado": []
+  },
+  {
+   "id": "CC-12",
+   "tipo": "deadline",
+   "total": 10,
+   "topes": {
+    "signos": 4,
+    "voidc": 4,
+    "corre": 10
+   },
+   "fases": [
+    [
+     "signos",
+     4
+    ],
+    [
+     "voidc",
+     4
+    ],
+    [
+     "corre",
+     4
+    ]
+   ],
+   "esperado": [
+    "ok",
+    "ok",
+    "timeout_fase"
+   ]
+  },
+  {
+   "id": "CC-13",
+   "tipo": "deadline",
+   "total": 300,
+   "topes": {
+    "signos": 30,
+    "voidc": 30,
+    "corre": 300
+   },
+   "fases": [
+    [
+     "signos",
+     31
+    ]
+   ],
+   "esperado": [
+    "timeout_fase"
+   ]
+  },
+  {
+   "id": "CC-14",
+   "tipo": "deadline",
+   "total": 5,
+   "topes": {
+    "signos": 300,
+    "voidc": 300
+   },
+   "fases": [
+    [
+     "signos",
+     5
+    ],
+    [
+     "voidc",
+     1
+    ]
+   ],
+   "esperado": [
+    "ok",
+    "timeout_fase"
+   ]
+  },
+  {
+   "id": "CC-15",
+   "tipo": "deadline",
+   "total": 10,
+   "topes": {
+    "signos": 4,
+    "voidc": 4,
+    "corre": 10
+   },
+   "fases": [
+    [
+     "signos",
+     1
+    ],
+    [
+     "voidc",
+     1
+    ],
+    [
+     "corre",
+     8
+    ]
+   ],
+   "esperado": [
+    "ok",
+    "ok",
+    "ok"
+   ]
+  },
+  {
+   "id": "CC-16",
+   "tipo": "encode",
+   "partes": [
+    "a702",
+    "01",
+    "ff"
+   ],
+   "esperado": "a70201ff"
+  },
+  {
+   "id": "CC-17",
+   "tipo": "trabajo",
+   "args": [
+    100000,
+    25000,
+    1000000000,
+    25000
+   ],
+   "esperado": 5325000
+  }
+ ]
+}

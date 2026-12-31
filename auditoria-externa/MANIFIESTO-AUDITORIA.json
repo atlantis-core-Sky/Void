@@ -1,0 +1,67 @@
+{
+  "algoritmo": "sha256",
+  "archivos": [
+    {
+      "bytes": 12011,
+      "ruta": "ALCANCE.md",
+      "sha256": "131edd7ab6efe406deca92f743cc8ce89c8cb5fec36d1bd453402addfd37a36f"
+    },
+    {
+      "bytes": 7682,
+      "ruta": "COMANDOS.md",
+      "sha256": "7e7a4ebb77cf60f911566fa52a28df5644491848dbaa612e022cf109b3b949a7"
+    },
+    {
+      "bytes": 52480,
+      "ruta": "CRITERIOS-1.0.md",
+      "sha256": "479356aad319f72f587d9fa5f9a2cec7742763958524e1fb1a508cf9e5e197b5"
+    },
+    {
+      "bytes": 10454,
+      "ruta": "GUIA.md",
+      "sha256": "61ef239977dc75000db24062defdaa54cb9f8bb99e4374d16bf6fba575c319d3"
+    },
+    {
+      "bytes": 11562,
+      "ruta": "MODELO-AMENAZAS.md",
+      "sha256": "876a4c22b6edbe630a5e75fd6444e4925d8db2a5d534b505070f66d52183d9a6"
+    },
+    {
+      "bytes": 2871,
+      "ruta": "PLANTILLA-HALLAZGOS.md",
+      "sha256": "02518420689b9e600520ca0c5f2a7f5d3c0c119c7b2873f19dfc287b3216074f"
+    },
+    {
+      "bytes": 9743,
+      "ruta": "README.md",
+      "sha256": "0a295df39a7f1a084720efa31155508cdcf3e2f8d34c3f0c3ec4b49c73397d4d"
+    },
+    {
+      "bytes": 206805,
+      "ruta": "SBOM.json",
+      "sha256": "6d0e66f39e250cf4473a6a676cbbde51090a67d030f6f082892c8f1447f85fad"
+    },
+    {
+      "bytes": 21995,
+      "ruta": "audita-paquete.py",
+      "sha256": "2f77ff895be286744f5469d5c7268c517f05f18cf39202efa4e970367aec6a71"
+    },
+    {
+      "bytes": 202489,
+      "ruta": "puerta.py",
+      "sha256": "b719f3759d5a22ba15fc794c97681389a8efab7b818c51e7ae8f60892710afc4"
+    }
+  ],
+  "auditoria_externa_realizada": false,
+  "bloqueos_1_0": [
+    "C08",
+    "C09",
+    "C10",
+    "C11",
+    "C12",
+    "C13"
+  ],
+  "listo_para_1_0": false,
+  "nota": "hashes del paquete auditor v205, rutas relativas a void-auditoria/ en el zip (CRITERIOS-1.0.md y MODELO-AMENAZAS.md desde auditoria/, puerta.py desde eco/); preparacion y candidata congelada, no auditoria externa ni 1.0",
+  "version": 205
+}

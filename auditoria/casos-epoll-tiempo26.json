@@ -1,0 +1,189 @@
+{
+ "corpus": "epoll-tiempo-procedencia-revocacion",
+ "version_base": "v198",
+ "reglas": "sintetico, loopback/socketpair, nunca escribe_todo, nada integrado",
+ "casos": [
+  {
+   "id": "ET-01",
+   "tipo": "heredado",
+   "escenario": "timerfd heredado en 832 armado por el padre; tiempo_lee/arma sin crear",
+   "esperado": "-9 sin consumir ni desarmar",
+   "observado_v198": "hoy consume expiraciones y desarma (0)"
+  },
+  {
+   "id": "ET-02",
+   "tipo": "heredado",
+   "escenario": "epoll heredado en 864 vigilando socketpair del padre; epoll_espera0",
+   "esperado": "-9 sin readiness ni dato",
+   "observado_v198": "hoy 1 evento, dato 4242"
+  },
+  {
+   "id": "ET-03",
+   "tipo": "heredado",
+   "escenario": "socket heredado en 400 agregado a epoll propio",
+   "esperado": "-9 en agrega",
+   "observado_v198": "hoy agrega 0 y espera0 da 1/dato"
+  },
+  {
+   "id": "ET-04",
+   "tipo": "procedencia",
+   "escenario": "epoll agrega externa 768 / archivo 100 / epfd tiempo",
+   "esperado": "-9 sin syscall",
+   "observado_v198": "aguanta hoy -9"
+  },
+  {
+   "id": "ET-05",
+   "tipo": "procedencia",
+   "escenario": "tiempo_lee/cierra sobre epoll; red_cierra sobre tiempo",
+   "esperado": "-9, objetos intactos",
+   "observado_v198": "aguanta hoy -9"
+  },
+  {
+   "id": "ET-06",
+   "tipo": "mascara",
+   "escenario": "EPOLLWAKEUP|EPOLLIN en timer y en escucha, agrega y cambia",
+   "esperado": "-22 sin interes",
+   "observado_v198": "hoy 0/0: pasa intacto al kernel"
+  },
+  {
+   "id": "ET-07",
+   "tipo": "mascara",
+   "escenario": "EPOLLEXCLUSIVE|EPOLLIN agrega escucha/timer",
+   "esperado": "-22 sin llave exclusiva",
+   "observado_v198": "hoy agrega 0 (cambia -22 kernel)"
+  },
+  {
+   "id": "ET-08",
+   "tipo": "mascara",
+   "escenario": "bit desconocido 1<<25 y mascara 0",
+   "esperado": "-22 allowlist cerrada",
+   "observado_v198": "hoy bit25 0/0, cero 0/0"
+  },
+  {
+   "id": "ET-09",
+   "tipo": "mascara",
+   "escenario": "IN/PRI/OUT/RDHUP/ONESHOT/ET legitimos",
+   "esperado": "0",
+   "observado_v198": "aguanta hoy 0"
+  },
+  {
+   "id": "ET-10",
+   "tipo": "buffer",
+   "escenario": "epoll_espera0 max 0, -1, 1025, 1000000, 2^31-1",
+   "esperado": "-22 fuera de 1..1024",
+   "observado_v198": "hoy 1e6 ok con 1 listo; 0/-1/2^31-1 -22 kernel"
+  },
+  {
+   "id": "ET-11",
+   "tipo": "plazo",
+   "escenario": "epoll_espera sin fds listos y sin timeout en la API",
+   "esperado": "tramo finito <=1000ms, rechequeo",
+   "observado_v198": "hoy timeout -1: cuelga >1.5s, solo wall"
+  },
+  {
+   "id": "ET-12",
+   "tipo": "revocacion",
+   "escenario": "externa revocada mientras epoll_espera bloqueado en red/timer",
+   "esperado": "despierta -1002 en <=1 tramo",
+   "observado_v198": "hoy no despierta: sin plazo ni rechequeo"
+  },
+  {
+   "id": "ET-13",
+   "tipo": "caducidad",
+   "escenario": "llave externa expira mientras epoll_espera/duerme",
+   "esperado": "despierta -1001 al expirar",
+   "observado_v198": "hoy espera evento; IO posterior si veta -1001"
+  },
+  {
+   "id": "ET-14",
+   "tipo": "plazo",
+   "escenario": "tiempo_duerme -1 (u64 max) y 3600000 con presupuesto menor",
+   "esperado": "-22 sin dormir",
+   "observado_v198": "hoy cuelga >1.5s en ambos"
+  },
+  {
+   "id": "ET-15",
+   "tipo": "plazo",
+   "escenario": "tiempo_arma ms > presupuesto o >2^31-1; arma 0 desarma",
+   "esperado": "-22 / 0 desarme",
+   "observado_v198": "hoy arma enorme sin cota de presupuesto"
+  },
+  {
+   "id": "ET-16",
+   "tipo": "generacion",
+   "escenario": "evento epoll rancio: cierra conexion, reusa numero otro destino, actua por dato viejo",
+   "esperado": "evento filtrado, IO -9 por generacion",
+   "observado_v198": "numero+dato sin generacion: IO pega al objeto nuevo"
+  },
+  {
+   "id": "ET-17",
+   "tipo": "generacion",
+   "escenario": "cierre/reuso mismo hilo timer en epoll, espera0 sin re-agregar",
+   "esperado": "0 eventos, sin interes resucitado",
+   "observado_v198": "aguanta hoy 0/0 (kernel quita interes)"
+  },
+  {
+   "id": "ET-18",
+   "tipo": "generacion",
+   "escenario": "epoll_cambia/quita con generacion vieja tras reuso",
+   "esperado": "-9 sin tocar interes nuevo",
+   "observado_v198": "hoy solo numero: cambia el interes que haya"
+  },
+  {
+   "id": "ET-19",
+   "tipo": "anidado",
+   "escenario": "epoll B vigila epoll A que vigila timer; espera0 B",
+   "esperado": "1 evento dato de B",
+   "observado_v198": "aguanta hoy 1"
+  },
+  {
+   "id": "ET-20",
+   "tipo": "anidado",
+   "escenario": "epoll se agrega a si mismo; cadena profundidad 6",
+   "esperado": "-22 / -40 declarados",
+   "observado_v198": "hoy -22 kernel; cadena -40 en el 5o eslabon"
+  },
+  {
+   "id": "ET-21",
+   "tipo": "tiempo",
+   "escenario": "timer propio crea/arma/lee/cierra; lee sin vencer -11",
+   "esperado": "ok en rango 832..863",
+   "observado_v198": "aguanta hoy"
+  },
+  {
+   "id": "ET-22",
+   "tipo": "epoll",
+   "escenario": "epoll propio crea/agrega timer/espera0 con dato",
+   "esperado": "ok en rango 864..895",
+   "observado_v198": "aguanta hoy"
+  },
+  {
+   "id": "ET-23",
+   "tipo": "revocacion",
+   "escenario": "externa en epoll/poll/tiempo tras revocar",
+   "esperado": "-9 en las tres vias, sin bytes",
+   "observado_v198": "aguanta hoy -9 (verifica_v196)"
+  },
+  {
+   "id": "ET-24",
+   "tipo": "plazo",
+   "escenario": "espera con restante 250ms y expiracion externa en 100ms",
+   "esperado": "tramo 100ms",
+   "observado_v198": "hoy -1 sin relacion con presupuesto"
+  },
+  {
+   "id": "ET-25",
+   "tipo": "mascara",
+   "escenario": "EPOLLERR|EPOLLHUP pedidos en mascara",
+   "esperado": "-22 (kernel los reporta siempre)",
+   "observado_v198": "hoy 0/0"
+  },
+  {
+   "id": "ET-26",
+   "tipo": "generacion",
+   "escenario": "quita interes vigente y luego evento en snapshot",
+   "esperado": "filtrado; quita repetido -2",
+   "observado_v198": "kernel -2 al repetir; snapshot sin filtro entregaria"
+  }
+ ]
+}

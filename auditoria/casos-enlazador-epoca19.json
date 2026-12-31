@@ -1,0 +1,100 @@
+{
+ "casos": [
+  {
+   "desc": "2/194 piso exacto acepta y crea marca",
+   "espera": "marca_avanzada",
+   "id": "EP-01"
+  },
+  {
+   "desc": "2/193 replay bajo piso",
+   "espera": "veto",
+   "id": "EP-02"
+  },
+  {
+   "desc": "1/999999 epoca vieja aunque secuencia alta",
+   "espera": "veto",
+   "id": "EP-03"
+  },
+  {
+   "desc": "3/0 epoca nueva reinicia secuencia",
+   "espera": "marca_avanzada",
+   "id": "EP-04"
+  },
+  {
+   "desc": "misma tupla mismo hash idempotente",
+   "espera": "idempotente",
+   "id": "EP-05"
+  },
+  {
+   "desc": "misma tupla otro hash equivocacion",
+   "espera": "veto",
+   "id": "EP-06"
+  },
+  {
+   "desc": "menor que marca alta tras avanzar",
+   "espera": "veto",
+   "id": "EP-07"
+  },
+  {
+   "desc": "ceros a la izquierda no canonico",
+   "espera": "veto",
+   "id": "EP-08"
+  },
+  {
+   "desc": "digitos gigantes sin int gigante",
+   "espera": "veto",
+   "id": "EP-09"
+  },
+  {
+   "desc": "entorno operador sube secuencia",
+   "espera": "veto",
+   "id": "EP-10"
+  },
+  {
+   "desc": "entorno operador no baja piso baked",
+   "espera": "marca_avanzada",
+   "id": "EP-11"
+  },
+  {
+   "desc": "entorno invalido veta limpio",
+   "espera": "veto",
+   "id": "EP-12"
+  },
+  {
+   "desc": "firma mala no avanza marca",
+   "espera": "veto_sin_avance",
+   "id": "EP-13"
+  },
+  {
+   "desc": "estado corrupto veta",
+   "espera": "veto",
+   "id": "EP-14"
+  },
+  {
+   "desc": "estado de otra clave veta",
+   "espera": "veto",
+   "id": "EP-15"
+  },
+  {
+   "desc": "sin estado solo piso declarado",
+   "espera": "sin_estado_solo_piso",
+   "id": "EP-16"
+  },
+  {
+   "desc": "concurrencia dos procesos misma tupla",
+   "espera": "ambos_ok_marca_unica",
+   "id": "EP-17"
+  },
+  {
+   "desc": "symlink estado veta",
+   "espera": "veto",
+   "id": "EP-18"
+  },
+  {
+   "id": "EP-19",
+   "desc": "rotacion clave nueva solo subiendo epoca",
+   "espera": "marca_avanzada"
+  }
+ ],
+ "regla": "tupla canonica >= piso baked/operador y >= marca alta durable por clave; misma tupla exige mismo hash; firma verificada antes de avanzar"
+}

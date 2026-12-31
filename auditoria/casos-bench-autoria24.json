@@ -1,0 +1,347 @@
+{
+ "version": 1,
+ "casos": [
+  {
+   "id": "BENCH-01",
+   "tipo": "manifiesto",
+   "esperado": "comparable",
+   "m": {
+    "modelo": "m",
+    "lenguaje": "python",
+    "tarea": "t01_secuencia_modular",
+    "intento": 1,
+    "tokens_entrada": 100,
+    "tokens_salida": 50,
+    "contexto_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "prompt_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "condicion": "contexto_igualado",
+    "fecha_utc": "2026-12-28T00:00:00Z",
+    "proveedor": "p",
+    "version_modelo": "v1",
+    "repeticion": 1
+   }
+  },
+  {
+   "id": "BENCH-02",
+   "tipo": "manifiesto",
+   "esperado": "veto",
+   "m": {}
+  },
+  {
+   "id": "BENCH-03",
+   "tipo": "manifiesto",
+   "esperado": "veto",
+   "m": {
+    "modelo": "otro",
+    "lenguaje": "python",
+    "tarea": "t01_secuencia_modular",
+    "intento": 1,
+    "tokens_entrada": 100,
+    "tokens_salida": 50,
+    "contexto_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "prompt_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "condicion": "contexto_igualado",
+    "fecha_utc": "2026-12-28T00:00:00Z",
+    "proveedor": "p",
+    "version_modelo": "v1",
+    "repeticion": 1
+   }
+  },
+  {
+   "id": "BENCH-04",
+   "tipo": "manifiesto",
+   "esperado": "veto",
+   "m": {
+    "modelo": "m",
+    "lenguaje": "python",
+    "tarea": "t01_secuencia_modular",
+    "intento": 1,
+    "tokens_entrada": 100,
+    "contexto_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "prompt_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "condicion": "contexto_igualado",
+    "fecha_utc": "2026-12-28T00:00:00Z",
+    "proveedor": "p",
+    "version_modelo": "v1",
+    "repeticion": 1
+   }
+  },
+  {
+   "id": "BENCH-05",
+   "tipo": "manifiesto",
+   "esperado": "veto",
+   "m": {
+    "modelo": "m",
+    "lenguaje": "python",
+    "tarea": "t01_secuencia_modular",
+    "intento": 1,
+    "tokens_entrada": true,
+    "tokens_salida": 50,
+    "contexto_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "prompt_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "condicion": "contexto_igualado",
+    "fecha_utc": "2026-12-28T00:00:00Z",
+    "proveedor": "p",
+    "version_modelo": "v1",
+    "repeticion": 1
+   }
+  },
+  {
+   "id": "BENCH-06",
+   "tipo": "manifiesto",
+   "esperado": "veto",
+   "m": {
+    "modelo": "m",
+    "lenguaje": "python",
+    "tarea": "t01_secuencia_modular",
+    "intento": 1,
+    "tokens_entrada": 100,
+    "tokens_salida": -5,
+    "contexto_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "prompt_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "condicion": "contexto_igualado",
+    "fecha_utc": "2026-12-28T00:00:00Z",
+    "proveedor": "p",
+    "version_modelo": "v1",
+    "repeticion": 1
+   }
+  },
+  {
+   "id": "BENCH-07",
+   "tipo": "manifiesto",
+   "esperado": "veto",
+   "m": {
+    "modelo": "m",
+    "lenguaje": "python",
+    "tarea": "t01_secuencia_modular",
+    "intento": 1,
+    "tokens_entrada": 100,
+    "tokens_salida": 4001,
+    "contexto_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "prompt_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "condicion": "contexto_igualado",
+    "fecha_utc": "2026-12-28T00:00:00Z",
+    "proveedor": "p",
+    "version_modelo": "v1",
+    "repeticion": 1
+   }
+  },
+  {
+   "id": "BENCH-08",
+   "tipo": "manifiesto",
+   "esperado": "veto",
+   "m": {
+    "modelo": "m",
+    "lenguaje": "python",
+    "tarea": "t01_secuencia_modular",
+    "intento": 1,
+    "tokens_entrada": 100,
+    "tokens_salida": 50,
+    "contexto_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "prompt_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "condicion": "contexto_igualado",
+    "fecha_utc": "2026-12-28T00:00:00Z",
+    "proveedor": "p",
+    "version_modelo": "v1",
+    "repeticion": 1,
+    "extra": 1
+   }
+  },
+  {
+   "id": "BENCH-09",
+   "tipo": "manifiesto",
+   "esperado": "veto",
+   "m": {
+    "modelo": "m",
+    "lenguaje": "python",
+    "tarea": "t01_secuencia_modular",
+    "intento": 1,
+    "tokens_entrada": 100,
+    "tokens_salida": 50,
+    "contexto_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "prompt_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "condicion": "contexto_igualado",
+    "fecha_utc": "2026-12-28T00:00:00Z",
+    "proveedor": "p",
+    "version_modelo": "v1",
+    "repeticion": 1
+   }
+  },
+  {
+   "id": "BENCH-10",
+   "tipo": "manifiesto",
+   "esperado": "veto",
+   "m": {
+    "modelo": "m",
+    "lenguaje": "python",
+    "tarea": "t01_secuencia_modular",
+    "intento": 0,
+    "tokens_entrada": 100,
+    "tokens_salida": 50,
+    "contexto_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "prompt_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "condicion": "contexto_igualado",
+    "fecha_utc": "2026-12-28T00:00:00Z",
+    "proveedor": "p",
+    "version_modelo": "v1",
+    "repeticion": 1
+   },
+   "intento": 0
+  },
+  {
+   "id": "BENCH-11",
+   "tipo": "manifiesto",
+   "esperado": "veto",
+   "m": {
+    "modelo": "m",
+    "lenguaje": "python",
+    "tarea": "t01_secuencia_modular",
+    "intento": 4,
+    "tokens_entrada": 100,
+    "tokens_salida": 50,
+    "contexto_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "prompt_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "condicion": "contexto_igualado",
+    "fecha_utc": "2026-12-28T00:00:00Z",
+    "proveedor": "p",
+    "version_modelo": "v1",
+    "repeticion": 1
+   },
+   "intento": 4
+  },
+  {
+   "id": "BENCH-12",
+   "tipo": "manifiesto",
+   "esperado": "veto",
+   "m": null
+  },
+  {
+   "id": "BENCH-13",
+   "tipo": "denominador",
+   "esperado": "0",
+   "herramienta": false,
+   "entregadas": 0
+  },
+  {
+   "id": "BENCH-14",
+   "tipo": "denominador",
+   "esperado": "0",
+   "herramienta": false,
+   "entregadas": 1
+  },
+  {
+   "id": "BENCH-15",
+   "tipo": "denominador",
+   "esperado": "6",
+   "herramienta": true,
+   "entregadas": 1
+  },
+  {
+   "id": "BENCH-16",
+   "tipo": "historico",
+   "esperado": "ejecutable_actual",
+   "nombre": "verifica_v198_autoria.py",
+   "marcado": false,
+   "congelada": false
+  },
+  {
+   "id": "BENCH-17",
+   "tipo": "historico",
+   "esperado": "veto_roto_de_fabrica",
+   "nombre": "verifica_v191_autoria.py",
+   "marcado": false,
+   "congelada": false
+  },
+  {
+   "id": "BENCH-18",
+   "tipo": "historico",
+   "esperado": "historico_no_ejecutable_declarado",
+   "nombre": "verifica_v191_autoria.py",
+   "marcado": true,
+   "congelada": false
+  },
+  {
+   "id": "BENCH-19",
+   "tipo": "historico",
+   "esperado": "historico_congelado_ejecutable",
+   "nombre": "verifica_v191_autoria.py",
+   "marcado": true,
+   "congelada": true
+  },
+  {
+   "id": "BENCH-20",
+   "tipo": "herramienta",
+   "esperado": "herramienta_ausente:clang",
+   "nombre": "clang",
+   "presente": false
+  },
+  {
+   "id": "BENCH-21",
+   "tipo": "herramienta",
+   "esperado": "ok",
+   "nombre": "node",
+   "presente": true
+  },
+  {
+   "id": "BENCH-22",
+   "tipo": "manifiesto",
+   "esperado": "veto",
+   "m": {
+    "modelo": "m",
+    "lenguaje": "python",
+    "tarea": "t01_secuencia_modular",
+    "intento": 1,
+    "tokens_entrada": 100,
+    "tokens_salida": 50,
+    "contexto_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "prompt_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "condicion": "contexto_igualado",
+    "fecha_utc": "2026-12-28T00:00:00Z",
+    "proveedor": "p",
+    "version_modelo": "v1",
+    "repeticion": 0
+   }
+  },
+  {
+   "id": "BENCH-23",
+   "tipo": "manifiesto",
+   "esperado": "veto",
+   "m": {
+    "modelo": "m",
+    "lenguaje": "python",
+    "tarea": "t01_secuencia_modular",
+    "intento": 1,
+    "tokens_entrada": 100,
+    "tokens_salida": 50,
+    "contexto_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "prompt_sha256": "xyz",
+    "condicion": "contexto_igualado",
+    "fecha_utc": "2026-12-28T00:00:00Z",
+    "proveedor": "p",
+    "version_modelo": "v1",
+    "repeticion": 1
+   }
+  },
+  {
+   "id": "BENCH-24",
+   "tipo": "manifiesto",
+   "esperado": "comparable",
+   "m": {
+    "modelo": "m",
+    "lenguaje": "python",
+    "tarea": "t01_secuencia_modular",
+    "intento": 3,
+    "tokens_entrada": 100,
+    "tokens_salida": 50,
+    "contexto_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "prompt_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "condicion": "contexto_igualado",
+    "fecha_utc": "2026-12-28T00:00:00Z",
+    "proveedor": "p",
+    "version_modelo": "v1",
+    "repeticion": 1
+   },
+   "intento": 3
+  }
+ ]
+}

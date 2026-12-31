@@ -1,0 +1,221 @@
+{
+ "casos": [
+  {
+   "id": "ok-con-estado",
+   "man_patch": {},
+   "estado": "base",
+   "ahora": "2026-12-28T11:00:00Z",
+   "esperado": "OK"
+  },
+  {
+   "id": "ok-sin-estado-solo-piso",
+   "man_patch": {},
+   "estado": null,
+   "ahora": "2026-12-28T11:00:00Z",
+   "esperado": "OK_SIN_ESTADO_SOLO_PISO"
+  },
+  {
+   "id": "reloj-atrasado-revive-viejo",
+   "man_patch": {
+    "secuencia": 198,
+    "emitida_en": "2026-12-20T10:00:00Z",
+    "no_despues_en": "2027-03-20T10:00:00Z",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "revocadas": {
+     "secuencia": 5,
+     "emitida_en": "2026-12-19T10:00:00Z",
+     "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+   },
+   "estado": "base",
+   "ahora": "2026-12-21T11:00:00Z",
+   "esperado": "VETO_RELOJ_RETROCEDE"
+  },
+  {
+   "id": "rollback-secuencia-reloj-bien",
+   "man_patch": {
+    "secuencia": 197,
+    "emitida_en": "2026-12-20T10:00:00Z",
+    "no_despues_en": "2027-03-20T10:00:00Z",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "revocadas": {
+     "secuencia": 5,
+     "emitida_en": "2026-12-19T10:00:00Z",
+     "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+   },
+   "estado": "base",
+   "ahora": "2026-12-28T11:00:00Z",
+   "esperado": "VETO_PISO_BAKED"
+  },
+  {
+   "id": "rollback-sobre-piso",
+   "man_patch": {
+    "secuencia": 198,
+    "emitida_en": "2026-12-20T10:00:00Z",
+    "no_despues_en": "2027-03-20T10:00:00Z",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "revocadas": {
+     "secuencia": 5,
+     "emitida_en": "2026-12-19T10:00:00Z",
+     "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+   },
+   "estado": "avanzado",
+   "ahora": "2026-12-28T11:00:00Z",
+   "esperado": "VETO_ROLLBACK_SECUENCIA"
+  },
+  {
+   "id": "equivocacion-misma-secuencia",
+   "man_patch": {
+    "secuencia": 199,
+    "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+   },
+   "estado": "avanzado",
+   "ahora": "2026-12-28T11:00:00Z",
+   "esperado": "VETO_EQUIVOCACION"
+  },
+  {
+   "id": "replay-identico-ok",
+   "man_patch": {
+    "secuencia": 199,
+    "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   },
+   "estado": "avanzado",
+   "ahora": "2026-12-28T11:00:00Z",
+   "esperado": "OK"
+  },
+  {
+   "id": "expirado-o-reloj-adelante",
+   "man_patch": {},
+   "estado": "base",
+   "ahora": "2027-04-01T11:00:00Z",
+   "esperado": "VETO_EXPIRADO_O_RELOJ_ADELANTE"
+  },
+  {
+   "id": "futuro",
+   "man_patch": {},
+   "estado": "base",
+   "ahora": "2026-12-28T09:00:00Z",
+   "esperado": "VETO_RELOJ_RETROCEDE"
+  },
+  {
+   "id": "futuro-sin-estado",
+   "man_patch": {},
+   "estado": null,
+   "ahora": "2026-12-28T09:00:00Z",
+   "esperado": "VETO_FUTURO"
+  },
+  {
+   "id": "skew-300-ok",
+   "man_patch": {},
+   "estado": null,
+   "ahora": "2026-12-28T09:56:00Z",
+   "esperado": "OK_SIN_ESTADO_SOLO_PISO"
+  },
+  {
+   "id": "ventana-93d",
+   "man_patch": {
+    "no_despues_en": "2027-03-31T10:00:01Z"
+   },
+   "estado": null,
+   "ahora": "2026-12-28T11:00:00Z",
+   "esperado": "VETO_VENTANA"
+  },
+  {
+   "id": "fecha-no-canonica",
+   "man_patch": {
+    "emitida_en": "2026-12-28T10:00:00+00:00"
+   },
+   "estado": null,
+   "ahora": "2026-12-28T11:00:00Z",
+   "esperado": "VETO_FECHAS"
+  },
+  {
+   "id": "revocadas-rollback",
+   "man_patch": {
+    "revocadas": {
+     "secuencia": 4,
+     "emitida_en": "2026-12-20T10:00:00Z",
+     "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+    }
+   },
+   "estado": "base",
+   "ahora": "2026-12-28T11:00:00Z",
+   "esperado": "VETO_ROLLBACK_REVOCADAS"
+  },
+  {
+   "id": "revocadas-equivocacion",
+   "man_patch": {
+    "revocadas": {
+     "secuencia": 5,
+     "emitida_en": "2026-12-24T10:00:00Z",
+     "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+    }
+   },
+   "estado": "base",
+   "ahora": "2026-12-28T11:00:00Z",
+   "esperado": "VETO_EQUIVOCACION_REVOCADAS"
+  },
+  {
+   "id": "emision-retrocede",
+   "man_patch": {
+    "secuencia": 200,
+    "emitida_en": "2026-12-19T10:00:00Z",
+    "no_despues_en": "2027-03-19T10:00:00Z",
+    "revocadas": {
+     "secuencia": 5,
+     "emitida_en": "2026-12-18T10:00:00Z",
+     "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+   },
+   "estado": "base",
+   "ahora": "2026-12-28T11:00:00Z",
+   "esperado": "VETO_EMISION_RETROCEDE"
+  },
+  {
+   "id": "firma-mala-no-quema",
+   "man_patch": {},
+   "estado": "base",
+   "ahora": "2026-12-28T11:00:00Z",
+   "esperado": "VETO_FIRMA",
+   "firma_ok": false
+  },
+  {
+   "id": "tiempo-confiable-rescata-reloj-adelante",
+   "man_patch": {},
+   "estado": "base",
+   "ahora": "2027-04-01T11:00:00Z",
+   "esperado": "OK",
+   "ahora_confiable": "2026-12-28T11:00:00Z"
+  },
+  {
+   "id": "tiempo-confiable-viejo-no-revive",
+   "man_patch": {
+    "secuencia": 198,
+    "emitida_en": "2026-12-20T10:00:00Z",
+    "no_despues_en": "2027-03-20T10:00:00Z",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "revocadas": {
+     "secuencia": 5,
+     "emitida_en": "2026-12-19T10:00:00Z",
+     "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+   },
+   "estado": "base",
+   "ahora": "2026-12-28T11:00:00Z",
+   "esperado": "VETO_TIEMPO_ATRASADO",
+   "ahora_confiable": "2026-12-21T11:00:00Z"
+  },
+  {
+   "id": "epoca-menor",
+   "man_patch": {
+    "epoca": 1,
+    "secuencia": 999
+   },
+   "estado": null,
+   "ahora": "2026-12-28T11:00:00Z",
+   "esperado": "VETO_PISO_BAKED"
+  }
+ ]
+}

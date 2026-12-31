@@ -1,0 +1,169 @@
+{
+ "descripcion": "JWT JWKS kid rotacion revocacion; sintetico; esperado ok o codigo veto",
+ "casos": [
+  {
+   "id": "ok-solape",
+   "esperado": "ok"
+  },
+  {
+   "id": "ok-retirada-antes-corte",
+   "esperado": "ok"
+  },
+  {
+   "id": "sin-kid",
+   "esperado": 4111
+  },
+  {
+   "id": "kid-vacio",
+   "esperado": 4111
+  },
+  {
+   "id": "kid-largo",
+   "esperado": 4111
+  },
+  {
+   "id": "kid-charset",
+   "esperado": 4111
+  },
+  {
+   "id": "jku",
+   "esperado": 4111
+  },
+  {
+   "id": "x5u",
+   "esperado": 4111
+  },
+  {
+   "id": "jwk-embebida",
+   "esperado": 4111
+  },
+  {
+   "id": "crit",
+   "esperado": 4111
+  },
+  {
+   "id": "header-extra",
+   "esperado": 4111
+  },
+  {
+   "id": "kid-desconocido",
+   "esperado": 4112
+  },
+  {
+   "id": "kid-revocado",
+   "esperado": 4112
+  },
+  {
+   "id": "retirada-tras-corte",
+   "esperado": 4112
+  },
+  {
+   "id": "firma-mala",
+   "esperado": 4106
+  },
+  {
+   "id": "jwks-campo-extra",
+   "esperado": 4113
+  },
+  {
+   "id": "jwks-iss-ajeno",
+   "esperado": 4113
+  },
+  {
+   "id": "clave-campo-extra",
+   "esperado": 4113
+  },
+  {
+   "id": "clave-kty-rsa",
+   "esperado": 4113
+  },
+  {
+   "id": "clave-uso-enc",
+   "esperado": 4113
+  },
+  {
+   "id": "kid-duplicado",
+   "esperado": 4113
+  },
+  {
+   "id": "mismo-punto-otro-kid",
+   "esperado": 4113
+  },
+  {
+   "id": "punto-fuera-curva",
+   "esperado": 4113
+  },
+  {
+   "id": "x-con-relleno",
+   "esperado": 4113
+  },
+  {
+   "id": "nueve-claves",
+   "esperado": 4113
+  },
+  {
+   "id": "snapshot-viejo",
+   "esperado": 4114
+  },
+  {
+   "id": "snapshot-futuro",
+   "esperado": 4114
+  },
+  {
+   "id": "ventana-larga",
+   "esperado": 4114
+  },
+  {
+   "id": "rollback-secuencia",
+   "esperado": 4114
+  },
+  {
+   "id": "equivocacion",
+   "esperado": 4114
+  },
+  {
+   "id": "reloj-atrasado",
+   "esperado": 4114
+  },
+  {
+   "id": "resucita-revocada",
+   "esperado": 4113
+  },
+  {
+   "id": "retirada-a-activa",
+   "esperado": 4113
+  },
+  {
+   "id": "kid-reusado-otro-punto",
+   "esperado": 4113
+  },
+  {
+   "id": "sin-jti",
+   "esperado": 4115
+  },
+  {
+   "id": "sin-iat",
+   "esperado": 4115
+  },
+  {
+   "id": "vida-larga",
+   "esperado": 4115
+  },
+  {
+   "id": "iat-futuro",
+   "esperado": 4115
+  },
+  {
+   "id": "jti-revocado",
+   "esperado": 4115
+  },
+  {
+   "id": "deny-duplicado",
+   "esperado": 4113
+  },
+  {
+   "id": "token-antes-clave",
+   "esperado": 4112
+  }
+ ]
+}

@@ -1,0 +1,307 @@
+{
+ "base": {
+  "compilador_reserva_bytes": 4194304,
+  "core_max_bytes": 0,
+  "disco_escritos_max_bytes": 268435456,
+  "disco_max_bytes": 67108864,
+  "disco_max_inodos": 4096,
+  "entradas_bytes": 0,
+  "escritura": true,
+  "mecanismo": "supervisor_tmpfs",
+  "mecanismo_escritos": "io_max",
+  "memoria_mb": 1024,
+  "observado_bloques_bytes": 67108864,
+  "observado_inodos": 4096,
+  "pool_en_uso_bytes": 0,
+  "pool_en_uso_inodos": 0,
+  "pool_global_bytes": 1073741824,
+  "pool_global_inodos": 65536,
+  "programa_bytes": 1048576,
+  "salida_acotada": true,
+  "timeout_segundos": 300,
+  "tmp_solo_lectura": true
+ },
+ "casos": [
+  {
+   "cambios": {},
+   "espera": "parcial",
+   "id": "CUOTA-01",
+   "nota": "base sana: parcial solo por disperso logico declarado"
+  },
+  {
+   "cambios": {
+    "disco_max_bytes": null
+   },
+   "espera": "veto",
+   "id": "CUOTA-02",
+   "nota": "sin disco_max_bytes: defecto silencioso no vale"
+  },
+  {
+   "cambios": {
+    "disco_max_inodos": null
+   },
+   "espera": "veto",
+   "id": "CUOTA-03",
+   "nota": "sin inodos: campo v5 obligatorio"
+  },
+  {
+   "cambios": {
+    "disco_escritos_max_bytes": null
+   },
+   "espera": "veto",
+   "id": "CUOTA-04",
+   "nota": "sin escritos_max: churn sin declarar"
+  },
+  {
+   "cambios": {
+    "mecanismo": "bind_host",
+    "observado_bloques_bytes": null,
+    "observado_inodos": null
+   },
+   "espera": "veto",
+   "id": "CUOTA-05",
+   "nota": "bind de host como hoy: fsize por archivo, total sin cota"
+  },
+  {
+   "cambios": {
+    "mecanismo": "conteo_plantilla"
+   },
+   "espera": "veto",
+   "id": "CUOTA-06",
+   "nota": "conteo en plantilla: ELF crudo lo esquiva"
+  },
+  {
+   "cambios": {
+    "mecanismo": "bwrap_size",
+    "observado_bloques_bytes": null,
+    "observado_inodos": null
+   },
+   "espera": "parcial",
+   "id": "CUOTA-07",
+   "nota": "bwrap --size: bytes exactos, inodos no"
+  },
+  {
+   "cambios": {
+    "exige_inodos_exacto": true,
+    "mecanismo": "bwrap_size"
+   },
+   "espera": "veto",
+   "id": "CUOTA-08",
+   "nota": "bwrap --size con inodos exactos exigidos"
+  },
+  {
+   "cambios": {
+    "mecanismo": "ayudante_userns_tmpfs"
+   },
+   "espera": "parcial",
+   "id": "CUOTA-09",
+   "nota": "ayudante userns tmpfs verificado por statvfs"
+  },
+  {
+   "cambios": {
+    "libera_reserva": true,
+    "limpieza_verificada": true,
+    "mecanismo": "proyecto_quota"
+   },
+   "espera": "parcial",
+   "id": "CUOTA-10",
+   "nota": "project quota persistente exacta"
+  },
+  {
+   "cambios": {
+    "libera_reserva": true,
+    "limpieza_verificada": false,
+    "mecanismo": "proyecto_quota"
+   },
+   "espera": "veto",
+   "id": "CUOTA-11",
+   "nota": "project quota libera reserva sin limpieza verificada"
+  },
+  {
+   "cambios": {
+    "observado_bloques_bytes": 134217728
+   },
+   "espera": "veto",
+   "id": "CUOTA-12",
+   "nota": "statvfs por encima de la cuota: montaje no calza"
+  },
+  {
+   "cambios": {
+    "observado_inodos": 1048576
+   },
+   "espera": "veto",
+   "id": "CUOTA-13",
+   "nota": "statvfs inodos por encima"
+  },
+  {
+   "cambios": {
+    "observado_bloques_bytes": null,
+    "observado_inodos": null
+   },
+   "espera": "veto",
+   "id": "CUOTA-14",
+   "nota": "mecanismo exacto sin statvfs observado"
+  },
+  {
+   "cambios": {
+    "disco_max_bytes": 536870912,
+    "memoria_mb": 64,
+    "observado_bloques_bytes": 536870912
+   },
+   "espera": "veto",
+   "id": "CUOTA-15",
+   "nota": "tmpfs 512MiB con memoria 64MiB sin cgroup: DoS de RAM"
+  },
+  {
+   "cambios": {
+    "cgroup_memoria_bytes": 1073741824,
+    "disco_max_bytes": 536870912,
+    "memoria_mb": 64,
+    "observado_bloques_bytes": 536870912
+   },
+   "espera": "parcial",
+   "id": "CUOTA-16",
+   "nota": "tmpfs grande con cgroup que carga tmpfs+memoria"
+  },
+  {
+   "cambios": {
+    "cgroup_memoria_bytes": 536870912,
+    "disco_max_bytes": 536870912,
+    "memoria_mb": 64,
+    "observado_bloques_bytes": 536870912
+   },
+   "espera": "veto",
+   "id": "CUOTA-17",
+   "nota": "cgroup insuficiente pa tmpfs+memoria"
+  },
+  {
+   "cambios": {
+    "programa_bytes": 67108864
+   },
+   "espera": "veto",
+   "id": "CUOTA-18",
+   "nota": "semilla+compilador excede la cuota"
+  },
+  {
+   "cambios": {
+    "pool_en_uso_bytes": 1073741824
+   },
+   "espera": "veto",
+   "id": "CUOTA-19",
+   "nota": "pool global lleno: 16 corridas de 64MiB en pool 1GiB, la 17 no corre"
+  },
+  {
+   "cambios": {
+    "pool_global_bytes": null
+   },
+   "espera": "parcial",
+   "id": "CUOTA-20",
+   "nota": "sin pool global declarado: total = concurrencia x cuota"
+  },
+  {
+   "cambios": {
+    "exige_total_global": true,
+    "pool_global_bytes": null
+   },
+   "espera": "veto",
+   "id": "CUOTA-21",
+   "nota": "total global exigido sin pool"
+  },
+  {
+   "cambios": {
+    "pool_en_uso_inodos": 65536
+   },
+   "espera": "veto",
+   "id": "CUOTA-22",
+   "nota": "pool de inodos insuficiente"
+  },
+  {
+   "cambios": {
+    "mecanismo_escritos": "io_stat_monitor"
+   },
+   "espera": "parcial",
+   "id": "CUOTA-23",
+   "nota": "churn por monitor io.stat: sobrepaso declarado"
+  },
+  {
+   "cambios": {
+    "exige_escritos_exacto": true,
+    "mecanismo_escritos": "io_stat_monitor"
+   },
+   "espera": "veto",
+   "id": "CUOTA-24",
+   "nota": "escritos exactos exigidos con monitor que sobrepasa"
+  },
+  {
+   "cambios": {
+    "mecanismo_escritos": "ninguno"
+   },
+   "espera": "parcial",
+   "id": "CUOTA-25",
+   "nota": "churn sin mecanismo: solo pared/CPU"
+  },
+  {
+   "cambios": {
+    "exige_logico_exacto": true
+   },
+   "espera": "veto",
+   "id": "CUOTA-26",
+   "nota": "logico exacto exigido, cuota residente no lo impone"
+  },
+  {
+   "cambios": {
+    "exige_logico_exacto": true,
+    "mecanismo_logico": "monitor_logico"
+   },
+   "espera": "ok",
+   "id": "CUOTA-27",
+   "nota": "logico exacto con monitor y churn io_max: ok sin parciales"
+  },
+  {
+   "cambios": {
+    "core_max_bytes": 16777216
+   },
+   "espera": "veto",
+   "id": "CUOTA-28",
+   "nota": "core dump fuera de la cuota"
+  },
+  {
+   "cambios": {
+    "tmp_solo_lectura": false
+   },
+   "espera": "veto",
+   "id": "CUOTA-29",
+   "nota": "/tmp escribible fuera de la cuota"
+  },
+  {
+   "cambios": {
+    "escritura": false,
+    "mecanismo": "ro_bind",
+    "observado_bloques_bytes": null,
+    "observado_inodos": null
+   },
+   "espera": "ok",
+   "id": "CUOTA-30",
+   "nota": "solo lectura con ro_bind: cuota cubre semilla"
+  },
+  {
+   "cambios": {
+    "config_disco_max_bytes": 33554432,
+    "observado_bloques_bytes": 33554432
+   },
+   "efectivo": 33554432,
+   "espera": "parcial",
+   "id": "CUOTA-31",
+   "nota": "techo de config aprieta el efectivo a 32MiB"
+  },
+  {
+   "cambios": {
+    "disco_max_bytes": 1024,
+    "observado_bloques_bytes": 1024
+   },
+   "espera": "veto",
+   "id": "CUOTA-32",
+   "nota": "cuota bajo el minimo de esquema"
+  }
+ ]
+}

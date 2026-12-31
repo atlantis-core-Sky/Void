@@ -1,0 +1,42 @@
+{
+  "algoritmo": "sha256",
+  "archivos": [
+    {
+      "bytes": 2154,
+      "ruta": "README.md",
+      "sha256": "9c3c867800adfe93b752bc8d278aec22c5bd1850003df814868b71abdb5428c5"
+    },
+    {
+      "bytes": 1896,
+      "ruta": "bin/void-demo-arm64",
+      "sha256": "89ad099c4266473bf11138450a166c657b793817161abb5c5262d30ee86c5d89"
+    },
+    {
+      "bytes": 256,
+      "ruta": "bin/void-fib-arm64",
+      "sha256": "ab4e26f8ac0972b94fd463adaacfcde128778f4a3684c95f1e0e3b551b08feb9"
+    },
+    {
+      "bytes": 135824,
+      "ruta": "bin/voidc-arm",
+      "sha256": "52eca5b10da4b1749bc19a7aa21b1cfb448dbbf2f910efcaab8651eae7a81c78"
+    },
+    {
+      "bytes": 7008,
+      "ruta": "corre-arm.py",
+      "sha256": "84be9ae367dad53a27a835027e006bb0640f9240ad6887bbe4ff6dd839f2da23"
+    },
+    {
+      "bytes": 85,
+      "ruta": "fib.void",
+      "sha256": "9e5769e0b31bacb7ce2b75669bfe37676c438a65a413556877b9eb1f9cd8f375"
+    },
+    {
+      "bytes": 202489,
+      "ruta": "puerta.py",
+      "sha256": "b719f3759d5a22ba15fc794c97681389a8efab7b818c51e7ae8f60892710afc4"
+    }
+  ],
+  "nota": "hashes del paquete ARM v145; nativo solo con recibo de aarch64/arm64 real, C07",
+  "version": 145
+}

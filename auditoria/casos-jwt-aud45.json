@@ -1,0 +1,722 @@
+{
+ "descripcion": "Casos fijos aud/azp/sub pa v199: config VOID-ES256-2, aud requerido exacto, azp segun config y OIDC multi-aud, sub requerido ASCII 1..255. esperado ok o codigo 4102/4107/4108/4109/4110.",
+ "casos": [
+  {
+   "id": "ok-aud-string",
+   "config": {
+    "iss": "https://idp.example/realms/void",
+    "aud": "void-api",
+    "azp": "void-cli"
+   },
+   "esperado": "ok",
+   "nota": "aud string exacto",
+   "payload": {
+    "iss": "https://idp.example/realms/void",
+    "exp": 9999999999,
+    "sub": "user-123",
+    "aud": "void-api",
+    "azp": "void-cli"
+   }
+  },
+  {
+   "id": "ok-aud-array-uno",
+   "config": {
+    "iss": "https://idp.example/realms/void",
+    "aud": "void-api",
+    "azp": "void-cli"
+   },
+   "esperado": "ok",
+   "nota": "array de uno",
+   "payload": {
+    "iss": "https://idp.example/realms/void",
+    "exp": 9999999999,
+    "sub": "user-123",
+    "aud": [
+     "void-api"
+    ],
+    "azp": "void-cli"
+   }
+  },
+  {
+   "id": "ok-aud-array-multi-azp",
+   "config": {
+    "iss": "https://idp.example/realms/void",
+    "aud": "void-api",
+    "azp": "void-cli"
+   },
+   "esperado": "ok",
+   "nota": "multi con azp exacto OIDC",
+   "payload": {
+    "iss": "https://idp.example/realms/void",
+    "exp": 9999999999,
+    "sub": "user-123",
+    "aud": [
+     "account",
+     "void-api"
+    ],
+    "azp": "void-cli"
+   }
+  },
+  {
+   "id": "ok-sin-azp-config-menos",
+   "config": {
+    "iss": "https://idp.example/realms/void",
+    "aud": "void-api",
+    "azp": null
+   },
+   "esperado": "ok",
+   "nota": "azp=- y claim ausente",
+   "payload": {
+    "iss": "https://idp.example/realms/void",
+    "exp": 9999999999,
+    "sub": "user-123",
+    "aud": "void-api"
+   }
+  },
+  {
+   "id": "ok-sub-255",
+   "config": {
+    "iss": "https://idp.example/realms/void",
+    "aud": "void-api",
+    "azp": "void-cli"
+   },
+   "esperado": "ok",
+   "nota": "sub en el tope OIDC",
+   "payload": {
+    "iss": "https://idp.example/realms/void",
+    "exp": 9999999999,
+    "sub": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+    "aud": "void-api",
+    "azp": "void-cli"
+   }
+  },
+  {
+   "id": "ok-sub-simbolos",
+   "config": {
+    "iss": "https://idp.example/realms/void",
+    "aud": "void-api",
+    "azp": "void-cli"
+   },
+   "esperado": "ok",
+   "nota": "sub imprimible sin espacio",
+   "payload": {
+    "iss": "https://idp.example/realms/void",
+    "exp": 9999999999,
+    "sub": "a.b:c@d_e-f/g",
+    "aud": "void-api",
+    "azp": "void-cli"
+   }
+  },
+  {
+   "id": "ok-claims-extra",
+   "config": {
+    "iss": "https://idp.example/realms/void",
+    "aud": "void-api",
+    "azp": "void-cli"
+   },
+   "esperado": "ok",
+   "nota": "anidado no cuenta ni veta",
+   "payload": {
+    "iss": "https://idp.example/realms/void",
+    "exp": 9999999999,
+    "sub": "user-123",
+    "aud": "void-api",
+    "azp": "void-cli",
+    "roles": [
+     "iam"
+    ],
+    "act": {
+     "aud": "otra",
+     "sub": "x"
+    }
+   }
+  },
+  {
+   "id": "aud-ausente",
+   "config": {
+    "iss": "https://idp.example/realms/void",
+    "aud": "void-api",
+    "azp": "void-cli"
+   },
+   "esperado": 4108,
+   "nota": "sin aud no hay audiencia",
+   "payload": {
+    "iss": "https://idp.example/realms/void",
+    "exp": 9999999999,
+    "sub": "user-123",
+    "azp": "void-cli"
+   }
+  },
+  {
+   "id": "aud-otra",
+   "config": {
+    "iss": "https://idp.example/realms/void",
+    "aud": "void-api",
+    "azp": "void-cli"
+   },
+   "esperado": 4108,
+   "nota": "token pa otro RP: confused deputy",
+   "payload": {
+    "iss": "https://idp.example/realms/void",
+    "exp": 9999999999,
+    "sub": "user-123",
+    "aud": "otra-api",
+    "azp": "void-cli"
+   }
+  },
+  {
+   "id": "aud-array-sin-match",
+   "config": {
+    "iss": "https://idp.example/realms/void",
+    "aud": "void-api",
+    "azp": "void-cli"
+   },
+   "esperado": 4108,
+   "nota": "array sin el exacto",
+   "payload": {
+    "iss": "https://idp.example/realms/void",
+    "exp": 9999999999,
+    "sub": "user-123",
+    "aud": [
+     "account",
+     "otra"
+    ],
+    "azp": "void-cli"
+   }
+  },
+  {
+   "id": "aud-vacio",
+   "config": {
+    "iss": "https://idp.example/realms/void",
+    "aud": "void-api",
+    "azp": "void-cli"
+   },
+   "esperado": 4108,
+   "nota": "string vacio",
+   "payload": {
+    "iss": "https://idp.example/realms/void",
+    "exp": 9999999999,
+    "sub": "user-123",
+    "aud": "",
+    "azp": "void-cli"
+   }
+  },
+  {
+   "id": "aud-array-vacio",
+   "config": {
+    "iss": "https://idp.example/realms/void",
+    "aud": "void-api",
+    "azp": "void-cli"
+   },
+   "esperado": 4108,
+   "nota": "array vacio",
+   "payload": {
+    "iss": "https://idp.example/realms/void",
+    "exp": 9999999999,
+    "sub": "user-123",
+    "aud": [],
+    "azp": "void-cli"
+   }
+  },
+  {
+   "id": "aud-array-duplicado",
+   "config": {
+    "iss": "https://idp.example/realms/void",
+    "aud": "void-api",
+    "azp": "void-cli"
+   },
+   "esperado": 4108,
+   "nota": "duplicado en array",
+   "payload": {
+    "iss": "https://idp.example/realms/void",
+    "exp": 9999999999,
+    "sub": "user-123",
+    "aud": [
+     "void-api",
+     "void-api"
+    ],
+    "azp": "void-cli"
+   }
+  },
+  {
+   "id": "aud-array-no-string",
+   "config": {
+    "iss": "https://idp.example/realms/void",
+    "aud": "void-api",
+    "azp": "void-cli"
+   },
+   "esperado": 4108,
+   "nota": "miembro no string",
+   "payload": {
+    "iss": "https://idp.example/realms/void",
+    "exp": 9999999999,
+    "sub": "user-123",
+    "aud": [
+     "void-api",
+     7
+    ],
+    "azp": "void-cli"
+   }
+  },
+  {
+   "id": "aud-array-anidado",
+   "config": {
+    "iss": "https://idp.example/realms/void",
+    "aud": "void-api",
+    "azp": "void-cli"
+   },
+   "esperado": 4108,
+   "nota": "miembro array",
+   "payload": {
+    "iss": "https://idp.example/realms/void",
+    "exp": 9999999999,
+    "sub": "user-123",
+    "aud": [
+     [
+      "void-api"
+     ]
+    ],
+    "azp": "void-cli"
+   }
+  },
+  {
+   "id": "aud-array-17",
+   "config": {
+    "iss": "https://idp.example/realms/void",
+    "aud": "void-api",
+    "azp": "void-cli"
+   },
+   "esperado": 4108,
+   "nota": "sobre el tope 16",
+   "payload": {
+    "iss": "https://idp.example/realms/void",
+    "exp": 9999999999,
+    "sub": "user-123",
+    "aud": [
+     "void-api",
+     "a0",
+     "a1",
+     "a2",
+     "a3",
+     "a4",
+     "a5",
+     "a6",
+     "a7",
+     "a8",
+     "a9",
+     "a10",
+     "a11",
+     "a12",
+     "a13",
+     "a14",
+     "a15"
+    ],
+    "azp": "void-cli"
+   }
+  },
+  {
+   "id": "aud-numero",
+   "config": {
+    "iss": "https://idp.example/realms/void",
+    "aud": "void-api",
+    "azp": "void-cli"
+   },
+   "esperado": 4108,
+   "nota": "aud no string/array",
+   "payload": {
+    "iss": "https://idp.example/realms/void",
+    "exp": 9999999999,
+    "sub": "user-123",
+    "aud": 7,
+    "azp": "void-cli"
+   }
+  },
+  {
+   "id": "aud-objeto",
+   "config": {
+    "iss": "https://idp.example/realms/void",
+    "aud": "void-api",
+    "azp": "void-cli"
+   },
+   "esperado": 4108,
+   "nota": "aud objeto",
+   "payload": {
+    "iss": "https://idp.example/realms/void",
+    "exp": 9999999999,
+    "sub": "user-123",
+    "aud": {
+     "x": "void-api"
+    },
+    "azp": "void-cli"
+   }
+  },
+  {
+   "id": "aud-nulo",
+   "config": {
+    "iss": "https://idp.example/realms/void",
+    "aud": "void-api",
+    "azp": "void-cli"
+   },
+   "esperado": 4108,
+   "nota": "aud null",
+   "payload": {
+    "iss": "https://idp.example/realms/void",
+    "exp": 9999999999,
+    "sub": "user-123",
+    "aud": null,
+    "azp": "void-cli"
+   }
+  },
+  {
+   "id": "aud-charset",
+   "config": {
+    "iss": "https://idp.example/realms/void",
+    "aud": "void-api",
+    "azp": "void-cli"
+   },
+   "esperado": 4108,
+   "nota": "espacio fuera de charset",
+   "payload": {
+    "iss": "https://idp.example/realms/void",
+    "exp": 9999999999,
+    "sub": "user-123",
+    "aud": "void api",
+    "azp": "void-cli"
+   }
+  },
+  {
+   "id": "aud-solo-anidado",
+   "config": {
+    "iss": "https://idp.example/realms/void",
+    "aud": "void-api",
+    "azp": "void-cli"
+   },
+   "esperado": 4108,
+   "nota": "anidado no sustituye",
+   "payload": {
+    "iss": "https://idp.example/realms/void",
+    "exp": 9999999999,
+    "sub": "user-123",
+    "azp": "void-cli",
+    "act": {
+     "aud": "void-api"
+    }
+   }
+  },
+  {
+   "id": "azp-ausente-con-config",
+   "config": {
+    "iss": "https://idp.example/realms/void",
+    "aud": "void-api",
+    "azp": "void-cli"
+   },
+   "esperado": 4109,
+   "nota": "config exige azp",
+   "payload": {
+    "iss": "https://idp.example/realms/void",
+    "exp": 9999999999,
+    "sub": "user-123",
+    "aud": "void-api"
+   }
+  },
+  {
+   "id": "azp-otro",
+   "config": {
+    "iss": "https://idp.example/realms/void",
+    "aud": "void-api",
+    "azp": "void-cli"
+   },
+   "esperado": 4109,
+   "nota": "cliente distinto",
+   "payload": {
+    "iss": "https://idp.example/realms/void",
+    "exp": 9999999999,
+    "sub": "user-123",
+    "aud": "void-api",
+    "azp": "otro-cli"
+   }
+  },
+  {
+   "id": "azp-presente-config-menos",
+   "config": {
+    "iss": "https://idp.example/realms/void",
+    "aud": "void-api",
+    "azp": null
+   },
+   "esperado": 4109,
+   "nota": "azp=- exige ausencia",
+   "payload": {
+    "iss": "https://idp.example/realms/void",
+    "exp": 9999999999,
+    "sub": "user-123",
+    "aud": "void-api",
+    "azp": "void-cli"
+   }
+  },
+  {
+   "id": "azp-multi-sin-azp",
+   "config": {
+    "iss": "https://idp.example/realms/void",
+    "aud": "void-api",
+    "azp": null
+   },
+   "esperado": 4109,
+   "nota": "multi-aud exige azp OIDC",
+   "payload": {
+    "iss": "https://idp.example/realms/void",
+    "exp": 9999999999,
+    "sub": "user-123",
+    "aud": [
+     "account",
+     "void-api"
+    ]
+   }
+  },
+  {
+   "id": "azp-numero",
+   "config": {
+    "iss": "https://idp.example/realms/void",
+    "aud": "void-api",
+    "azp": "void-cli"
+   },
+   "esperado": 4109,
+   "nota": "azp no string",
+   "payload": {
+    "iss": "https://idp.example/realms/void",
+    "exp": 9999999999,
+    "sub": "user-123",
+    "aud": "void-api",
+    "azp": 7
+   }
+  },
+  {
+   "id": "azp-vacio",
+   "config": {
+    "iss": "https://idp.example/realms/void",
+    "aud": "void-api",
+    "azp": "void-cli"
+   },
+   "esperado": 4109,
+   "nota": "azp vacio",
+   "payload": {
+    "iss": "https://idp.example/realms/void",
+    "exp": 9999999999,
+    "sub": "user-123",
+    "aud": "void-api",
+    "azp": ""
+   }
+  },
+  {
+   "id": "sub-ausente",
+   "config": {
+    "iss": "https://idp.example/realms/void",
+    "aud": "void-api",
+    "azp": "void-cli"
+   },
+   "esperado": 4110,
+   "nota": "sin sujeto no hay identidad",
+   "payload": {
+    "iss": "https://idp.example/realms/void",
+    "exp": 9999999999,
+    "aud": "void-api",
+    "azp": "void-cli"
+   }
+  },
+  {
+   "id": "sub-vacio",
+   "config": {
+    "iss": "https://idp.example/realms/void",
+    "aud": "void-api",
+    "azp": "void-cli"
+   },
+   "esperado": 4110,
+   "nota": "sub vacio",
+   "payload": {
+    "iss": "https://idp.example/realms/void",
+    "exp": 9999999999,
+    "sub": "",
+    "aud": "void-api",
+    "azp": "void-cli"
+   }
+  },
+  {
+   "id": "sub-numero",
+   "config": {
+    "iss": "https://idp.example/realms/void",
+    "aud": "void-api",
+    "azp": "void-cli"
+   },
+   "esperado": 4110,
+   "nota": "sub no string",
+   "payload": {
+    "iss": "https://idp.example/realms/void",
+    "exp": 9999999999,
+    "sub": 123,
+    "aud": "void-api",
+    "azp": "void-cli"
+   }
+  },
+  {
+   "id": "sub-256",
+   "config": {
+    "iss": "https://idp.example/realms/void",
+    "aud": "void-api",
+    "azp": "void-cli"
+   },
+   "esperado": 4110,
+   "nota": "sobre 255",
+   "payload": {
+    "iss": "https://idp.example/realms/void",
+    "exp": 9999999999,
+    "sub": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+    "aud": "void-api",
+    "azp": "void-cli"
+   }
+  },
+  {
+   "id": "sub-espacio",
+   "config": {
+    "iss": "https://idp.example/realms/void",
+    "aud": "void-api",
+    "azp": "void-cli"
+   },
+   "esperado": 4110,
+   "nota": "espacio rompe salida",
+   "payload": {
+    "iss": "https://idp.example/realms/void",
+    "exp": 9999999999,
+    "sub": "user 123",
+    "aud": "void-api",
+    "azp": "void-cli"
+   }
+  },
+  {
+   "id": "sub-control",
+   "config": {
+    "iss": "https://idp.example/realms/void",
+    "aud": "void-api",
+    "azp": "void-cli"
+   },
+   "esperado": 4110,
+   "nota": "control",
+   "payload": {
+    "iss": "https://idp.example/realms/void",
+    "exp": 9999999999,
+    "sub": "user\n123",
+    "aud": "void-api",
+    "azp": "void-cli"
+   }
+  },
+  {
+   "id": "sub-no-ascii",
+   "config": {
+    "iss": "https://idp.example/realms/void",
+    "aud": "void-api",
+    "azp": "void-cli"
+   },
+   "esperado": 4110,
+   "nota": "OIDC sub ASCII",
+   "payload": {
+    "iss": "https://idp.example/realms/void",
+    "exp": 9999999999,
+    "sub": "usuário",
+    "aud": "void-api",
+    "azp": "void-cli"
+   }
+  },
+  {
+   "id": "sub-solo-anidado",
+   "config": {
+    "iss": "https://idp.example/realms/void",
+    "aud": "void-api",
+    "azp": "void-cli"
+   },
+   "esperado": 4110,
+   "nota": "anidado no sustituye",
+   "payload": {
+    "iss": "https://idp.example/realms/void",
+    "exp": 9999999999,
+    "aud": "void-api",
+    "azp": "void-cli",
+    "act": {
+     "sub": "user-123"
+    }
+   }
+  },
+  {
+   "id": "ok-clave-escapada",
+   "config": {
+    "iss": "https://idp.example/realms/void",
+    "aud": "void-api",
+    "azp": "void-cli"
+   },
+   "esperado": "ok",
+   "nota": "\\u0061ud es aud tras decodificar",
+   "payload_raw": "{\"iss\":\"x\",\"exp\":9999999999,\"sub\":\"user-123\",\"\\u0061ud\":\"void-api\",\"azp\":\"void-cli\"}"
+  },
+  {
+   "id": "aud-duplicado-escapado",
+   "config": {
+    "iss": "https://idp.example/realms/void",
+    "aud": "void-api",
+    "azp": "void-cli"
+   },
+   "esperado": 4102,
+   "nota": "duplicado tras escapes lo veta el parser",
+   "payload_raw": "{\"sub\":\"user-123\",\"aud\":\"void-api\",\"\\u0061ud\":\"otra\",\"azp\":\"void-cli\"}"
+  },
+  {
+   "id": "sub-duplicado-escapado",
+   "config": {
+    "iss": "https://idp.example/realms/void",
+    "aud": "void-api",
+    "azp": "void-cli"
+   },
+   "esperado": 4102,
+   "nota": "duplicado tras escapes",
+   "payload_raw": "{\"sub\":\"user-123\",\"\\u0073ub\":\"otro\",\"aud\":\"void-api\",\"azp\":\"void-cli\"}"
+  },
+  {
+   "id": "cfg-v1",
+   "config_raw": "VOID-ES256-1\niss=https://idp.example/realms/void\n",
+   "esperado": 4107,
+   "nota": "v1 sin aud se rechaza, no modo silencioso"
+  },
+  {
+   "id": "cfg-sin-aud",
+   "config_raw": "VOID-ES256-2\niss=x\nazp=void-cli\n",
+   "esperado": 4107,
+   "nota": "falta linea aud / orden exacto"
+  },
+  {
+   "id": "cfg-sin-azp",
+   "config_raw": "VOID-ES256-2\niss=x\naud=void-api\n",
+   "esperado": 4107,
+   "nota": "falta linea azp"
+  },
+  {
+   "id": "cfg-linea-extra",
+   "config_raw": "VOID-ES256-2\niss=x\naud=void-api\nazp=void-cli\nextra=1\n",
+   "esperado": 4107,
+   "nota": "linea extra"
+  },
+  {
+   "id": "cfg-aud-charset",
+   "config_raw": "VOID-ES256-2\niss=x\naud=void api\nazp=void-cli\n",
+   "esperado": 4107,
+   "nota": "aud con espacio"
+  },
+  {
+   "id": "cfg-sin-nl-final",
+   "config_raw": "VOID-ES256-2\niss=x\naud=void-api\nazp=void-cli",
+   "esperado": 4107,
+   "nota": "sin \\n final"
+  },
+  {
+   "id": "cfg-ok-menos",
+   "config_raw": "VOID-ES256-2\niss=x\naud=void-api\nazp=-\n",
+   "esperado": "ok",
+   "nota": "config valida azp=-"
+  }
+ ]
+}

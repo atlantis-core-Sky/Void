@@ -1,0 +1,136 @@
+{
+ "version": 1,
+ "contrato": "stdio fds 0-2 procedencia declarada, saneo /dev/null, cota total salida, PRINT visible",
+ "casos": [
+  {
+   "id": "STD-01",
+   "clase": "saneo",
+   "descripcion": "fd1 ausente al exec: dup2 /dev/null antes de otro open, PRINT a nulo, recibo nulo_saneado, nunca cae en archivo abierto despues"
+  },
+  {
+   "id": "STD-02",
+   "clase": "saneo",
+   "descripcion": "fd0 ausente: /dev/null RDONLY, primer open interno no hereda el 0"
+  },
+  {
+   "id": "STD-03",
+   "clase": "saneo",
+   "descripcion": "fd2 ausente: /dev/null WRONLY, errores del ayudante no caen en archivo del programa"
+  },
+  {
+   "id": "STD-04",
+   "clase": "saneo",
+   "descripcion": "0/1/2 ausentes a la vez: saneo completo antes de Landlock/seccomp/exec"
+  },
+  {
+   "id": "STD-05",
+   "clase": "procedencia",
+   "descripcion": "fd1 socket heredado sin declarar: veto antes de exec, PRINT no es canal de red sin llave red"
+  },
+  {
+   "id": "STD-06",
+   "clase": "procedencia",
+   "descripcion": "fd1 archivo heredado con salida_declarada=pipe: veto destino no declarado"
+  },
+  {
+   "id": "STD-07",
+   "clase": "procedencia",
+   "descripcion": "fd1 archivo declarado en recibo: ok, destino nombrado"
+  },
+  {
+   "id": "STD-08",
+   "clase": "procedencia",
+   "descripcion": "fd2 tty/chr no nulo: veto tipo"
+  },
+  {
+   "id": "STD-09",
+   "clase": "procedencia",
+   "descripcion": "fd0 pipe sin capacidad entrada firmada: saneo a /dev/null, no se lee herencia"
+  },
+  {
+   "id": "STD-10",
+   "clase": "procedencia",
+   "descripcion": "fd0 pipe con entrada firmada y cota bytes/plazo: ok declarado"
+  },
+  {
+   "id": "STD-11",
+   "clase": "flags",
+   "descripcion": "fd1 O_NONBLOCK pipe lleno: veto nonblock, PRINT no pierde en silencio"
+  },
+  {
+   "id": "STD-12",
+   "clase": "print",
+   "descripcion": "PRINT pipe roto: SIGPIPE ignorada, EPIPE -> salida 3 visible, nunca rc 0 ni -13 sin clase"
+  },
+  {
+   "id": "STD-13",
+   "clase": "print",
+   "descripcion": "PRINT fd1 cerrado saneado a nulo: rc 0 con recibo, no EBADF silencioso"
+  },
+  {
+   "id": "STD-14",
+   "clase": "print",
+   "descripcion": "PRINT write parcial/EINTR: bucle hasta completar o error 3"
+  },
+  {
+   "id": "STD-15",
+   "clase": "cota",
+   "descripcion": "stdout 1000 + stderr 1000 con salida_max 1024: excede total, grupo terminado, no 2000 ok"
+  },
+  {
+   "id": "STD-16",
+   "clase": "cota",
+   "descripcion": "stdout 512 + stderr 512 con max 1024: ok total exacto"
+  },
+  {
+   "id": "STD-17",
+   "clase": "cota",
+   "descripcion": "recibo con bytes y sha256 por flujo, decode replace declarado no es la unica evidencia"
+  },
+  {
+   "id": "STD-18",
+   "clase": "rutas",
+   "descripcion": "READFILE argv /dev/stdin sin entrada firmada: veto, no lee herencia"
+  },
+  {
+   "id": "STD-19",
+   "clase": "rutas",
+   "descripcion": "READFILE argv /proc/self/fd/0 y /dev/fd/0: veto igual que /dev/stdin"
+  },
+  {
+   "id": "STD-20",
+   "clase": "rutas",
+   "descripcion": "WRITEFILE argv /dev/stdout y /dev/stderr sin salida firmada: veto, no inyecta en captura ni salta cota por flujo"
+  },
+  {
+   "id": "STD-21",
+   "clase": "rutas",
+   "descripcion": "archivo_abre /dev/stdin: -18 hoy se conserva"
+  },
+  {
+   "id": "STD-22",
+   "clase": "ops",
+   "descripcion": "archivo_lee(0/1/2) constante: -9 hoy se conserva"
+  },
+  {
+   "id": "STD-23",
+   "clase": "captura",
+   "descripcion": "void_ia corre: stdin DEVNULL y captura acotada total, no herencia ni memoria sin cota"
+  },
+  {
+   "id": "STD-24",
+   "clase": "captura",
+   "descripcion": "compuerta/servicio: stdin DEVNULL stdout/stderr PIPE se conserva y se nombra en recibo stdio"
+  },
+  {
+   "id": "STD-25",
+   "clase": "ayudante",
+   "descripcion": "aisla_ayudante verifica fstat 0/1/2 y sanea antes de exec, hash/modo en recibo por fase"
+  },
+  {
+   "id": "STD-26",
+   "clase": "regresion",
+   "descripcion": "PRINT normal pipe captura: digitos exactos rc 0"
+  }
+ ]
+}

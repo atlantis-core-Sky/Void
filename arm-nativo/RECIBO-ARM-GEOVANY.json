@@ -1,0 +1,51 @@
+{
+  "criterio": "C07",
+  "procedencia": {
+    "como_llego": "salida exacta de corre-arm.py pegada por DK en el chat",
+    "cuando": "24 dic 2026 20:53 CST",
+    "donde": "Termux en su telefono Android",
+    "limite": "no es un archivo recibo-arm.json devuelto por un canal aparte ni una firma del telefono: la procedencia es la palabra de DK al pegarlo, y lo verificable aqui es que los 6 hashes calzan exactos con arm-nativo/MANIFIESTO-ARM.json y que fib, demo y compilado en sitio son los resultados exactos esperados",
+    "paquete": "void-arm-v145.zip",
+    "quien": "DK"
+  },
+  "recibo": {
+    "compilado_en_sitio": {
+      "bytes": 424,
+      "salida": "75025",
+      "sha256": "e03566a1575893801cefb35965f9fb35bacb8ec91e4e7272d5971a1696f1f4e1"
+    },
+    "demo": {
+      "HASH_OK": "197834",
+      "IAM_N": "197834",
+      "IAM_SUM": "1187447781505",
+      "IAM_XOR": "908803",
+      "PRIME_N": "78498",
+      "SORTBAD": "0"
+    },
+    "ejecutor": null,
+    "fib": "75025",
+    "hashes": {
+      "README.md": "c25418085530d42c9c99b75ce013b8fdc88669b614e40923c63ba444d0954cff",
+      "bin/void-demo-arm64": "89ad099c4266473bf11138450a166c657b793817161abb5c5262d30ee86c5d89",
+      "bin/void-fib-arm64": "ab4e26f8ac0972b94fd463adaacfcde128778f4a3684c95f1e0e3b551b08feb9",
+      "bin/voidc-arm": "6a9f78c5ca74604cf3c8a971c51e25cd2ce56b30e11edb4bfe9041e06569e5c4",
+      "corre-arm.py": "84be9ae367dad53a27a835027e006bb0640f9240ad6887bbe4ff6dd839f2da23",
+      "fib.void": "9e5769e0b31bacb7ce2b75669bfe37676c438a65a413556877b9eb1f9cd8f375"
+    },
+    "maquina": "aarch64",
+    "nativo": true,
+    "nota": "nativo=true solo en aarch64/arm64 real sin ejecutor; con simulador nativo=false y no cierra C07",
+    "ok": true,
+    "python": "3.14.10",
+    "sistema": "Android",
+    "tiempos_ms_mediana": {
+      "compila_fib": 2.197,
+      "demo": 49.038,
+      "fib": 0.528,
+      "repeticiones": 5
+    },
+    "version": 145
+  },
+  "tipo": "recibo-arm-nativo-incorporado",
+  "version_void": 157
+}
