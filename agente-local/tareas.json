@@ -1,0 +1,20 @@
+[
+ {
+  "id": "ventas",
+  "texto": "sumar ventas locales",
+  "columna": "ventas",
+  "estado": "hecha en memoria"
+ },
+ {
+  "id": "propinas",
+  "texto": "sumar propinas locales",
+  "columna": "propinas",
+  "estado": "hecha en memoria"
+ },
+ {
+  "id": "gastos",
+  "texto": "sumar gastos locales",
+  "columna": "gastos",
+  "estado": "hecha en memoria"
+ }
+]
