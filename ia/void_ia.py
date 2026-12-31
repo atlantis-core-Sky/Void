@@ -33,6 +33,20 @@ import subprocess, sys, tempfile, time
 
 RAIZ = os.path.dirname(os.path.dirname(
     os.path.abspath(__file__)))
+VERSION = "experimental"
+
+def _hash_archivo(ruta):
+    try:
+        with open(ruta, "rb") as f:
+            return hashlib.sha256(f.read()).hexdigest()
+    except OSError:
+        return None
+
+def _rel(ruta):
+    try:
+        return os.path.relpath(os.path.abspath(ruta), RAIZ)
+    except Exception:
+        return os.path.basename(str(ruta))
 
 SIGNOS = {1: "◈", 2: "⟁", 3: "⚷", 4: "∅", 5: "▦",
           6: "◷", 7: "✓", 8: "№", 9: "↻", 10: "⌫",
@@ -1762,6 +1776,14 @@ def main():
     if args.cmd == "diagnostica":
         _, texto = lee(args.archivo)
         d = diagnostica(texto)
+        primero = d["diagnosticos"][0] if d["diagnosticos"] else None
+        d = {"ok": d["valido"], "version": VERSION,
+             "archivo": _rel(args.archivo),
+             "hash_signos": _hash_archivo(args.archivo),
+             "codigo": None if d["valido"] else (primero.get("clase") if primero else "invalido"),
+             "arreglo_minimo": None if d["valido"] else (primero.get("sugerencia") if primero else None),
+             "siguiente_comando": ("python3 void.py corre --json " + _rel(args.archivo)) if d["valido"] else ("python3 void.py diagnostica --json " + _rel(args.archivo)),
+             **d}
         if args.json:
             print(json.dumps(d, ensure_ascii=False,
                              indent=2))
@@ -1829,10 +1851,14 @@ def main():
                 timeout=300)
             ms = round((time.time() - t0) * 1000, 2)
         salida = {
-            "archivo": r["archivo"],
+            "ok": corrida.returncode == 0,
+            "version": VERSION,
+            "archivo": _rel(args.archivo),
+            "hash_signos": _hash_archivo(args.archivo),
             "nodos": r["nodos"],
             "huella": r["huella_real"],
-            "salida": corrida.stdout,
+            "salida": corrida.stdout.rstrip("\n"),
+            "salida_cruda": corrida.stdout,
             "stderr": corrida.stderr,
             "exit": corrida.returncode,
             "ms": ms,
