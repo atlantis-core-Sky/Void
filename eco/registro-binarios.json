@@ -1,0 +1,1481 @@
+{
+ "binarios": {
+  "bench/json": {
+   "formato": "elf",
+   "sha256": "f271ef021e4045abc46313fb2c48ca6a294fe17c16f63b1981347ddcfa4953ba"
+  },
+  "bench/json-arm64": {
+   "formato": "elf",
+   "sha256": "42234ef734c78f088e3b4bb6c6d1551d57ec620d5d1a0445b8fc40bcc424127c"
+  },
+  "eco/aprueba-efimero": {
+   "formato": "elf",
+   "sha256": "ae30ccc76ac81a2e735920e43025547eb8170c6428f3ab714f026c8b9c703e10"
+  },
+  "eco/aprueba-efimero-arm64": {
+   "formato": "elf",
+   "sha256": "3020d4798a2e635be2aec11655825e70469692abdd3b4e95f39ccf143e0405e8"
+  },
+  "eco/aprueba-gpu": {
+   "formato": "elf",
+   "sha256": "59afca3ef013e89ddd7cecbd161e24a5dc6a3c18148639693a41b7f090b33fed"
+  },
+  "eco/aprueba-gpu-arm64": {
+   "formato": "elf",
+   "sha256": "90527e0b7de4a844d225481b9df97a9012989caf72e95976a207cc22ade381ca"
+  },
+  "eco/aprueba-gpu-efimero": {
+   "formato": "elf",
+   "sha256": "b3a12678f0dcb656196b7edc4a0b50baa46d58efa71e5dc2a272714b8ff7efaf"
+  },
+  "eco/aprueba-gpu-efimero-arm64": {
+   "formato": "elf",
+   "sha256": "a036140087fcd7275dc629097cd367b5a4c30dfbb70d47a28f5345585f81583d"
+  },
+  "eco/aprueba-gpu2-efimero": {
+   "formato": "elf",
+   "sha256": "dc3c205e9ca83b96a7f23d68492d96675e6a5bb690d4fb4e548a37235de737f0"
+  },
+  "eco/aprueba-gpu2-efimero-arm64": {
+   "formato": "elf",
+   "sha256": "ca692ff6e16ddab554af592050046477a00d001a0150378ba703f2576aa7d6dd"
+  },
+  "eco/aprueba-gpu3-efimero": {
+   "formato": "elf",
+   "sha256": "0ad1219eb20fb88e652ebb546ae169d0f98a1aebec9ad43d9dc5133535bcbd9e"
+  },
+  "eco/aprueba-gpu3-efimero-arm64": {
+   "formato": "elf",
+   "sha256": "f407eb63a0ba4d701748613dc637ee0065123745527779c97004611cb6866010"
+  },
+  "eco/aprueba-iam": {
+   "formato": "elf",
+   "sha256": "992922dcda13e29d78df29369185da951f650ff289466485b87994d3bacba6d3"
+  },
+  "eco/aprueba-iam-arm64": {
+   "formato": "elf",
+   "sha256": "e124864011601d3f2da6ce52bb546997647e73bab7b6ea1e7e62183a8e140eb5"
+  },
+  "eco/audita": {
+   "formato": "elf",
+   "sha256": "e87182a344e2c79cc49cf4b0c3c6288dc1d15e957f97045373a6e36cedaca991"
+  },
+  "eco/descarga-revocacion": {
+   "formato": "elf",
+   "sha256": "e654c3a812b728e53fa4f1c652dd8d3153555f140293b64b456fdbb71986ba80"
+  },
+  "eco/descarga-revocacion-arm64": {
+   "formato": "elf",
+   "sha256": "070eaa5c2be46642e28c611eb172817894ce3657cf5a7f03cdc9476a65afd55f"
+  },
+  "eco/dns-aaaa": {
+   "formato": "elf",
+   "sha256": "db92609b172bc9b4d895e2d86a1740236dda0754cc9dec80213140a5001a8603"
+  },
+  "eco/dns-aaaa-arm64": {
+   "formato": "elf",
+   "sha256": "319fc75b29624e7d309c2c33693a2b4b7294444a3e53829e6e6d6a2680e58557"
+  },
+  "eco/dns-cliente": {
+   "formato": "elf",
+   "sha256": "4aec9cb4f7bf8e22f441df9503bf2ca88313810ccc631a9ff1dffd8d0afbcc65"
+  },
+  "eco/dns-cliente-arm64": {
+   "formato": "elf",
+   "sha256": "44c3ddec78a6bc48b4d12b1d79a6688328867e4c6ec9ea6de01bb3da51c41393"
+  },
+  "eco/enlaza": {
+   "formato": "elf",
+   "sha256": "53f59ed26d31b1893e04c050cdb32e65e4a1bcc8820353ac81d3568e51770c21"
+  },
+  "eco/enlaza-directo": {
+   "formato": "elf",
+   "sha256": "e1fe9f317529e7c1d7ae488d1b8e9cf4da3b8415e30d644c1aa94e7eebfc7f53"
+  },
+  "eco/externa6-arm64": {
+   "formato": "elf",
+   "sha256": "766a84866ebc5908d5cd681d7bc517d6d020573fe677b7212361c1bd884b152d"
+  },
+  "eco/firma": {
+   "formato": "elf",
+   "sha256": "bbba1e980892dea8217f67e5715ec20b421526c139c6e75cff1ecaddf2281efd"
+  },
+  "eco/firma-compuesto": {
+   "formato": "elf",
+   "sha256": "98337553085ac9ba23bf59e3439855cac83b67efda31855bb5482c149a6dd27a"
+  },
+  "eco/firma-externa": {
+   "formato": "elf",
+   "sha256": "6d9f8c2cc058e132a827f081c0535a2cb0c088c7d7582e77e73e3327b0be3fa6"
+  },
+  "eco/firma-externa-arm64": {
+   "formato": "elf",
+   "sha256": "f0a86a398fd4df15515bdb9448b3ff7223e80f9f8805ad55526f7eb422e24a13"
+  },
+  "eco/firma-iam": {
+   "formato": "elf",
+   "sha256": "cdac7f6c3501089b201fdfc728bae4ab79135f6a117f2f25cca084b622fe2452"
+  },
+  "eco/firma-iam-arm64": {
+   "formato": "elf",
+   "sha256": "48903924f8d5e2b9c8958d42bb05e594af52468a85c29361e0bfb1a9260214a4"
+  },
+  "eco/gpu-lanza": {
+   "formato": "elf",
+   "sha256": "8d7f09c290e5e64774b5cbc84a5a4ff93f479269b06d55aeafea5208e3257823"
+  },
+  "eco/gpu-lanza-arm64": {
+   "formato": "elf",
+   "sha256": "6a6c2a4c1416acba700c2cb707c01a09510ea984870a25107d88da3117328652"
+  },
+  "eco/gpu-lanza-efimero": {
+   "formato": "elf",
+   "sha256": "c837f8ae22ed149ba29d4030f8ed6220fe5c14d6a5bd9b47ebdbdd04f7171fe3"
+  },
+  "eco/gpu-lanza-efimero-arm64": {
+   "formato": "elf",
+   "sha256": "77a185318f6def451eab3618e583442b6e479867e9fa1e73a6ee60865104bfbc"
+  },
+  "eco/gpu-lanza-firmado": {
+   "formato": "elf",
+   "sha256": "91cc1a6ee9284b1fce47803e27f87f7e2bdbe42a92827121e26a5624c532a928"
+  },
+  "eco/gpu-lanza-firmado-arm64": {
+   "formato": "elf",
+   "sha256": "92a290d171accbfd6db12e414c43eec4b333648ffadee57d4f64310e4d1573ad"
+  },
+  "eco/gpu-ptx": {
+   "formato": "elf",
+   "sha256": "3a1936f61b05bc4eafa178161c017d471569778051de5013d2c00492529f0f38"
+  },
+  "eco/gpu-ptx-arm64": {
+   "formato": "elf",
+   "sha256": "419c2556df02298caecec659186b0cf61e613326f60adfed6719072448e5b3d9"
+  },
+  "eco/gpu-spirv": {
+   "formato": "elf",
+   "sha256": "21ddaff3edf82d0c3a0f8ea93967cc51c34c43e1be4b72aa0af0abc3dbca3291"
+  },
+  "eco/gpu-spirv-arm64": {
+   "formato": "elf",
+   "sha256": "02b951b1fe05c133c0ffed57b0ed914b962c86b8bd8ad83aed06cd8a9e80ac0b"
+  },
+  "eco/gpu2-lanza-efimero": {
+   "formato": "elf",
+   "sha256": "92fdad0172c604ba62a5601dd197e5bb79e1ef74209ff4e3a79473cc5e735577"
+  },
+  "eco/gpu2-lanza-efimero-arm64": {
+   "formato": "elf",
+   "sha256": "bf8a76258f3f375ee76a9b38d2713d8522c85ce049a7783206afd66f21a23cb5"
+  },
+  "eco/gpu2-ptx": {
+   "formato": "elf",
+   "sha256": "d11c67670dc8e7a04dc8bc6ccf34945f7095b058f64020b539eef1a3ff223e1e"
+  },
+  "eco/gpu2-ptx-arm64": {
+   "formato": "elf",
+   "sha256": "c215d953e2b2d3268ee3a0a388aa4a46a9d7da795d8030524b16bcd83b489400"
+  },
+  "eco/gpu2-spirv": {
+   "formato": "elf",
+   "sha256": "2970199d5fe69dd8223b1df0ef72c326c023fb31f1ac630f45f62e901f44d91b"
+  },
+  "eco/gpu2-spirv-arm64": {
+   "formato": "elf",
+   "sha256": "555efe5125d439eb40727342c0e80070e836c52c299a27389797ffdd360bb770"
+  },
+  "eco/gpu3-lanza-efimero": {
+   "formato": "elf",
+   "sha256": "f038f0d253249970ec305f10ded80bd2b9a6529fc8d5d80effdd7ccdb50859c9"
+  },
+  "eco/gpu3-lanza-efimero-arm64": {
+   "formato": "elf",
+   "sha256": "6572d6d7b4d552adcc4e6e0c049e765780992458689a555197221ab0fcc4165f"
+  },
+  "eco/gpu3-ptx": {
+   "formato": "elf",
+   "sha256": "c5b2ce0173f3fd12acb33097b82ebc7242c475a7ea07453293b872a31c803215"
+  },
+  "eco/gpu3-ptx-arm64": {
+   "formato": "elf",
+   "sha256": "c45cd2ff6e3605cdaa4c5f3515502418b620934b560c8d141370be16931e2d5e"
+  },
+  "eco/gpu3-spirv": {
+   "formato": "elf",
+   "sha256": "c9390334452ffc3405801bf3e8e016d4f76ca20dcdec3cc3bdf6c7dcdb8cdcec"
+  },
+  "eco/gpu3-spirv-arm64": {
+   "formato": "elf",
+   "sha256": "0d9fcbf12a3586065a5bfac6914c45cdda85b973f1c2058933d326103374ab7f"
+  },
+  "eco/iam-centinela": {
+   "formato": "elf",
+   "sha256": "f001ad42d7dcedaff7833dcd0d0d771300e9f786e2e9f44ebc1026b2b0e7a680"
+  },
+  "eco/iam-centinela-arm64": {
+   "formato": "elf",
+   "sha256": "aecf67f78b35095bbad11bce62fd9079cbd37600cfdcf7e0d797ec0fe8e95554"
+  },
+  "eco/iam-csv": {
+   "formato": "elf",
+   "sha256": "cadc49c8573442c09074731729be05252353e4dc63f03f1e6e331d1da430b96c"
+  },
+  "eco/iam-csv-arm64": {
+   "formato": "elf",
+   "sha256": "774e7cec174dd6580c45adb8b076b651bbc560df2ffe57b1cd5c0953ea3c075d"
+  },
+  "eco/iam-csv-firmado": {
+   "formato": "elf",
+   "sha256": "ae3eafd80c1dbe6a0b636fadd18ab2aa18d3310bf77be3c291b09a7197135c1c"
+  },
+  "eco/iam-csv-firmado-arm64": {
+   "formato": "elf",
+   "sha256": "dfe49f7ef792d7e1b183c82d366bf5c4bb846fdd6c36d4b6bc52741fa747dc8b"
+  },
+  "eco/iam-efimero": {
+   "formato": "elf",
+   "sha256": "c87e59665acfa48af6aac1b0cba147a79c2f0712091240bd7895e9ad9a2298f5"
+  },
+  "eco/iam-efimero-arm64": {
+   "formato": "elf",
+   "sha256": "0ffaa706750202d1139c1323410e66d06242862fcb946c0cf4139ada17478443"
+  },
+  "eco/iam-es256": {
+   "formato": "elf",
+   "sha256": "7ac3c1a34302b6946a72eedb1db26555392d80bd04d299eab9ace3791d205eef"
+  },
+  "eco/iam-es256-arm64": {
+   "formato": "elf",
+   "sha256": "2f3bac86d1fbf64ca6c26b58310c1a58c7c845b3bb7868f77aa15f189da9e2f8"
+  },
+  "eco/iam-idp": {
+   "formato": "elf",
+   "sha256": "bc3aceffc422b039fcb4df2ff657459df9ec4da610be79fc42892a10212ef9c2"
+  },
+  "eco/iam-idp-arm64": {
+   "formato": "elf",
+   "sha256": "48dddce77f59e8f113ed7c17521071938b1e7a41bc267e0938d47736b874132c"
+  },
+  "eco/iam-idp-tls": {
+   "formato": "elf",
+   "sha256": "3b95ce3a02b0e2be94138d21deb448ec3779deb9618c1613b858c88c0e3b068b"
+  },
+  "eco/iam-idp-tls-arm64": {
+   "formato": "elf",
+   "sha256": "d60eed509d7c28e57788063e6a4f55a7fc1d68c93af3fba0c74b6070cc10c96a"
+  },
+  "eco/iam-idp-tls-caliente": {
+   "formato": "elf",
+   "sha256": "bf9340ec1880199a58936a4c31280e27890d453b8ca37480fbae8b3b239a622b"
+  },
+  "eco/iam-idp-tls-caliente-arm64": {
+   "formato": "elf",
+   "sha256": "4e5bda5d16aaaa67dc65824fde4e5abf6c3a10bfc5bad37ccd8992208da6524f"
+  },
+  "eco/iam-idp-tls-caliente6": {
+   "formato": "elf",
+   "sha256": "997635d45ad556314c5967e092a2b84908b6c4bd1c3b935e04d5cfeb65635870"
+  },
+  "eco/iam-idp-tls-caliente6-arm64": {
+   "formato": "elf",
+   "sha256": "b8cf2647b0884fa2fe4fb9cc56d483ec0062ce5b746a8f23bdfbbf5725eab6b5"
+  },
+  "eco/iam-idp-tls-doble": {
+   "formato": "elf",
+   "sha256": "5dfc2d922f280222d69df3ffa046e24a742d016197d5759b702778fcf4cea385"
+  },
+  "eco/iam-idp-tls-doble-arm64": {
+   "formato": "elf",
+   "sha256": "70f1eddc731bbe8b451dd299a4b19a2177a0c00ba54b101555b8f98834441650"
+  },
+  "eco/iam-idp-tls-doble6": {
+   "formato": "elf",
+   "sha256": "84097d211eea23ffacffdefb2d6b903da5ef960ec91d73e9759ffcc4a642a3a1"
+  },
+  "eco/iam-idp-tls-doble6-arm64": {
+   "formato": "elf",
+   "sha256": "e5ce2cf3f8602026f78c6f296cccd359338757ce38708f1c1f7ec8bc4f9b3746"
+  },
+  "eco/iam-idp-tls-externo": {
+   "formato": "elf",
+   "sha256": "ec41fb3956cdd823a25085b089d699675c52750c4a07079075939fad0454fc53"
+  },
+  "eco/iam-idp-tls-externo-arm64": {
+   "formato": "elf",
+   "sha256": "f891c5873851f46c2e2f3fcf11eedbc54cc2b353c9c0452d363c36a92a3fae3b"
+  },
+  "eco/iam-idp-tls-retira6": {
+   "formato": "elf",
+   "sha256": "3556aa837e414c1c68cf90db5bb5f74800909137c38eecff42bee193c3a02238"
+  },
+  "eco/iam-idp-tls-retira6-arm64": {
+   "formato": "elf",
+   "sha256": "4c01b769bd75e8c6f8858ab7352e6d06bf8cdc018242e7f86bbe019369b1c7b0"
+  },
+  "eco/iam-idp-tls6": {
+   "formato": "elf",
+   "sha256": "c8dcaac47cf5040137b6a62569ecdf422985f4ed6855ed3f644fd2506adba428"
+  },
+  "eco/iam-idp-tls6-arm64": {
+   "formato": "elf",
+   "sha256": "a9828b238cc8a782bcdf5bd62d248ba3c9ecc8ef682aa465342094eb0172e54c"
+  },
+  "eco/idp-local": {
+   "formato": "elf",
+   "sha256": "ca977cf292a22f0c0af6614abf6f1210896333956039e13d6fcec2ca1badeec8"
+  },
+  "eco/idp-local-arm64": {
+   "formato": "elf",
+   "sha256": "cd832b5c425f3b115af6a1a0ab37c918dc09bb82afc3f49f02d69be7b1540677"
+  },
+  "eco/idp-tls": {
+   "formato": "elf",
+   "sha256": "c4892047d2c907643923761e27041926e872eab4e8bb35f1ea08b55f794a69ac"
+  },
+  "eco/idp-tls-arm64": {
+   "formato": "elf",
+   "sha256": "07e245bdc6d3512be3a4661e733db0c2119c03bd19228338c9cfffbcd0ae7c8c"
+  },
+  "eco/idp-tls-caliente": {
+   "formato": "elf",
+   "sha256": "55d38daf0fea27806f61a4b5af05fcf6534fd022f6e866768ec3997290366da5"
+  },
+  "eco/idp-tls-caliente-arm64": {
+   "formato": "elf",
+   "sha256": "0abf10330907d3043ebaeb8d2bf0868e72d45fbff4c2d5f81f62f8d8fdbdfa82"
+  },
+  "eco/idp-tls-caliente6": {
+   "formato": "elf",
+   "sha256": "30c7a8b8a68590d922da8e6194e04ce47d40608ce714dae739f5583259bbe7d4"
+  },
+  "eco/idp-tls-caliente6-arm64": {
+   "formato": "elf",
+   "sha256": "0a8e0958c9c15f144ab2057ad120f91bf512265a0717d39c00fa57584d645af3"
+  },
+  "eco/idp-tls-par": {
+   "formato": "elf",
+   "sha256": "823beb2b7551521d60919631f5d8a12ba238d7bb2668d3163fafe61a33583238"
+  },
+  "eco/idp-tls-par-arm64": {
+   "formato": "elf",
+   "sha256": "3557b00d967b826352df07cf3aaaee694b495a1c3fd330e13f5a5be8da436554"
+  },
+  "eco/idp-tls-par6": {
+   "formato": "elf",
+   "sha256": "a729c2d1ef1775a858a270002a0050ad3ab55aafeef39822cb0aa2ea992ed94b"
+  },
+  "eco/idp-tls-par6-arm64": {
+   "formato": "elf",
+   "sha256": "2c1dda8529a1ddd618b1119e754ead742a4f2dc82348eb96ea0f386337423d71"
+  },
+  "eco/idp-tls-rota": {
+   "formato": "elf",
+   "sha256": "ac280e901e90994f6891d439fc1bcdf33e1508d8149414dd6ec48e21e42cb8df"
+  },
+  "eco/idp-tls-rota-arm64": {
+   "formato": "elf",
+   "sha256": "05c80aa5c58a8328341b82607320a85d1bd85a4c34e9be00d18388767336f29f"
+  },
+  "eco/idp-tls-rota6": {
+   "formato": "elf",
+   "sha256": "add09f903861764e652f3890a4bf5d5302d20758d39a000a1fe4e59dd40e5c52"
+  },
+  "eco/idp-tls-rota6-arm64": {
+   "formato": "elf",
+   "sha256": "b1beeebeba4a9bfcce0882e76317c119ff8d350b99095816c30dd13c63a8b09a"
+  },
+  "eco/mod/manifiesto.firmado": {
+   "formato": "void",
+   "sha256": "504af9008b2eacb7fa0d60f0bc9940b24b1cc56ec0a5edddbd365ba7536ac2c3"
+  },
+  "eco/ocsp-red-signos": {
+   "formato": "elf",
+   "sha256": "7783316f5747e04db57fa38f48da49e8217bd251bef6f0c1288e3bb3a766f509"
+  },
+  "eco/ocsp-red-signos-arm64": {
+   "formato": "elf",
+   "sha256": "3896e7febd4917fc73f17fbd3ac2741e29e2370681fac709332d463be84b85fb"
+  },
+  "eco/ocsp-valida-signos": {
+   "formato": "elf",
+   "sha256": "3bd25c7242b0f9a391e93b11deb3438a58a1c2d4f5c9ef4b56199582f29e2890"
+  },
+  "eco/ocsp-valida-signos-arm64": {
+   "formato": "elf",
+   "sha256": "3b0fff9fb58209501b63d4cc24674827fa8309ce9b2e46c6e64f916f45af136d"
+  },
+  "eco/paquete": {
+   "formato": "elf",
+   "sha256": "5084463f1786bec350c863b8fe73ccffca9af03d8bb014fee2d5c1062061056d"
+  },
+  "eco/red6-servidor-arm64": {
+   "formato": "elf",
+   "sha256": "fa341eb80f70eb6da5eb2e8505663387dd090732a1ff439b660c642e2585696d"
+  },
+  "eco/registro-cliente": {
+   "formato": "elf",
+   "sha256": "6212124fd6cb6579635ade7be9afc666e2be9f1eb525782c2736db4e27a6dd40"
+  },
+  "eco/registro-servidor": {
+   "formato": "elf",
+   "sha256": "013272150bda8cf79bd79c4aa6b65217e3174c6ef55ec685cc6fd92fb37cb61c"
+  },
+  "eco/registro-servidor-par": {
+   "formato": "elf",
+   "sha256": "8ea31262e974b3579c1237af50e1dfdc0926367758edd9bf95b5ceb31740a1e4"
+  },
+  "eco/resumen": {
+   "formato": "elf",
+   "sha256": "92b284401dbd02fd7f6f07763f48141a0291e75aee2b1dbad38e7121b6c353cf"
+  },
+  "eco/revoca-efimero": {
+   "formato": "elf",
+   "sha256": "680a1061c4fbcf4d4ed4292612cbebc3fe53498717cdbdf4971614999bc0791c"
+  },
+  "eco/revoca-efimero-arm64": {
+   "formato": "elf",
+   "sha256": "ceb6fbddb1ec00eaa89ae67e0d44533b29049d7a021c2527d2208768d0835b4f"
+  },
+  "eco/revoca-gpu-efimero": {
+   "formato": "elf",
+   "sha256": "96841f11b9cd91a72857abbfb9e391b72a97d3f01bed456f8e11b82aeb4b7592"
+  },
+  "eco/revoca-gpu-efimero-arm64": {
+   "formato": "elf",
+   "sha256": "3fc6c421db21a4b33c7b39d47901e20834c3218cb38c0c99560add7225525fe5"
+  },
+  "eco/revoca-gpu2-efimero": {
+   "formato": "elf",
+   "sha256": "3ff3c0f7a0e86493d6d29608dfc4d1d0cc1a310b4d3f29ad71256a31ff0d27eb"
+  },
+  "eco/revoca-gpu2-efimero-arm64": {
+   "formato": "elf",
+   "sha256": "e6587594d7488a2eb1e4d4a123e4abf05978dc682c06070dbf7025fe84688fdb"
+  },
+  "eco/revoca-gpu3-efimero": {
+   "formato": "elf",
+   "sha256": "a017f82194f845ad7841af5b0d342d4232a3b7018cebd96b6bdcc1ec78dba591"
+  },
+  "eco/revoca-gpu3-efimero-arm64": {
+   "formato": "elf",
+   "sha256": "5295b3d645bc2699e861a85c52686c1d3bb318931484f966863ee3bdb116443e"
+  },
+  "eco/testigo-ancla": {
+   "formato": "elf",
+   "sha256": "79a2a06ec1edc2b7144902e611ea8d87f1a9b36c3a884ddb6c41879dc152ae5b"
+  },
+  "eco/testigo-ancla-arm64": {
+   "formato": "elf",
+   "sha256": "583e98e79b57522a2e52a25f240f42e2ff319e78889f7b5a126d1bd83e9e7af3"
+  },
+  "eco/tls-cliente": {
+   "formato": "elf",
+   "sha256": "9db11d6add7803902a47ad13be522ad1aa88b17cddba5a724d59def9ebec8b11"
+  },
+  "eco/tls-cliente-aes256": {
+   "formato": "elf",
+   "sha256": "d14addca11fbd01152482ceefe00f05b63c921b1899961ef2946875f4ca6c350"
+  },
+  "eco/tls-cliente-aes256-arm64": {
+   "formato": "elf",
+   "sha256": "12a82158606308eeefb22a1dfee10e7b3f714c39415e43bfea9f1543c69b8517"
+  },
+  "eco/tls-cliente-aesgcm": {
+   "formato": "elf",
+   "sha256": "0a6e32179e7ab19010cfb62a3b6ac282936a553b228669c9379ee3f249624b4e"
+  },
+  "eco/tls-cliente-aesgcm-arm64": {
+   "formato": "elf",
+   "sha256": "ac5b7d57643083d14719ac49eb8eaf1ca794355e38535afbf03568c65cf9a71f"
+  },
+  "eco/tls-cliente-arm64": {
+   "formato": "elf",
+   "sha256": "29c0b22516811482d4c89097b5cda3067d9cb73c2167f489c7cc4e72bfa62447"
+  },
+  "eco/tls-cliente-cadena": {
+   "formato": "elf",
+   "sha256": "cdca23fa0570541ba76e03ad46956c055d02c2b4897360381d511178b98422b0"
+  },
+  "eco/tls-cliente-cadena-arm64": {
+   "formato": "elf",
+   "sha256": "0c218fe50ff67c862cfe092fa56018858ef135b14ee5f92fe6d40e8dd50df25a"
+  },
+  "eco/tls-cliente-cadena-crl": {
+   "formato": "elf",
+   "sha256": "a828c5c2b12aac28ed28b71d734aacc4976da661d6c246445f0b2077e93fc918"
+  },
+  "eco/tls-cliente-cadena-crl-arm64": {
+   "formato": "elf",
+   "sha256": "2668b20cb45408c944866cda727eaf558f0fb1b5b79fca9c9754223ba9646c59"
+  },
+  "eco/tls-cliente-cadena-ec": {
+   "formato": "elf",
+   "sha256": "a11a5d5ef168a1d227c8555a9e08c28f6fbc5cd2dd39cb32fcd79cb3156dd27f"
+  },
+  "eco/tls-cliente-cadena-ec-arm64": {
+   "formato": "elf",
+   "sha256": "9f456bacc18bb9ae20b7000bcb8b6d540bfbe994bf2a889c25806387126f10af"
+  },
+  "eco/tls-cliente-cero": {
+   "formato": "elf",
+   "sha256": "1bfeff6c8ef1b0e212cb156af6dfed7248f87686421e9007d9b7552b4de4c2cb"
+  },
+  "eco/tls-cliente-cero-arm64": {
+   "formato": "elf",
+   "sha256": "ef50b24ef48e26f5ac41e0625743f357d5158889a603e88d2f24397e5ff09c1b"
+  },
+  "eco/tls-cliente-completa": {
+   "formato": "elf",
+   "sha256": "21ddb545e12fc6ac5ef77c5f8bbb01fbfa7229b823efcc6e443742a0942be9fb"
+  },
+  "eco/tls-cliente-completa-arm64": {
+   "formato": "elf",
+   "sha256": "6a3e5c50a490e21ab63aa005a7a2f0a024875212102854ef2519c98c45f2fe3f"
+  },
+  "eco/tls-cliente-doble": {
+   "formato": "elf",
+   "sha256": "af6710ce15c011a1ccbf97de84ee4c6ec4e417d78f7cd63fd2fb19e2dafaa206"
+  },
+  "eco/tls-cliente-doble-arm64": {
+   "formato": "elf",
+   "sha256": "253685a13ec3bea765e2920e83744cb7eecd03790405f9d299bb01856de32e64"
+  },
+  "eco/tls-cliente-ecdsa": {
+   "formato": "elf",
+   "sha256": "c5bafccf7cde84fcb01b9563517db86394a17c1951064d31aee4c03fdb7a212e"
+  },
+  "eco/tls-cliente-ecdsa-arm64": {
+   "formato": "elf",
+   "sha256": "315d85168c51ee8f12bc8ddca98c7cf6aa1f85c04a1046e44127b0b4163eea87"
+  },
+  "eco/tls-cliente-ed25519": {
+   "formato": "elf",
+   "sha256": "7f737adff28ad6c6f871faf4c60913fd994a89679ecf0c0fe30d0888e36280c0"
+  },
+  "eco/tls-cliente-ed25519-arm64": {
+   "formato": "elf",
+   "sha256": "62e3ca6ed68bf62ed7b1aa356269ddc0c8d2a28dac539c09b99b6afe0dff681d"
+  },
+  "eco/tls-cliente-general": {
+   "formato": "elf",
+   "sha256": "52b1c07c20d652fae2b0f0e4a2e03edcbc216322597376af49f543cb943b991f"
+  },
+  "eco/tls-cliente-general-arm64": {
+   "formato": "elf",
+   "sha256": "b7600bf22fbccb9743ec34ea9f336c164262c15200e0018d479ab2c12d109e18"
+  },
+  "eco/tls-cliente-hrr": {
+   "formato": "elf",
+   "sha256": "ad6a7b38977ee26d7ed04d075081bf019ff60d6279c159c3d2b53e31651d26e3"
+  },
+  "eco/tls-cliente-hrr-arm64": {
+   "formato": "elf",
+   "sha256": "1e4e95089147c518bb842aaeacf6ea3e5762731d6d15a1ccea45e56958b7910b"
+  },
+  "eco/tls-cliente-ocsp": {
+   "formato": "elf",
+   "sha256": "04f9f7b679f5735696223f5858b018e5b9e5ea69a8bbd5f7820e347111a621e3"
+  },
+  "eco/tls-cliente-ocsp-arm64": {
+   "formato": "elf",
+   "sha256": "2d2dd785b3cea0b3b564266356874f4ccd1f747cae2f580d1dd201f7db11e856"
+  },
+  "eco/tls-cliente-psk": {
+   "formato": "elf",
+   "sha256": "dd26f97dff9dacacd923d8de304ca1debd62f276161d67a59d70c162787c2e29"
+  },
+  "eco/tls-cliente-psk-arm64": {
+   "formato": "elf",
+   "sha256": "b231fb42d75fda1c8ce47a9bb16cae253d04dd758b5facbf8f74f9c6d278bb07"
+  },
+  "eco/tls-cliente-reanuda": {
+   "formato": "elf",
+   "sha256": "3a837f57ecfafdb578690a946d3cae8b98ae69678b3bad93a357ca975d99b97e"
+  },
+  "eco/tls-cliente-reanuda-arm64": {
+   "formato": "elf",
+   "sha256": "f18dc427653d594fb2d053d2bc125bc2b5135cc0c5ccf0be94532c350f211c74"
+  },
+  "eco/tls-cliente-rota": {
+   "formato": "elf",
+   "sha256": "9859f71acc57413616c1608ee8764e32eff47a54669565d3cc0115cf20105133"
+  },
+  "eco/tls-cliente-rota-arm64": {
+   "formato": "elf",
+   "sha256": "c67372d7032bcc9976a6421b066bd54a0ee6033ee11f3b8ed6e5e536957bbfd1"
+  },
+  "eco/tls-cliente-secp384": {
+   "formato": "elf",
+   "sha256": "5462a0c8f93b29a52cdb46acf5dd927b13db1219140f10e89fed635b056e4573"
+  },
+  "eco/tls-cliente-secp384-arm64": {
+   "formato": "elf",
+   "sha256": "a32fa211b091ec6bf2b137bf21066c1dea1b0f34dca42be9364ebe572bc2efcd"
+  },
+  "eco/tls-cliente.grafo": {
+   "formato": "elf",
+   "sha256": "acec5216d8da052130c14eeeee405a4a04955b8675e93e976febe63465318b80"
+  },
+  "eco/tls-cliente6": {
+   "formato": "elf",
+   "sha256": "22e8d5fd810ed79fef9572ab1c4a91fddcc57ddd9c5c655e440d813e1bd84426"
+  },
+  "eco/tls-cliente6-arm64": {
+   "formato": "elf",
+   "sha256": "541ec3ab26db39c86f205f351339eee1789fb7519eb1c9085ce497d078f9ce55"
+  },
+  "eco/tls-servidor": {
+   "formato": "elf",
+   "sha256": "2c00f0a0d93a73b73dd5ca747d034764b1451b60f8cf0c1f0db15d0a34792503"
+  },
+  "eco/tls-servidor-aes256": {
+   "formato": "elf",
+   "sha256": "9a6d0d181689dbbff4264659fd8f3b6dbfb76f2b417c1320f2578235c75bc433"
+  },
+  "eco/tls-servidor-aes256-arm64": {
+   "formato": "elf",
+   "sha256": "6c6bfa94e5e7082864effd23b5e1d68bec8bb204b89d50c9ff24346a6247b604"
+  },
+  "eco/tls-servidor-aesgcm": {
+   "formato": "elf",
+   "sha256": "2b2a85431ebdadda3de1dce74a0a91e07594603372e2f6bd7a95074c4678ff46"
+  },
+  "eco/tls-servidor-aesgcm-arm64": {
+   "formato": "elf",
+   "sha256": "013c7109618bf8e6ce40652c25ef194e53ab744185a0dd8da49d7132c794685e"
+  },
+  "eco/tls-servidor-arm64": {
+   "formato": "elf",
+   "sha256": "59db5d047c9614d16ea90e07ca2020ac55bc671e08e3f7d2164388206d278ed3"
+  },
+  "eco/tls-servidor-cadena": {
+   "formato": "elf",
+   "sha256": "ae9eb9a79fbb1cbfc818812c1b56da93bdba3d3990d85a1450c2250bb254b5b8"
+  },
+  "eco/tls-servidor-cadena-arm64": {
+   "formato": "elf",
+   "sha256": "3d86e3001f1e5dc7b1c29dde3d0d34ad9690df2f64f1aa847a5c577cdb9f0640"
+  },
+  "eco/tls-servidor-cadena-crl": {
+   "formato": "elf",
+   "sha256": "ce925b21bf8294ab7123aa99f33a640127e973266b9f215538a65105dd080848"
+  },
+  "eco/tls-servidor-cadena-crl-arm64": {
+   "formato": "elf",
+   "sha256": "cf1b43b284fb8d3be0901cc3b12fdf4db38c6e1a6c5e6503e0b59dbc5f91c115"
+  },
+  "eco/tls-servidor-cadena-ec": {
+   "formato": "elf",
+   "sha256": "bf0168eb804a99bce002cb869af06beb41123a57689d6c505896df36e6cc91c9"
+  },
+  "eco/tls-servidor-cadena-ec-arm64": {
+   "formato": "elf",
+   "sha256": "3c965a99bb77fcbe27fc5a0622ead8a578084c6fcf7d8e98e44dfae04e2b736e"
+  },
+  "eco/tls-servidor-cero": {
+   "formato": "elf",
+   "sha256": "8154a188e1bd7c796ac31f2593c6f2805a3f77e585a0983d6ec592770887a6f1"
+  },
+  "eco/tls-servidor-cero-arm64": {
+   "formato": "elf",
+   "sha256": "049e5d3e71bf5067d7ceca445d4fcf1fa91b04ba91b5204567015bec4db76efa"
+  },
+  "eco/tls-servidor-completa": {
+   "formato": "elf",
+   "sha256": "abebc7aa09c35de0d09be8742d0ecb7b5eb04f1ae0bafadb973a7a2765115149"
+  },
+  "eco/tls-servidor-completa-arm64": {
+   "formato": "elf",
+   "sha256": "7686ab7db27e9841ca082e45273b8b8d71b54bee691fb4bd4626ff7529730a0c"
+  },
+  "eco/tls-servidor-doble": {
+   "formato": "elf",
+   "sha256": "90466747121d73f557dea4332692750de703476f492b33140b98102b3a5608c0"
+  },
+  "eco/tls-servidor-doble-arm64": {
+   "formato": "elf",
+   "sha256": "a96f4824b5f58a382712d350bb9e4ffdef3f4fdafdd7293be3502a02a777d85a"
+  },
+  "eco/tls-servidor-ecdsa": {
+   "formato": "elf",
+   "sha256": "5addc87ea9796f5fca5bdb8757a6e24d8f5d8c9b1247b7eb4ada11571e8132cf"
+  },
+  "eco/tls-servidor-ecdsa-arm64": {
+   "formato": "elf",
+   "sha256": "4fbdb1104a26f985582614a640ba040a6ff8f729d16b806371b705ac191b6a6e"
+  },
+  "eco/tls-servidor-ed25519": {
+   "formato": "elf",
+   "sha256": "691edc989aa664ed0a62f2488c73a3324009a7d0ffc1f30d9f43a3caa779fed9"
+  },
+  "eco/tls-servidor-ed25519-arm64": {
+   "formato": "elf",
+   "sha256": "0b81372221ee5573b0e5257d2879c847c8e3496e21d1bdcc3f3e6714b4acf342"
+  },
+  "eco/tls-servidor-general": {
+   "formato": "elf",
+   "sha256": "74e1debd79ad6bc3791af86b0eff52c28c5364a928674592ce2797ffffb89c3d"
+  },
+  "eco/tls-servidor-general-arm64": {
+   "formato": "elf",
+   "sha256": "84367ba223f83e55ad2fed42e70b1f359d1842af470daa6bf51507ac81e95c8b"
+  },
+  "eco/tls-servidor-hrr": {
+   "formato": "elf",
+   "sha256": "d26ff4f5ea57c4454ea31c06c407dea614781ec4ff8a003325702865f7c4ad5f"
+  },
+  "eco/tls-servidor-hrr-arm64": {
+   "formato": "elf",
+   "sha256": "ed3be6157b82c77530683c9d0ef61bf4835d120ba7f0ad4f4f43bb7f1db80c69"
+  },
+  "eco/tls-servidor-ocsp": {
+   "formato": "elf",
+   "sha256": "85a444d777316c37f98f3ac71553cd10ebf70299c8951bcfa49b02902431ef27"
+  },
+  "eco/tls-servidor-ocsp-arm64": {
+   "formato": "elf",
+   "sha256": "fc7024e69b8f521628ec4876d39be0f60b6ab44eac6f149eee15f1de7f40858a"
+  },
+  "eco/tls-servidor-psk": {
+   "formato": "elf",
+   "sha256": "9be32e9276e24b3fff64e6ea8644ad7313086db1a64619764aca4afdecad4c05"
+  },
+  "eco/tls-servidor-psk-arm64": {
+   "formato": "elf",
+   "sha256": "476f822e3897c11b87c121ea75c0ec315d51dc2e3fb553863604cb9863fe767f"
+  },
+  "eco/tls-servidor-reanuda": {
+   "formato": "elf",
+   "sha256": "0712ed1979584a49b8700c7871a24cd53ec4e7097dcb190e7c752a6c9937ed9a"
+  },
+  "eco/tls-servidor-reanuda-arm64": {
+   "formato": "elf",
+   "sha256": "4c303b0ba12c27fb1f38e14dbc27ffce048bdf4f52054b95a79bf0511bbc1ed3"
+  },
+  "eco/tls-servidor-rota": {
+   "formato": "elf",
+   "sha256": "fa3a41f7e99964790ba6600d1fd8579aa581c73374de2f1efec2476b621ef3b1"
+  },
+  "eco/tls-servidor-rota-arm64": {
+   "formato": "elf",
+   "sha256": "d5a5a93d7a9d61f68ad76701ac3b12a56aabbd5b7962a4efb9d6e23d5a1d244f"
+  },
+  "eco/tls-servidor-secp384": {
+   "formato": "elf",
+   "sha256": "30cbe962a338cc623f1234dee6095c18b412a3a902d9db7a8c2886082510d07a"
+  },
+  "eco/tls-servidor-secp384-arm64": {
+   "formato": "elf",
+   "sha256": "21e7c2c429916ecebd9d7ce4468228ee9df2a29d4bf6d44df5675a357090d1d5"
+  },
+  "eco/tls-servidor6": {
+   "formato": "elf",
+   "sha256": "2cd0083ec065cfa86038832663afa6a9379db43c6b944c8932048da1d2e3ade9"
+  },
+  "eco/tls-servidor6-arm64": {
+   "formato": "elf",
+   "sha256": "a69a71e1af97af2cdbd184a3d4c6fef8dc5ab805126f8fad333aee7e1c957ac1"
+  },
+  "eco/verifica-dag": {
+   "formato": "elf",
+   "sha256": "ccd35081670de33862743665e6c367268d4d12bfa99630884cb46ee3db00f6cb"
+  },
+  "eco/verifica-dag-fuente": {
+   "formato": "elf",
+   "sha256": "c47c21d05e69ae929fb9ad2e41dcfa0bd13e7bb4dec639207c1ab843d7791731"
+  },
+  "eco/verifica-externa": {
+   "formato": "elf",
+   "sha256": "c26b189bde93e25a18141d648757172946a4c86d8129559c72a09f0ab1c7739d"
+  },
+  "eco/verifica-externa-arm64": {
+   "formato": "elf",
+   "sha256": "ac65d04458b3415d8574af02105fb6e599af9b3824caf5842dbcf12e17b058ef"
+  },
+  "eco/verifica-iam": {
+   "formato": "elf",
+   "sha256": "586b7b8e61228f94876978f08ea2bfd44a196bc23dad7398f5a5b273a3f8e06f"
+  },
+  "eco/verifica-iam-arm64": {
+   "formato": "elf",
+   "sha256": "c911583c05b52f79cb646c5ce7f000a3bf4762bbdfa7a4be4256e1d026797db5"
+  },
+  "eco/voidc-arm": {
+   "formato": "elf",
+   "sha256": "52eca5b10da4b1749bc19a7aa21b1cfb448dbbf2f910efcaab8651eae7a81c78"
+  },
+  "eco/voidc-arm64": {
+   "formato": "elf",
+   "sha256": "8776d06a358024937e4c0d0473eaf5814bf9bd1628063fc9bdab5fa7b4903691"
+  },
+  "eco/voidc-wasm": {
+   "formato": "elf",
+   "sha256": "d686ac50205e0303f7a7b4e5ca0a71449e2dc463d73b1bc68dc9066eabefe802"
+  },
+  "ejemplos/archivo-copia": {
+   "formato": "elf",
+   "sha256": "890e21764ecf1656c77193f08b1dd3c72a2a2a7e44455e48157c76768338ed29"
+  },
+  "ejemplos/bordes-ancho": {
+   "formato": "elf",
+   "sha256": "fdc90a932b9b7e9af03be26eb646435cffe0a3aee96c7e9fc3b0c02e3c92a1a9"
+  },
+  "ejemplos/bordes-archivo": {
+   "formato": "elf",
+   "sha256": "669802671049836e78e1b83bb9956937d1727a84ae163228ce9415346f65ffb4"
+  },
+  "ejemplos/bordes-epoll": {
+   "formato": "elf",
+   "sha256": "339a47b546427ffc342566232fa2b3d95da81b3892c0a6f5fc6e5cb42479aeb6"
+  },
+  "ejemplos/bordes-epoll-et": {
+   "formato": "elf",
+   "sha256": "7d7471c46c2a99053c529d693eaf0ed31f7c489def22054b45e4151269d59a9e"
+  },
+  "ejemplos/bordes-evento": {
+   "formato": "elf",
+   "sha256": "5fcf029ce7232a4cb78d4a4018c927501e27041c97c9206e587ba94526b411a2"
+  },
+  "ejemplos/bordes-hilo": {
+   "formato": "elf",
+   "sha256": "686c7a1a5df6e250a62468f46b049aa1e7481ef3348075a1f7e7d558c7be1629"
+  },
+  "ejemplos/bordes-red": {
+   "formato": "elf",
+   "sha256": "8b02ffcba44548fbe89999b0e8676193c974ab635d8ef86739c0779ee7963dcd"
+  },
+  "ejemplos/bordes-tiempo": {
+   "formato": "elf",
+   "sha256": "5eac7633b127bd4a605e4d82469ba2adf7cb9163a6bf334e8c3ad3b4c5799dde"
+  },
+  "ejemplos/bordes-vec": {
+   "formato": "elf",
+   "sha256": "3730961362b84abbd079a9c085e4cbd0b8f31016876705f8b06dc03e17e9c96c"
+  },
+  "ejemplos/bordes-x": {
+   "formato": "elf",
+   "sha256": "31ae198972667aaf54b7d8376cfa425099c161a820bbdeb38eac8f906dc01a38"
+  },
+  "ejemplos/canal": {
+   "formato": "elf",
+   "sha256": "6c29b4ed24d2e950d98044a57ba0ca9c7e16404457230745f3e5b810ac017388"
+  },
+  "ejemplos/canal-mpmc": {
+   "formato": "elf",
+   "sha256": "dc1546e281f18f44bb0867e149e6bdf11cd38076e55b9735e5151e7f9bf26cdd"
+  },
+  "ejemplos/caza": {
+   "formato": "elf",
+   "sha256": "e3e2ebd62c635caacbfced129dab103373afe448757bf0b7b850c346ba0950ad"
+  },
+  "ejemplos/contador-par": {
+   "formato": "elf",
+   "sha256": "85d05ab949af0471c83154f935ff22d32452c3da80d1468f62d824c13818d648"
+  },
+  "ejemplos/datos": {
+   "formato": "elf",
+   "sha256": "de27e97934f36804505332eb74c91efbd7deff71fb638073ea32c5ba7addb974"
+  },
+  "ejemplos/datos.vcol": {
+   "formato": "void",
+   "sha256": "604659098ae06d86ef74847ef2bc9028fa72bf55ac562a57dbd53a7d5c4282ac"
+  },
+  "ejemplos/emisor": {
+   "formato": "elf",
+   "sha256": "5c8ac85740a01cdbcd2cf4d6ff43267d4a99d4799a9d522b0ca7c8f2c418bbdc"
+  },
+  "ejemplos/externa": {
+   "formato": "elf",
+   "sha256": "1a7eff5f3462ea4326e04a63a2e918d9b5d9c6b5d176be14aee0e1d84a47e59b"
+  },
+  "ejemplos/externa6": {
+   "formato": "elf",
+   "sha256": "5db85d1dcf7db8ecf18fc0c619d1a6ef8f2001d548e051986a3ea6754c599912"
+  },
+  "ejemplos/fib": {
+   "formato": "elf",
+   "sha256": "798ecf7ac1896101ac8446d2ed8415c31f2e284f0aeb1c6012f2b6646dcb3d4b"
+  },
+  "ejemplos/hash": {
+   "formato": "elf",
+   "sha256": "3e786463f86587de7390c1524229129e6372aa3da86b6c2d1e9c9f0c175824f8"
+  },
+  "ejemplos/hola-desde-void": {
+   "formato": "elf",
+   "sha256": "bb377fa08aae94d00256d2d9f873a5e234206a26e52c8388b5fd65bdd9f80492"
+  },
+  "ejemplos/iam-general": {
+   "formato": "elf",
+   "sha256": "a3231e9f8170369c3424702e8ace2479ce48d969a8e321b1b75d0b7d2f03a8b5"
+  },
+  "ejemplos/lanza-tareas": {
+   "formato": "elf",
+   "sha256": "7e79c173062347ce023ff20292f7d88be3f72083aa5fbb3dd6807e5b9e359811"
+  },
+  "ejemplos/lector": {
+   "formato": "elf",
+   "sha256": "1cbc5e80054796f2ac4dad6616eba3d1637279483fafb5a7412888c8ee3b36f2"
+  },
+  "ejemplos/matriz": {
+   "formato": "elf",
+   "sha256": "348121f6419ba3f6c339c5cd8bbdbdecc0b15435c7d866d8b9ec841a217b779e"
+  },
+  "ejemplos/matriz-ancha": {
+   "formato": "elf",
+   "sha256": "3cb4e1e37fdbbe7c3b4045aad9ac9472898272e631b130e1d5abe5462543713f"
+  },
+  "ejemplos/matriz-vec": {
+   "formato": "elf",
+   "sha256": "c3d1af3daa2adea907442e72651ed9b163694aa7e082ed3d625efae61f641591"
+  },
+  "ejemplos/ordena": {
+   "formato": "elf",
+   "sha256": "54232e6f62c85ffd30f36036d042bb6df06f7d6988d2b90faa4712d912d67a60"
+  },
+  "ejemplos/pool": {
+   "formato": "elf",
+   "sha256": "64e94a42cfbb7d74193badcc14d6f6b81ccd5d4caedb29dfb0e38001837d8456"
+  },
+  "ejemplos/pool-lote": {
+   "formato": "elf",
+   "sha256": "eeed09557307f2023c39aff0763ca7e69acd3121823b1aa44ee529fbed8b1af8"
+  },
+  "ejemplos/pool-lote-ancho": {
+   "formato": "elf",
+   "sha256": "7ac9f038e304da9490da13f2b8865a1895fcff848daf415ccd57e820a21dc64d"
+  },
+  "ejemplos/primos": {
+   "formato": "elf",
+   "sha256": "dec637fc62a0ba78c801ff867eaf7a7978898cab1490601a3b45bbd008c6626a"
+  },
+  "ejemplos/red-epoll": {
+   "formato": "elf",
+   "sha256": "eebb30f48e2ec41c8e04c04b8a94a4faff9615b07318a2063bfa52fc27375baf"
+  },
+  "ejemplos/red-epoll-et": {
+   "formato": "elf",
+   "sha256": "8c799c625ec9af679914f3b857b16e5072376bfc4dfea4c940588d117fd15c33"
+  },
+  "ejemplos/red-evento": {
+   "formato": "elf",
+   "sha256": "31afc0a0e940500fcb4f0d8f71b97d54412aa0cbd4337b10c41a65d1d971e439"
+  },
+  "ejemplos/red-pool": {
+   "formato": "elf",
+   "sha256": "33a33b3b716f2f68eb9eec60596ca188f7de357ace5001ab001c7a4551cf0c70"
+  },
+  "ejemplos/red-servidor": {
+   "formato": "elf",
+   "sha256": "1a6dd7e82b3124fe6bb9b731e902d3b8a59503de9e411bf5d383e0db6878fcdc"
+  },
+  "ejemplos/red-sistema": {
+   "formato": "elf",
+   "sha256": "f4fb6b0d44a5f95fb68165f0f21f1245b333b9ff7efcf08528648aae5acc1e1a"
+  },
+  "ejemplos/red-timer": {
+   "formato": "elf",
+   "sha256": "d5538ead83dc606ad009dcaa0326dafbf8b1326fc9fb82896ba1c4cdfa2948db"
+  },
+  "ejemplos/red6-servidor": {
+   "formato": "elf",
+   "sha256": "0e3c21f171f39a2142cdbf3fb08ae50bf5495b3b418439856b5096cc6c28c341"
+  },
+  "ejemplos/reloj-pared": {
+   "formato": "elf",
+   "sha256": "1bd9b1617c1b0923805f4c1c12d8afeeb4103b41621766aa47a95c1fbd97952f"
+  },
+  "ejemplos/revoca": {
+   "formato": "elf",
+   "sha256": "a279e0ce29552b623aaae687d2cbfe1caaaa407f6920ae9589a336a4e42dba2e"
+  },
+  "ejemplos/sesiones.vcol": {
+   "formato": "void",
+   "sha256": "ffd666143393eeaac48f9e12148d4a671fc2329698e3e6c61fb91ebc68eb74eb"
+  },
+  "ejemplos/signos": {
+   "formato": "elf",
+   "sha256": "4b9c4e91c3f87bb664dadcda7c6c16c6dd3c3b6f2a768562aba357e621d2eb5c"
+  },
+  "ejemplos/signos-arm64": {
+   "formato": "elf",
+   "sha256": "b36fecbd9a92ab198123b99aaa004e99e929a4c19bbfa29070b044e1e3eb949c"
+  },
+  "ejemplos/suma-ancha": {
+   "formato": "elf",
+   "sha256": "035b9930421a06939a89e8d92e4393470d3c0f02161f120d53a3a88250ddc11b"
+  },
+  "ejemplos/suma-ancha-par": {
+   "formato": "elf",
+   "sha256": "a955074dd361b5c2f70f947cec7126b8850434f5faa11268b6871eb925f8d1de"
+  },
+  "ejemplos/suma-par": {
+   "formato": "elf",
+   "sha256": "73ebbaf130fe8d77f0dc1ec8742e0c03395f017a6658ecd464789e96d00442f0"
+  },
+  "ejemplos/suma-vec": {
+   "formato": "elf",
+   "sha256": "0bc2eb66c1222afde9c32a2a38bf30a07211f2f186d2be7f5fc91cb69c26d2ac"
+  },
+  "ejemplos/suma-vec-par": {
+   "formato": "elf",
+   "sha256": "95a9a4e70abe47f48c1487202602d2846a189d988c7e8d6339e0df3c643e89c6"
+  },
+  "ejemplos/suma-vieja": {
+   "formato": "elf",
+   "sha256": "abeef0c5acabd4986913b8f1e46177cbdba5c933a89de7ab32d3de200f4cda2c"
+  },
+  "ejemplos/suma-x": {
+   "formato": "elf",
+   "sha256": "9c926002c09b176298dd1910a50f5d6981ba8f404a9f9bbe96098d3a0cb6afde"
+  },
+  "ejemplos/voidc": {
+   "formato": "elf",
+   "sha256": "ceaf78921c51e5335c87ceadf44a9b7fd4c4c8449e09d446aa39923c7be7330f"
+  },
+  "ejemplos/voidc-auto": {
+   "formato": "elf",
+   "sha256": "ceaf78921c51e5335c87ceadf44a9b7fd4c4c8449e09d446aa39923c7be7330f"
+  },
+  "gpu-real/specs/matmul-f16.bin": {
+   "formato": "void",
+   "sha256": "44c5abb70dd52e4245193b66d57bf2164fd1826e10c41508c7d66b51bb31833f"
+  },
+  "gpu-real/specs/matmul-f32.bin": {
+   "formato": "void",
+   "sha256": "99309291880886af5073bce05d464b527c39138ef96437dcf9b5b569ec314b03"
+  },
+  "gpu-real/specs/suma-i32.bin": {
+   "formato": "void",
+   "sha256": "5cffa9f2304c3207aa2daea1ece00b6b9a655e0b9a45821ca11ef3976208cd1f"
+  },
+  "prueba-termux/aprueba-efimero-arm64": {
+   "formato": "elf",
+   "sha256": "3020d4798a2e635be2aec11655825e70469692abdd3b4e95f39ccf143e0405e8"
+  },
+  "prueba-termux/aprueba-gpu-arm64": {
+   "formato": "elf",
+   "sha256": "90527e0b7de4a844d225481b9df97a9012989caf72e95976a207cc22ade381ca"
+  },
+  "prueba-termux/aprueba-gpu-efimero-arm64": {
+   "formato": "elf",
+   "sha256": "a036140087fcd7275dc629097cd367b5a4c30dfbb70d47a28f5345585f81583d"
+  },
+  "prueba-termux/aprueba-gpu2-efimero-arm64": {
+   "formato": "elf",
+   "sha256": "ca692ff6e16ddab554af592050046477a00d001a0150378ba703f2576aa7d6dd"
+  },
+  "prueba-termux/aprueba-gpu3-efimero-arm64": {
+   "formato": "elf",
+   "sha256": "f407eb63a0ba4d701748613dc637ee0065123745527779c97004611cb6866010"
+  },
+  "prueba-termux/aprueba-iam-arm64": {
+   "formato": "elf",
+   "sha256": "e124864011601d3f2da6ce52bb546997647e73bab7b6ea1e7e62183a8e140eb5"
+  },
+  "prueba-termux/arm64": {
+   "formato": "elf",
+   "sha256": "9e6d4d4c9be6aef95496be792d8d269241d89969ee1da7cc681279d8148f8f0f"
+  },
+  "prueba-termux/arm64-general": {
+   "formato": "elf",
+   "sha256": "26dccbb0a5b4e4b40e15f9c804106952e5926ca566c4317f221762685741d2c1"
+  },
+  "prueba-termux/arm64-general-grande": {
+   "formato": "elf",
+   "sha256": "82ae9d749094dec4267e453cd20096567d08274392e46857577ae1ad411d6d00"
+  },
+  "prueba-termux/descarga-revocacion-arm64": {
+   "formato": "elf",
+   "sha256": "070eaa5c2be46642e28c611eb172817894ce3657cf5a7f03cdc9476a65afd55f"
+  },
+  "prueba-termux/dns-aaaa-arm64": {
+   "formato": "elf",
+   "sha256": "319fc75b29624e7d309c2c33693a2b4b7294444a3e53829e6e6d6a2680e58557"
+  },
+  "prueba-termux/dns-cliente-arm64": {
+   "formato": "elf",
+   "sha256": "44c3ddec78a6bc48b4d12b1d79a6688328867e4c6ec9ea6de01bb3da51c41393"
+  },
+  "prueba-termux/externa6-arm64": {
+   "formato": "elf",
+   "sha256": "766a84866ebc5908d5cd681d7bc517d6d020573fe677b7212361c1bd884b152d"
+  },
+  "prueba-termux/firma-externa-arm64": {
+   "formato": "elf",
+   "sha256": "f0a86a398fd4df15515bdb9448b3ff7223e80f9f8805ad55526f7eb422e24a13"
+  },
+  "prueba-termux/firma-iam-arm64": {
+   "formato": "elf",
+   "sha256": "48903924f8d5e2b9c8958d42bb05e594af52468a85c29361e0bfb1a9260214a4"
+  },
+  "prueba-termux/gpu-lanza-arm64": {
+   "formato": "elf",
+   "sha256": "6a6c2a4c1416acba700c2cb707c01a09510ea984870a25107d88da3117328652"
+  },
+  "prueba-termux/gpu-lanza-efimero-arm64": {
+   "formato": "elf",
+   "sha256": "77a185318f6def451eab3618e583442b6e479867e9fa1e73a6ee60865104bfbc"
+  },
+  "prueba-termux/gpu-lanza-firmado-arm64": {
+   "formato": "elf",
+   "sha256": "92a290d171accbfd6db12e414c43eec4b333648ffadee57d4f64310e4d1573ad"
+  },
+  "prueba-termux/gpu-ptx-arm64": {
+   "formato": "elf",
+   "sha256": "419c2556df02298caecec659186b0cf61e613326f60adfed6719072448e5b3d9"
+  },
+  "prueba-termux/gpu-spirv-arm64": {
+   "formato": "elf",
+   "sha256": "02b951b1fe05c133c0ffed57b0ed914b962c86b8bd8ad83aed06cd8a9e80ac0b"
+  },
+  "prueba-termux/gpu2-lanza-efimero-arm64": {
+   "formato": "elf",
+   "sha256": "bf8a76258f3f375ee76a9b38d2713d8522c85ce049a7783206afd66f21a23cb5"
+  },
+  "prueba-termux/gpu2-ptx-arm64": {
+   "formato": "elf",
+   "sha256": "c215d953e2b2d3268ee3a0a388aa4a46a9d7da795d8030524b16bcd83b489400"
+  },
+  "prueba-termux/gpu2-spirv-arm64": {
+   "formato": "elf",
+   "sha256": "555efe5125d439eb40727342c0e80070e836c52c299a27389797ffdd360bb770"
+  },
+  "prueba-termux/gpu3-lanza-efimero-arm64": {
+   "formato": "elf",
+   "sha256": "6572d6d7b4d552adcc4e6e0c049e765780992458689a555197221ab0fcc4165f"
+  },
+  "prueba-termux/gpu3-ptx-arm64": {
+   "formato": "elf",
+   "sha256": "c45cd2ff6e3605cdaa4c5f3515502418b620934b560c8d141370be16931e2d5e"
+  },
+  "prueba-termux/gpu3-spirv-arm64": {
+   "formato": "elf",
+   "sha256": "0d9fcbf12a3586065a5bfac6914c45cdda85b973f1c2058933d326103374ab7f"
+  },
+  "prueba-termux/iam-centinela-arm64": {
+   "formato": "elf",
+   "sha256": "aecf67f78b35095bbad11bce62fd9079cbd37600cfdcf7e0d797ec0fe8e95554"
+  },
+  "prueba-termux/iam-csv-arm64": {
+   "formato": "elf",
+   "sha256": "774e7cec174dd6580c45adb8b076b651bbc560df2ffe57b1cd5c0953ea3c075d"
+  },
+  "prueba-termux/iam-csv-firmado-arm64": {
+   "formato": "elf",
+   "sha256": "dfe49f7ef792d7e1b183c82d366bf5c4bb846fdd6c36d4b6bc52741fa747dc8b"
+  },
+  "prueba-termux/iam-efimero-arm64": {
+   "formato": "elf",
+   "sha256": "0ffaa706750202d1139c1323410e66d06242862fcb946c0cf4139ada17478443"
+  },
+  "prueba-termux/iam-es256-arm64": {
+   "formato": "elf",
+   "sha256": "2f3bac86d1fbf64ca6c26b58310c1a58c7c845b3bb7868f77aa15f189da9e2f8"
+  },
+  "prueba-termux/iam-idp-arm64": {
+   "formato": "elf",
+   "sha256": "48dddce77f59e8f113ed7c17521071938b1e7a41bc267e0938d47736b874132c"
+  },
+  "prueba-termux/iam-idp-tls-arm64": {
+   "formato": "elf",
+   "sha256": "d60eed509d7c28e57788063e6a4f55a7fc1d68c93af3fba0c74b6070cc10c96a"
+  },
+  "prueba-termux/iam-idp-tls-caliente-arm64": {
+   "formato": "elf",
+   "sha256": "4e5bda5d16aaaa67dc65824fde4e5abf6c3a10bfc5bad37ccd8992208da6524f"
+  },
+  "prueba-termux/iam-idp-tls-caliente6-arm64": {
+   "formato": "elf",
+   "sha256": "b8cf2647b0884fa2fe4fb9cc56d483ec0062ce5b746a8f23bdfbbf5725eab6b5"
+  },
+  "prueba-termux/iam-idp-tls-doble-arm64": {
+   "formato": "elf",
+   "sha256": "70f1eddc731bbe8b451dd299a4b19a2177a0c00ba54b101555b8f98834441650"
+  },
+  "prueba-termux/iam-idp-tls-doble6-arm64": {
+   "formato": "elf",
+   "sha256": "e5ce2cf3f8602026f78c6f296cccd359338757ce38708f1c1f7ec8bc4f9b3746"
+  },
+  "prueba-termux/iam-idp-tls-externo-arm64": {
+   "formato": "elf",
+   "sha256": "f891c5873851f46c2e2f3fcf11eedbc54cc2b353c9c0452d363c36a92a3fae3b"
+  },
+  "prueba-termux/iam-idp-tls-retira6-arm64": {
+   "formato": "elf",
+   "sha256": "4c01b769bd75e8c6f8858ab7352e6d06bf8cdc018242e7f86bbe019369b1c7b0"
+  },
+  "prueba-termux/iam-idp-tls6-arm64": {
+   "formato": "elf",
+   "sha256": "a9828b238cc8a782bcdf5bd62d248ba3c9ecc8ef682aa465342094eb0172e54c"
+  },
+  "prueba-termux/idp-local-arm64": {
+   "formato": "elf",
+   "sha256": "cd832b5c425f3b115af6a1a0ab37c918dc09bb82afc3f49f02d69be7b1540677"
+  },
+  "prueba-termux/idp-tls-arm64": {
+   "formato": "elf",
+   "sha256": "07e245bdc6d3512be3a4661e733db0c2119c03bd19228338c9cfffbcd0ae7c8c"
+  },
+  "prueba-termux/idp-tls-caliente-arm64": {
+   "formato": "elf",
+   "sha256": "0abf10330907d3043ebaeb8d2bf0868e72d45fbff4c2d5f81f62f8d8fdbdfa82"
+  },
+  "prueba-termux/idp-tls-caliente6-arm64": {
+   "formato": "elf",
+   "sha256": "0a8e0958c9c15f144ab2057ad120f91bf512265a0717d39c00fa57584d645af3"
+  },
+  "prueba-termux/idp-tls-par-arm64": {
+   "formato": "elf",
+   "sha256": "3557b00d967b826352df07cf3aaaee694b495a1c3fd330e13f5a5be8da436554"
+  },
+  "prueba-termux/idp-tls-par6-arm64": {
+   "formato": "elf",
+   "sha256": "2c1dda8529a1ddd618b1119e754ead742a4f2dc82348eb96ea0f386337423d71"
+  },
+  "prueba-termux/idp-tls-rota-arm64": {
+   "formato": "elf",
+   "sha256": "05c80aa5c58a8328341b82607320a85d1bd85a4c34e9be00d18388767336f29f"
+  },
+  "prueba-termux/idp-tls-rota6-arm64": {
+   "formato": "elf",
+   "sha256": "b1beeebeba4a9bfcce0882e76317c119ff8d350b99095816c30dd13c63a8b09a"
+  },
+  "prueba-termux/json-arm64": {
+   "formato": "elf",
+   "sha256": "42234ef734c78f088e3b4bb6c6d1551d57ec620d5d1a0445b8fc40bcc424127c"
+  },
+  "prueba-termux/ocsp-red-signos-arm64": {
+   "formato": "elf",
+   "sha256": "3896e7febd4917fc73f17fbd3ac2741e29e2370681fac709332d463be84b85fb"
+  },
+  "prueba-termux/ocsp-valida-signos-arm64": {
+   "formato": "elf",
+   "sha256": "3b0fff9fb58209501b63d4cc24674827fa8309ce9b2e46c6e64f916f45af136d"
+  },
+  "prueba-termux/red6-servidor-arm64": {
+   "formato": "elf",
+   "sha256": "fa341eb80f70eb6da5eb2e8505663387dd090732a1ff439b660c642e2585696d"
+  },
+  "prueba-termux/revoca-efimero-arm64": {
+   "formato": "elf",
+   "sha256": "ceb6fbddb1ec00eaa89ae67e0d44533b29049d7a021c2527d2208768d0835b4f"
+  },
+  "prueba-termux/revoca-gpu-efimero-arm64": {
+   "formato": "elf",
+   "sha256": "3fc6c421db21a4b33c7b39d47901e20834c3218cb38c0c99560add7225525fe5"
+  },
+  "prueba-termux/revoca-gpu2-efimero-arm64": {
+   "formato": "elf",
+   "sha256": "e6587594d7488a2eb1e4d4a123e4abf05978dc682c06070dbf7025fe84688fdb"
+  },
+  "prueba-termux/revoca-gpu3-efimero-arm64": {
+   "formato": "elf",
+   "sha256": "5295b3d645bc2699e861a85c52686c1d3bb318931484f966863ee3bdb116443e"
+  },
+  "prueba-termux/testigo-ancla-arm64": {
+   "formato": "elf",
+   "sha256": "583e98e79b57522a2e52a25f240f42e2ff319e78889f7b5a126d1bd83e9e7af3"
+  },
+  "prueba-termux/tls-cliente-aes256-arm64": {
+   "formato": "elf",
+   "sha256": "12a82158606308eeefb22a1dfee10e7b3f714c39415e43bfea9f1543c69b8517"
+  },
+  "prueba-termux/tls-cliente-aesgcm-arm64": {
+   "formato": "elf",
+   "sha256": "ac5b7d57643083d14719ac49eb8eaf1ca794355e38535afbf03568c65cf9a71f"
+  },
+  "prueba-termux/tls-cliente-arm64": {
+   "formato": "elf",
+   "sha256": "29c0b22516811482d4c89097b5cda3067d9cb73c2167f489c7cc4e72bfa62447"
+  },
+  "prueba-termux/tls-cliente-cadena-arm64": {
+   "formato": "elf",
+   "sha256": "0c218fe50ff67c862cfe092fa56018858ef135b14ee5f92fe6d40e8dd50df25a"
+  },
+  "prueba-termux/tls-cliente-cadena-crl-arm64": {
+   "formato": "elf",
+   "sha256": "2668b20cb45408c944866cda727eaf558f0fb1b5b79fca9c9754223ba9646c59"
+  },
+  "prueba-termux/tls-cliente-cadena-ec-arm64": {
+   "formato": "elf",
+   "sha256": "9f456bacc18bb9ae20b7000bcb8b6d540bfbe994bf2a889c25806387126f10af"
+  },
+  "prueba-termux/tls-cliente-cero-arm64": {
+   "formato": "elf",
+   "sha256": "ef50b24ef48e26f5ac41e0625743f357d5158889a603e88d2f24397e5ff09c1b"
+  },
+  "prueba-termux/tls-cliente-completa-arm64": {
+   "formato": "elf",
+   "sha256": "6a3e5c50a490e21ab63aa005a7a2f0a024875212102854ef2519c98c45f2fe3f"
+  },
+  "prueba-termux/tls-cliente-doble-arm64": {
+   "formato": "elf",
+   "sha256": "253685a13ec3bea765e2920e83744cb7eecd03790405f9d299bb01856de32e64"
+  },
+  "prueba-termux/tls-cliente-ecdsa-arm64": {
+   "formato": "elf",
+   "sha256": "315d85168c51ee8f12bc8ddca98c7cf6aa1f85c04a1046e44127b0b4163eea87"
+  },
+  "prueba-termux/tls-cliente-ed25519-arm64": {
+   "formato": "elf",
+   "sha256": "62e3ca6ed68bf62ed7b1aa356269ddc0c8d2a28dac539c09b99b6afe0dff681d"
+  },
+  "prueba-termux/tls-cliente-general-arm64": {
+   "formato": "elf",
+   "sha256": "b7600bf22fbccb9743ec34ea9f336c164262c15200e0018d479ab2c12d109e18"
+  },
+  "prueba-termux/tls-cliente-hrr-arm64": {
+   "formato": "elf",
+   "sha256": "1e4e95089147c518bb842aaeacf6ea3e5762731d6d15a1ccea45e56958b7910b"
+  },
+  "prueba-termux/tls-cliente-ocsp-arm64": {
+   "formato": "elf",
+   "sha256": "2d2dd785b3cea0b3b564266356874f4ccd1f747cae2f580d1dd201f7db11e856"
+  },
+  "prueba-termux/tls-cliente-psk-arm64": {
+   "formato": "elf",
+   "sha256": "b231fb42d75fda1c8ce47a9bb16cae253d04dd758b5facbf8f74f9c6d278bb07"
+  },
+  "prueba-termux/tls-cliente-reanuda-arm64": {
+   "formato": "elf",
+   "sha256": "f18dc427653d594fb2d053d2bc125bc2b5135cc0c5ccf0be94532c350f211c74"
+  },
+  "prueba-termux/tls-cliente-rota-arm64": {
+   "formato": "elf",
+   "sha256": "c67372d7032bcc9976a6421b066bd54a0ee6033ee11f3b8ed6e5e536957bbfd1"
+  },
+  "prueba-termux/tls-cliente-secp384-arm64": {
+   "formato": "elf",
+   "sha256": "a32fa211b091ec6bf2b137bf21066c1dea1b0f34dca42be9364ebe572bc2efcd"
+  },
+  "prueba-termux/tls-cliente6-arm64": {
+   "formato": "elf",
+   "sha256": "541ec3ab26db39c86f205f351339eee1789fb7519eb1c9085ce497d078f9ce55"
+  },
+  "prueba-termux/tls-servidor-aes256-arm64": {
+   "formato": "elf",
+   "sha256": "6c6bfa94e5e7082864effd23b5e1d68bec8bb204b89d50c9ff24346a6247b604"
+  },
+  "prueba-termux/tls-servidor-aesgcm-arm64": {
+   "formato": "elf",
+   "sha256": "013c7109618bf8e6ce40652c25ef194e53ab744185a0dd8da49d7132c794685e"
+  },
+  "prueba-termux/tls-servidor-arm64": {
+   "formato": "elf",
+   "sha256": "59db5d047c9614d16ea90e07ca2020ac55bc671e08e3f7d2164388206d278ed3"
+  },
+  "prueba-termux/tls-servidor-cadena-arm64": {
+   "formato": "elf",
+   "sha256": "3d86e3001f1e5dc7b1c29dde3d0d34ad9690df2f64f1aa847a5c577cdb9f0640"
+  },
+  "prueba-termux/tls-servidor-cadena-crl-arm64": {
+   "formato": "elf",
+   "sha256": "cf1b43b284fb8d3be0901cc3b12fdf4db38c6e1a6c5e6503e0b59dbc5f91c115"
+  },
+  "prueba-termux/tls-servidor-cadena-ec-arm64": {
+   "formato": "elf",
+   "sha256": "3c965a99bb77fcbe27fc5a0622ead8a578084c6fcf7d8e98e44dfae04e2b736e"
+  },
+  "prueba-termux/tls-servidor-cero-arm64": {
+   "formato": "elf",
+   "sha256": "049e5d3e71bf5067d7ceca445d4fcf1fa91b04ba91b5204567015bec4db76efa"
+  },
+  "prueba-termux/tls-servidor-completa-arm64": {
+   "formato": "elf",
+   "sha256": "7686ab7db27e9841ca082e45273b8b8d71b54bee691fb4bd4626ff7529730a0c"
+  },
+  "prueba-termux/tls-servidor-doble-arm64": {
+   "formato": "elf",
+   "sha256": "a96f4824b5f58a382712d350bb9e4ffdef3f4fdafdd7293be3502a02a777d85a"
+  },
+  "prueba-termux/tls-servidor-ecdsa-arm64": {
+   "formato": "elf",
+   "sha256": "4fbdb1104a26f985582614a640ba040a6ff8f729d16b806371b705ac191b6a6e"
+  },
+  "prueba-termux/tls-servidor-ed25519-arm64": {
+   "formato": "elf",
+   "sha256": "0b81372221ee5573b0e5257d2879c847c8e3496e21d1bdcc3f3e6714b4acf342"
+  },
+  "prueba-termux/tls-servidor-general-arm64": {
+   "formato": "elf",
+   "sha256": "84367ba223f83e55ad2fed42e70b1f359d1842af470daa6bf51507ac81e95c8b"
+  },
+  "prueba-termux/tls-servidor-hrr-arm64": {
+   "formato": "elf",
+   "sha256": "ed3be6157b82c77530683c9d0ef61bf4835d120ba7f0ad4f4f43bb7f1db80c69"
+  },
+  "prueba-termux/tls-servidor-ocsp-arm64": {
+   "formato": "elf",
+   "sha256": "fc7024e69b8f521628ec4876d39be0f60b6ab44eac6f149eee15f1de7f40858a"
+  },
+  "prueba-termux/tls-servidor-psk-arm64": {
+   "formato": "elf",
+   "sha256": "476f822e3897c11b87c121ea75c0ec315d51dc2e3fb553863604cb9863fe767f"
+  },
+  "prueba-termux/tls-servidor-reanuda-arm64": {
+   "formato": "elf",
+   "sha256": "4c303b0ba12c27fb1f38e14dbc27ffce048bdf4f52054b95a79bf0511bbc1ed3"
+  },
+  "prueba-termux/tls-servidor-rota-arm64": {
+   "formato": "elf",
+   "sha256": "d5a5a93d7a9d61f68ad76701ac3b12a56aabbd5b7962a4efb9d6e23d5a1d244f"
+  },
+  "prueba-termux/tls-servidor-secp384-arm64": {
+   "formato": "elf",
+   "sha256": "21e7c2c429916ecebd9d7ce4468228ee9df2a29d4bf6d44df5675a357090d1d5"
+  },
+  "prueba-termux/tls-servidor6-arm64": {
+   "formato": "elf",
+   "sha256": "a69a71e1af97af2cdbd184a3d4c6fef8dc5ab805126f8fad333aee7e1c957ac1"
+  },
+  "prueba-termux/verifica-externa-arm64": {
+   "formato": "elf",
+   "sha256": "ac65d04458b3415d8574af02105fb6e599af9b3824caf5842dbcf12e17b058ef"
+  },
+  "prueba-termux/verifica-iam-arm64": {
+   "formato": "elf",
+   "sha256": "c911583c05b52f79cb646c5ce7f000a3bf4762bbdfa7a4be4256e1d026797db5"
+  },
+  "prueba-termux/void-calc-arm64": {
+   "formato": "elf",
+   "sha256": "e987ebc4b6b37a0a933970c523d7adaaa251f52f2a2ae6419ce1d2a7ee800ca3"
+  },
+  "prueba-termux/void-demo-731904217-arm64": {
+   "formato": "elf",
+   "sha256": "a49a955bc51ce45c3acd62b4c8c97de201b313ebd7c1d9b2afeec2696e000dbf"
+  },
+  "prueba-termux/void-demo-arm64": {
+   "formato": "elf",
+   "sha256": "89ad099c4266473bf11138450a166c657b793817161abb5c5262d30ee86c5d89"
+  },
+  "prueba-termux/void-fib-arm64": {
+   "formato": "elf",
+   "sha256": "ab4e26f8ac0972b94fd463adaacfcde128778f4a3684c95f1e0e3b551b08feb9"
+  },
+  "prueba-termux/void-prueba-dura-arm64": {
+   "formato": "elf",
+   "sha256": "c95592884e61e568916c52eb8ecc13a8799832284b46af54fc3b67c939a63af6"
+  },
+  "prueba-termux/voidc-arm": {
+   "formato": "elf",
+   "sha256": "52eca5b10da4b1749bc19a7aa21b1cfb448dbbf2f910efcaab8651eae7a81c78"
+  },
+  "prueba-termux/voidc-arm64": {
+   "formato": "elf",
+   "sha256": "8776d06a358024937e4c0d0473eaf5814bf9bd1628063fc9bdab5fa7b4903691"
+  },
+  "prueba-termux/voidc-wasm-arm64": {
+   "formato": "elf",
+   "sha256": "580425f3e747b93eea05301eb8cf4fde28eaa260ca8069b83425b2e5f0e1cbb5"
+  }
+ },
+ "controles": {
+  "foto.png": {
+   "formato": "png",
+   "sha256": "c47dd9465c00e9a0c8b85e9ea58d3034a0d23b9cf926113602f3460752a4eb96",
+   "bytes": 69,
+   "emision": "v207",
+   "motivo": "CT-01/CLAVE-498 control legitimo no presente en paquete; denominador 367 presentes + 1 control, nunca 368/368"
+  }
+ }
+}
