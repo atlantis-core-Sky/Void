@@ -1865,6 +1865,8 @@ def main():
             "salida": corrida.stdout.rstrip("\n"),
             "salida_cruda": corrida.stdout,
             "stderr": corrida.stderr,
+            "causa": None if corrida.returncode == 0 else ("exit " + str(corrida.returncode) + " sin salida: revisa argumentos requeridos y llaves declaradas" if not corrida.stdout and not corrida.stderr else "exit " + str(corrida.returncode)),
+            "siguiente_comando": None if corrida.returncode == 0 else "python3 void.py diagnostica --json " + _rel(args.archivo),
             "exit": corrida.returncode,
             "ms": ms,
         }
