@@ -19,3 +19,5 @@ python3 ia/void_ia.py diagnostica ia/ejemplos/fib.signos --json
 ```
 For LLMs: read QUICKSTART.md, ia/ESPECIFICACION.md, ia/PLANTILLA.md and ia/ejemplos/ only. Forbidden as current truth: *-deepseek*, RECIBO-*-LIGERO*, auditoria-externa/ and historical receipts. Never invent a sign; validate, diagnose, fix fingerprint, then require corre --json exit 0 with expected output.
 License AGPL-3.0-only core, copyright DK. Commercial by signed agreement.
+
+install.sh builds VOID tools from source if the native tools are missing.
