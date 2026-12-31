@@ -1246,7 +1246,7 @@ def avisos_def_use(nodos, origenes=None, cap=50):
         d = {"nodo": i, "op": op,
              "nombre": NOMBRES.get(op) if op else None,
              "signo": SIGNOS.get(op) if op else None,
-             "clase": clase, "causa": causa,
+            "causa": causa,
              "sugerencia": sugerencia}
         if extra:
             d.update(extra)
@@ -1408,7 +1408,7 @@ def autor(ops):
         return {"nodo": i, "op": op,
                 "nombre": nombre,
                 "signo": SIGNOS.get(op) if op else None,
-                "causa": causa,
+            "causa": causa,
                 "sugerencia": _sugerencia(
                     causa, nombre),
                 "nodo_entrada": i}
@@ -1702,7 +1702,7 @@ def main():
                  "diagnosticos": [{
                      "nodo": None, "op": None,
                      "nombre": None, "signo": None,
-                     "causa": causa,
+            "causa": causa,
                      "sugerencia": _sugerencia(causa),
                      "nodo_entrada": None}]}
         else:
@@ -1865,6 +1865,8 @@ def main():
             "salida": corrida.stdout.rstrip("\n"),
             "salida_cruda": corrida.stdout,
             "stderr": corrida.stderr,
+            "codigo": None if corrida.returncode == 0 else ("salida_sin_causa" if not corrida.stderr.strip() else "exit_no_cero"),
+            "arreglo_minimo": None if corrida.returncode == 0 else "revisa si el programa requiere argumentos o un archivo de entrada",
             "causa": None if corrida.returncode == 0 else ("exit " + str(corrida.returncode) + " sin salida: revisa argumentos requeridos y llaves declaradas" if not corrida.stdout and not corrida.stderr else "exit " + str(corrida.returncode)),
             "siguiente_comando": None if corrida.returncode == 0 else "python3 void.py diagnostica --json " + _rel(args.archivo),
             "exit": corrida.returncode,
